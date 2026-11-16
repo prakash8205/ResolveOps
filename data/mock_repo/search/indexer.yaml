@@ -1,0 +1,4 @@
+indexer:
+  target: https://search-cluster.internal
+  auth: static-token        # token issued 2026-05-01, 180-day expiry
+  on_error_log_level: DEBUG

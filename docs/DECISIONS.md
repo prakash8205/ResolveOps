@@ -20,3 +20,12 @@ Short architecture decision records (ADR-style). Newest last.
 | D-014 | 2026-11-16 | Constrained decoding (`response_format=json_schema`) available per call, not forced | Server supports it (`results/phase0_smoke.json`); keep prompt-only path so Week 1 can measure the difference | always on |
 | D-015 | 2026-11-16 | Embedding cache in SQLite, vectors stored/returned as float32 | No extra service; bit-identical fresh vs cached vectors | Postgres table; float64 |
 | D-016 | 2026-11-16 | Plain OpenTelemetry SDK + OTLP/HTTP → Phoenix; Phoenix started only when needed (~420 MB RSS) | Vendor-neutral; RAM | phoenix.otel helper; always-on Phoenix |
+| D-017 | 2026-11-16 | Mock ADO mirrors real REST contract (7.1 paths, field names, PAT Basic, error bodies, `revisedDate` quirk) | One client (`AdoRestWorkItemSource`) for mock and real; switch = `.env` | simplified custom API; in-process fake |
+| D-018 | 2026-11-16 | Mock stores fields as JSONB keyed by ADO reference names, own schema `ado_mock` in same Postgres | verbatim API output; RAM; boundary kept by REST-only access | column-per-field; second DB server |
+| D-019 | 2026-11-16 | Custom mock Bug process: New, Triaged, Active, Resolved, In QA, QA Verified, Closed, Removed; mapped via `config/state_mapping.json` | Supports PRD lifecycle; shows real-org mapping path | Agile defaults only |
+| D-020 | 2026-11-16 | Deterministic seed (RNG 20261116, window 05-Oct→13-Nov-2026 18:00 IST) with hidden ground truth file | Stable gold answers and counts; copilot cannot see answers | random/real-time seed |
+| D-021 | 2026-11-16 | Webhook = signal only; receiver re-reads item via adapter; polling fallback; events keyed `project:id:rev:field` | Robust to partial/duplicate/out-of-order hooks | trusting payload |
+| D-022 | 2026-11-16 | Event time = `System.ChangedDate` of the revision (never `revisedDate`) | Real ADO `revisedDate` is supersede time / 9999 sentinel | revisedDate |
+| D-023 | 2026-11-16 | Writes off by default (`ADO_ALLOW_WRITES=false`) and require approval id in adapter | HITL enforced at the last layer | UI-only checks |
+| D-024 | 2026-11-16 | SMTP, Azure Monitor, Entra as documented stubs | Out of scope / no real e-mails; interfaces + docs ready | implementing now |
+| D-025 | 2026-11-16 | Backlog = items not in closed/removed categories (resolved-but-not-closed still counts) | Matches PRD "open at window end"; to confirm in SPEC | open-category only |

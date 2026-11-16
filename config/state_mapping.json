@@ -1,0 +1,23 @@
+{
+  "_comment": "ADO state -> ResolveOps canonical status. Edit for a real organisation's process (see docs/SWITCH_TO_REAL_SYSTEMS.md).",
+  "process": "ResolveOps mock Bug process",
+  "states": {
+    "New": "New",
+    "Triaged": "Triaged",
+    "Active": "In Progress",
+    "Resolved": "Fixed",
+    "In QA": "QA Pending",
+    "QA Verified": "QA Verified",
+    "Closed": "Closed",
+    "Removed": "Removed"
+  },
+  "categories": {
+    "open": ["New", "Triaged", "Active"],
+    "resolved": ["Resolved", "In QA", "QA Verified"],
+    "closed": ["Closed"],
+    "removed": ["Removed"]
+  },
+  "fixed_states": ["Resolved"],
+  "qa_verified_states": ["QA Verified"],
+  "closed_states": ["Closed"]
+}

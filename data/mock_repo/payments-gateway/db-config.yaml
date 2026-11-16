@@ -1,0 +1,7 @@
+# payments-db connection settings (release 2026.11.1)
+datasource:
+  url: jdbc:postgresql://payments-db.internal:5432/payments
+  hikari:
+    maxPoolSize: 10          # was 50 before 2026.11.1 "cost optimisation" change
+    connectionTimeout: 30000 # ms - requests wait this long for a pooled connection
+    idleTimeout: 600000

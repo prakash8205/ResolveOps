@@ -36,3 +36,17 @@ Plain-English definitions, with a .NET/Azure comparison where useful. Updated ev
 | Arize Phoenix | Local LLM trace dashboard | App Insights transaction search |
 | respx | HTTP mocking for tests | mocked `HttpMessageHandler` |
 | fixture | Injected test setup | xUnit fixture |
+| Adapter (port) | Interface hiding which external system is used; picked by config | interface + DI registration |
+| Protocol (typing) | Structural interface | C# interface (duck-typed) |
+| dataclass | Plain data class | `record` |
+| PAT | Personal access token; ADO uses Basic auth with empty user + PAT | — |
+| WIQL | Work Item Query Language | — |
+| JSON-Patch | `add/replace/remove/test` ops on JSON | `JsonPatchDocument` |
+| Optimistic concurrency | Reject write if version changed (`test /rev` → 412) | ETag / If-Match |
+| Service hook | ADO calls our URL on work-item events | ADO Service Hooks / Event Grid |
+| Polling fallback | Periodically ask "what changed since cursor?" | timer-triggered Function |
+| Idempotent | Repeating has no extra effect | Service Bus duplicate detection |
+| Cursor | Last-synced timestamp per project | change-feed continuation token |
+| Ground truth | Hidden correct answers for each seeded bug | test oracle |
+| Canonical status | ResolveOps' process-neutral status (state_mapping.json) | — |
+| Contract test | Same tests against mock and real implementations | Pact / consumer-driven contracts |

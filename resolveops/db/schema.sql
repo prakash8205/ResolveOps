@@ -1,0 +1,77 @@
+-- ResolveOps application schema. Re-runnable (create if not exists). Later phases append tables.
+create schema if not exists resolveops;
+
+-- Current snapshot of each work item, synced from the WorkItemSource (ADO is the system of record).
+create table if not exists resolveops.bugs (
+    project          text not null,
+    work_item_id     integer not null,
+    rev              integer not null,
+    title            text not null,
+    state            text not null,
+    canonical_status text,
+    priority         integer,
+    severity         text,
+    area_path        text,
+    assigned_to      text,
+    tags             text[] not null default '{}',
+    blocked          boolean not null default false,
+    created_at       timestamptz,
+    changed_at       timestamptz,
+    resolved_at      timestamptz,
+    closed_at        timestamptz,
+    raw_fields       jsonb not null,
+    synced_at        timestamptz not null default now(),
+    primary key (project, work_item_id)
+);
+create index if not exists bugs_state_idx on resolveops.bugs (project, state);
+
+-- Immutable field-change events derived from ADO revision history (PRD section 3.3 / 7).
+create table if not exists resolveops.bug_events (
+    event_id      text primary key,               -- {project}:{id}:{rev}:{field}  (dedup key)
+    project       text not null,
+    work_item_id  integer not null,
+    rev           integer not null,
+    field         text not null,
+    old_value     text,
+    new_value     text,
+    old_status    text,                            -- canonical (for System.State events)
+    new_status    text,
+    is_reopen     boolean not null default false,
+    actor         text,
+    occurred_at   timestamptz not null,           -- System.ChangedDate of the revision
+    ingested_at   timestamptz not null default now()
+);
+create index if not exists bug_events_time_idx on resolveops.bug_events (project, occurred_at);
+create index if not exists bug_events_item_idx on resolveops.bug_events (project, work_item_id);
+
+create table if not exists resolveops.sync_state (
+    project     text primary key,
+    cursor      timestamptz,
+    last_run_at timestamptz,
+    last_mode   text,
+    items_synced integer default 0
+);
+
+-- Service-hook deliveries received from ADO (or the mock). Idempotent on delivery id.
+create table if not exists resolveops.webhook_inbox (
+    delivery_id   text primary key,
+    event_type    text not null,
+    project       text,
+    work_item_id  integer,
+    rev           integer,
+    received_at   timestamptz not null default now(),
+    processed_at  timestamptz,
+    error         text
+);
+
+-- Local identities (AUTH_MODE=local). Seeded in Phase 5 from .env demo passwords.
+create table if not exists resolveops.users (
+    username      text primary key,
+    display_name  text not null,
+    email         text,
+    password_hash text not null,
+    roles         text[] not null,
+    projects      text[] not null default '{}',
+    active        boolean not null default true,
+    created_at    timestamptz not null default now()
+);

@@ -1,0 +1,66 @@
+{
+ "source": "scripts/reset_demo_data.py (devops_mock.seed SEED=20261116) + resolveops sync",
+ "model": "n/a (no LLM calls)",
+ "work_items": 150,
+ "revisions": 983,
+ "comments": 556,
+ "bug_events_synced": 1884,
+ "reopen_events": 25,
+ "window": {
+  "first_created": "2026-10-05T12:28:00+05:30",
+  "last_changed": "2026-11-13T17:20:00+05:30"
+ },
+ "by_project_state": {
+  "Alpha/Active": 17,
+  "Alpha/Closed": 51,
+  "Alpha/In QA": 3,
+  "Alpha/New": 4,
+  "Alpha/QA Verified": 5,
+  "Alpha/Removed": 3,
+  "Beta/Active": 9,
+  "Beta/Closed": 49,
+  "Beta/In QA": 1,
+  "Beta/New": 1,
+  "Beta/QA Verified": 4,
+  "Beta/Removed": 2,
+  "Beta/Triaged": 1
+ },
+ "by_area": {
+  "Alpha\\Checkout": 24,
+  "Alpha\\Ledger": 24,
+  "Alpha\\Notifications": 14,
+  "Alpha\\Payments Gateway": 21,
+  "Beta\\Identity": 15,
+  "Beta\\Mobile API": 17,
+  "Beta\\Reporting": 13,
+  "Beta\\Search": 22
+ },
+ "ground_truth": {
+  "by_category": {
+   "crash": 19,
+   "configuration": 24,
+   "integration": 20,
+   "ui": 13,
+   "security": 16,
+   "concurrency": 15,
+   "performance": 26,
+   "data_integrity": 17
+  },
+  "by_expected_severity": {
+   "1": 21,
+   "2": 75,
+   "3": 41,
+   "4": 13
+  },
+  "reported_severity_differs": 39,
+  "duplicates": 5,
+  "reopened": 6,
+  "qa_failed": 19,
+  "blocked": 10,
+  "with_pii": 8,
+  "prompt_injection": 2,
+  "missing_repro": 24,
+  "missing_system_info": 18,
+  "with_log": 84
+ }
+}

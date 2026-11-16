@@ -17,3 +17,5 @@ data/cache/
 # Personal file, not part of the project
 WhatsApp Image*.jpeg
 data/.llm_request.lock
+data/mock_logs/
+data/outbox/

@@ -59,8 +59,11 @@ flowchart TB
 | `resolveops/llm/` | `client.py` (only path to the model), `gate.py` (1 in-flight, ≤60/min), `tokens.py` (estimates, budgets), `json_utils.py` (think-strip, JSON extraction, schema hints), `usage.py` (token ledger) | 0 ✅ |
 | `resolveops/embeddings/` | Batched, retried, disk-cached embeddings | 0 ✅ |
 | `resolveops/observability/` | JSON logging, redaction, OpenTelemetry → Phoenix | 0 ✅ |
-| `devops_mock/` | Mock Azure DevOps service + portal + seed + service hook | 1a |
-| `resolveops/integrations/` | Adapter interfaces + mock / real stubs | 1a |
+| `devops_mock/` | Mock Azure DevOps service (`app.py`, `store.py`, `wiql.py`, `hooks.py`), portal (`portal/`), deterministic seed (`seed.py`, `seed_catalog.py`) | 1a ✅ |
+| `resolveops/integrations/` | Adapter interfaces (`base.py`), ADO REST client, code/log/mail/identity adapters, `factory.py`, `sync.py`, `state_mapping.py` | 1a ✅ |
+| `resolveops/db/`, `resolveops/api/` | ResolveOps schema (bugs, bug_events, sync_state, webhook_inbox, users); API with service-hook receiver | 1a ✅ (API grows in 5) |
+| `config/state_mapping.json` | ADO state → canonical status + categories | 1a ✅ |
+| `data/seed/ground_truth.jsonl`, `data/mock_repo/` | Hidden per-bug truth for gold set; synthetic code for fix drafts | 1a ✅ |
 | `eval/` | Gold set (`gold_set.jsonl`), retrieval labels, checksums | 1, 2 |
 | `resolveops/evaluation/` | Harness, scorers, prompting strategies, failure taxonomy | 1, 4 |
 | `resolveops/rag/` | Ingestion ledger, redaction, chunking, BM25/dense/hybrid, reranker | 2 |
@@ -79,7 +82,7 @@ flowchart TB
 |---|---|---|
 | S | Machine setup, connectivity tests | ✅ 4/4 connectivity tests |
 | 0 | Scaffold, clients, tracing, this plan | ✅ 33 unit tests + live smoke (`results/phase0_smoke.json`) |
-| 1a | Mock DevOps portal + adapters + contract tests | contract suite green against mock |
+| 1a | Mock DevOps portal + adapters + contract tests | ✅ 66 tests; contract 14/14 (isolated mock), 11 + 3 skipped (env target) |
 | 1 | SPEC, 80-query gold set, 3 prompting strategies, baseline report | **gold set frozen (commit + SHA-256) before any agent code** |
 | 2 | RAG + retrieval benchmark | **STOP: corpus source list approved by user before ingestion** |
 | 3 | LangGraph agents + tools | failure-handling tests green; traces in Phoenix |
@@ -133,10 +136,16 @@ flowchart TB
 | H7 | Embeddings: ≤16/request, chunks <~450 tokens, retry, disk cache | `embeddings/client.py` | ✅ |
 | H8 | Never log/commit secrets | `SecretStr`, redaction filter, `.gitignore` | ✅ |
 | H9 | No invented results; raw outputs in `results/` | process rule; Final STOP audit | ongoing |
-| H10 | Agents only draft; consequential actions need approval | approval inbox, no write tools without approval | ⬜ 3, 5 |
-| H11 | External systems only via config-selected adapters | `resolveops/integrations/` | ⬜ 1a |
-| H12 | Mock ADO portal mirroring ADO REST shapes + contract tests | `devops_mock/`, `tests/contract/` | ⬜ 1a |
+| H10 | Agents only draft; consequential actions need approval | adapter write guard (`ado_rest._check_write`, preview sender needs approval id) ✅; approval inbox ⬜ | 🟡 1a/5 |
+| H11 | External systems only via config-selected adapters | `resolveops/integrations/factory.py` (`ADO_MODE`, `GIT_MODE`, `LOG_MODE`, `MAIL_MODE`, `AUTH_MODE`) | ✅ |
+| H12 | Mock ADO portal mirroring ADO REST shapes + contract tests | `devops_mock/`, `tests/contract/test_work_item_source_contract.py`, `docs/SWITCH_TO_REAL_SYSTEMS.md` | ✅ |
 | H13 | Local login (bcrypt + JWT), Entra-ready; RBAC enforced server-side; per-role 403 tests | `resolveops/auth/`, `tests/roles/` | ⬜ 5 |
 | H14 | Pydantic validation of every model output, one repair, typed failure | `LLMClient.chat_json` | ✅ |
 | H15 | Max 10 graph steps + per-query token budget | `AgentPolicy`, `TokenBudget` ✅; graph enforcement ⬜ | 🟡 |
 | H16 | Docker only in Phase 5 | D-001 | ✅ |
+
+### 4.3 PRD acceptance criteria touched so far
+| AC | Evidence | Status |
+|---|---|---|
+| AC-01 ADO ingestion + deterministic status-history reconciliation | `resolveops/integrations/sync.py`; `tests/integration/test_mock_ado_and_sync.py::test_sync_full_then_idempotent` (closed count and reopen events reconcile to ground truth) | 🟡 (mock; real ADO pending access) |
+| AC-07 event-window counts | `resolveops.bug_events` (immutable, ChangedDate-timed) ready; SQL metrics in Phase 5 | ⬜ |

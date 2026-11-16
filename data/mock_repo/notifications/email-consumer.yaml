@@ -1,0 +1,6 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notify-email-consumer
+spec:
+  replicas: 1            # reduced from 3 (cost saving, Sprint 41); no autoscaler attached
