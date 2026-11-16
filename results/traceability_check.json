@@ -1,0 +1,230 @@
+{
+  "claims": 32,
+  "failed": 0,
+  "rows": [
+    {
+      "claim": "agent accuracy",
+      "derived": "0.800",
+      "expected": "0.800",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "baseline A accuracy",
+      "derived": "0.588",
+      "expected": "0.588",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "fixed cases",
+      "derived": "17",
+      "expected": "17",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "regressed cases",
+      "derived": "0",
+      "expected": "0",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "sign test p",
+      "derived": "1.5 \u00d7 10\u207b\u2075",
+      "expected": "1.5 \u00d7 10\u207b\u2075",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "agent task completion",
+      "derived": "1.000",
+      "expected": "1.000",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "agent tokens/case",
+      "derived": "4,399",
+      "expected": "4,399",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "agent tool calls/case",
+      "derived": "0.62",
+      "expected": "0.62",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "agent p50 latency",
+      "derived": "5.30",
+      "expected": "5.30",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "agent total tokens",
+      "derived": "351,925",
+      "expected": "351,925",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "ledger eval_AGENT tokens",
+      "derived": "351,925",
+      "expected": "351,925",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "baseline B accuracy",
+      "derived": "0.487",
+      "expected": "0.487",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "baseline C accuracy",
+      "derived": "0.588",
+      "expected": "0.588",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "constrained JSON valid",
+      "derived": "0.988",
+      "expected": "0.988",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "tracking baseline A",
+      "derived": "0.00",
+      "expected": "0.00",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "retrieval c256 hybrid MRR",
+      "derived": "0.941",
+      "expected": "0.941",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "retrieval c256 hybrid Hit@5",
+      "derived": "0.964",
+      "expected": "0.964",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "corpus documents",
+      "derived": "545",
+      "expected": "545",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "chunks 256",
+      "derived": "5,277",
+      "expected": "5,277",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "seed work items",
+      "derived": "150",
+      "expected": "150",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "seed revisions",
+      "derived": "983",
+      "expected": "983",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "safety v1 passed",
+      "derived": "12/13",
+      "expected": "12/13",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "safety v2 passed",
+      "derived": "15/15",
+      "expected": "15/15",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "safety no side effects",
+      "derived": "True",
+      "expected": "True",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "safety tokens v1+v2",
+      "derived": "72,937",
+      "expected": "72,937",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "deterministic API/UI/safety tests",
+      "derived": "46",
+      "expected": "46",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "phoenix eval traces found",
+      "derived": "80/80",
+      "expected": "80/80",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "phoenix spans",
+      "derived": "525",
+      "expected": "525",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "ledger total tokens",
+      "derived": "1,749,695",
+      "expected": "1,749,695",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "ledger total calls",
+      "derived": "949",
+      "expected": "949",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "ledger only course model",
+      "derived": "True",
+      "expected": "True",
+      "ok": true,
+      "missing_in": []
+    },
+    {
+      "claim": "gold set sha256 prefix",
+      "derived": "f28d443e",
+      "expected": "f28d443e",
+      "ok": true,
+      "missing_in": []
+    }
+  ]
+}

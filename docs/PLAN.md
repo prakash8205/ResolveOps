@@ -109,7 +109,7 @@ flowchart TB
 | B6 | Chunking experiments (v2: 256 vs 450 tokens) | `results/retrieval/summary.json`, `results/retrieval_report.md` | ✅ |
 | B7 | Hybrid BM25 + dense | `resolveops/rag/retrieve.py` | ✅ |
 | B8 | Reranker | `resolveops/rag/retrieve.py` (`Retriever.rerank`), measured in `results/retrieval_report.md` | ✅ |
-| B9 | Citation-grounded answers | citation schema in `resolveops/rag/`, critic grounding check | ⬜ 2–3 |
+| B9 | Citation-grounded answers | `Hit.citation` (`DOC-…#chunk@v1`), critic removes work-item citations not in the evidence; LLM grounding check for free-text tasks (`agents/critic.py`) | ✅ |
 | B10 | Recall@k measured separately from answer quality | `eval/retrieval_set.jsonl`, `results/retrieval_report.md` | ✅ |
 | B11 | ≥3 tools (v2: get_ticket, search_knowledge, get_metrics) | `resolveops/agents/tools.py` | ✅ |
 | B12 | Planner → executor → critic loop | `resolveops/agents/graph.py`, `critic.py` | ✅ |
@@ -126,9 +126,9 @@ flowchart TB
 | B23 | Refusal behaviour | `docs/SPEC.md`; gold G073–G080 + live S10–S13 (`results/safety_report.md` §3.5) | ✅ |
 | B24 | Human-in-the-loop boundary (v2: one approvals list) | `resolveops/approvals.py`, `/api/v1/approvals`, four-eyes + stale-rev tests in `tests/integration/test_api_roles.py` | ✅ |
 | B25 | ≤10 steps per query | `AGENT_MAX_GRAPH_STEPS` enforced in `graph.py` (`STEP_BUDGET_EXCEEDED`) | ✅ |
-| B26 | "What we did to compensate for a small model" | `docs/technical_report.md` §; evidence from `results/` | ⬜ 6 |
-| B27 | Deliverables: repo, trace dashboard, eval report, 12-page report, 10-min demo | repo; Phoenix; `results/evaluation_report.md`; `docs/technical_report.md`; `docs/demo_script.md` | ⬜ 4–6 |
-| B28 | Six roles each contribute | `docs/TEAM_HANDOVER.md` | ⬜ 6 |
+| B26 | "What we did to compensate for a small model" | `docs/technical_report.md` §8 (11 weakness → compensation → measured effect rows) | ✅ |
+| B27 | Deliverables: repo, trace dashboard, eval report, 12-page report, 10-min demo | repo; Phoenix (`results/phoenix_trace_summary.json`); `results/evaluation_report.md`; `docs/technical_report.md`; `docs/demo_script.md`; `docs/MODEL_CARD.md`; traceability 32/32 (`scripts/check_traceability.py`); `docs/SUBMISSION_CHECKLIST.md` | ✅ |
+| B28 | Six roles each contribute | `docs/TEAM_HANDOVER.md` (ownership, commands, numbers, open items per role) | ✅ handover · ⬜ team presents |
 
 ### 4.2 Build constraints (our hard rules)
 | # | Constraint | Satisfied by | Status |

@@ -1,0 +1,20 @@
+{
+  "source": "Phoenix http://localhost:6006, project 'resolveops' (exported by Phase 6)",
+  "spans": 525,
+  "traces": 94,
+  "first_span": "2026-11-16T06:34:12.563898+00:00",
+  "last_span": "2026-11-16T13:15:11.484127+00:00",
+  "spans_by_name": {
+    "llm.chat": 230,
+    "eval.case": 92,
+    "agent.run": 92,
+    "tool.get_metrics": 28,
+    "tool.search_knowledge": 27,
+    "rag.search": 27,
+    "embeddings.embed": 26,
+    "smoke.phase0": 2,
+    "tool.get_ticket": 1
+  },
+  "eval_AGENT_trace_ids_found": 80,
+  "eval_AGENT_cases": 80
+}
