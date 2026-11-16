@@ -1,0 +1,8 @@
+timestamp,run_id,label,model,endpoint,prompt_tokens,completion_tokens,total_tokens,calls
+2026-11-16T11:47:51,phaseS_thinking_probe,default,Qwen/Qwen3-8B,course_endpoint,23,7,30,1
+2026-11-16T11:47:51,phaseS_thinking_probe,extra_body_false,Qwen/Qwen3-8B,course_endpoint,23,7,30,1
+2026-11-16T11:47:52,phaseS_thinking_probe,no_think_tag,Qwen/Qwen3-8B,course_endpoint,27,7,34,1
+2026-11-16T11:47:58,phaseS_thinking_probe,enable_thinking_true,Qwen/Qwen3-8B,course_endpoint,23,7,30,1
+2026-11-16T11:47:58,phaseS_thinking_probe,think_tag,Qwen/Qwen3-8B,course_endpoint,25,7,32,1
+2026-11-16T11:48:49,connectivity_test,chat_json_smoke,Qwen/Qwen3-8B,course_endpoint,35,13,48,1
+2026-11-16T11:57:05,connectivity_test,chat_json_smoke,Qwen/Qwen3-8B,course_endpoint,35,13,48,1

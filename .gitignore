@@ -1,0 +1,18 @@
+# Secrets
+.env
+VM02_Embeddings_Access/shared-embedding-key.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+.cache/
+data/cache/
+# Personal file, not part of the project
+WhatsApp Image*.jpeg
