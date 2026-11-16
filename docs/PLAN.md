@@ -92,7 +92,7 @@ flowchart TB
 | 1 | SPEC, 80-query gold set, 3 prompting strategies, baseline report | ✅ frozen `0d99245`; `results/baseline_report.md` |
 | 2 | RAG + retrieval benchmark | ✅ sources approved by user; `results/retrieval_report.md` |
 | 3 | LangGraph agents + tools | ✅ 10 failure-path tests + 5 tool/persistence tests; traces in Phoenix; dev run 8/10 |
-| 4 | Full evaluation vs baseline | `results/evaluation_report.md` |
+| 4 | Full evaluation vs baseline | ✅ `results/evaluation_report.md` (0.800 vs 0.588) |
 | 5 | (v2) 3-role UI + API, approvals list, daily summary preview, safety suites, Docker | per-role 403 tests; containers built and run once |
 | 6 | Technical report, model card, demo script, handover | **Final STOP: every number traced to `results/`** |
 
@@ -115,8 +115,8 @@ flowchart TB
 | B12 | Planner → executor → critic loop | `resolveops/agents/graph.py`, `critic.py` | ✅ |
 | B13 | Persistent state across turns | LangGraph Postgres checkpointer (`graph.postgres_checkpointer`), tested | ✅ |
 | B14 | Handle tool failures, malformed JSON, loops, token caps | `graph.py` + `tests/unit/test_agent.py` (10 failure-path tests) | ✅ |
-| B15 | Accuracy, completion, tool calls, cost, latency | `resolveops/evaluation/metrics.py`, `results/evaluation_report.md` | ⬜ 4 |
-| B16 | Failure taxonomy (retrieval/reasoning/tool/hallucination) | `results/evaluation_report.md` | ⬜ 4 |
+| B15 | Accuracy, completion, tool calls, cost, latency | `scripts/make_evaluation_report.py`, `results/evaluation_report.md` | ✅ |
+| B16 | Failure taxonomy (retrieval/reasoning/tool/hallucination) | `results/evaluation_report.md` §3–4 | ✅ |
 | B17 | Tracing (OpenTelemetry) | `observability/tracing.py` → Phoenix: agent.run, LLM, tool, retrieval spans | ✅ |
 | B18 | Front-end (v2: 3 roles) | `resolveops/ui/` (Streamlit) | ⬜ 5 |
 | B19 | Containerised | `Dockerfile`, `docker-compose.yml` | ⬜ 5 |

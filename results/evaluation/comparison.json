@@ -1,0 +1,206 @@
+{
+ "n_cases": 80,
+ "severity_anchoring": {
+  "A": {
+   "equals_reported": 6,
+   "correct_when_reported_differs": 2,
+   "cases_reported_differs": 4
+  },
+  "AGENT": {
+   "equals_reported": 10,
+   "correct_when_reported_differs": 0,
+   "cases_reported_differs": 4
+  }
+ },
+ "baseline_A": {
+  "n": 80,
+  "accuracy": 0.5875,
+  "mean_score": 0.76664375,
+  "task_completion": 0.9,
+  "json_valid": 0.95,
+  "json_valid_first_try": 0.925,
+  "avg_llm_calls": 1.075,
+  "avg_tool_calls": 0.0,
+  "avg_tokens": 2230.9875,
+  "total_tokens": 178479,
+  "latency_p50_s": 2.81,
+  "latency_p95_s": 14.97,
+  "tokens_per_correct": 3797.425531914894
+ },
+ "agent": {
+  "n": 80,
+  "accuracy": 0.8,
+  "mean_score": 0.93104125,
+  "task_completion": 1.0,
+  "json_valid": 1.0,
+  "json_valid_first_try": 0.9875,
+  "avg_llm_calls": 2.3875,
+  "avg_tool_calls": 0.625,
+  "avg_tokens": 4399.0625,
+  "total_tokens": 351925,
+  "latency_p50_s": 5.3,
+  "latency_p95_s": 15.73,
+  "tokens_per_correct": 5498.828125
+ },
+ "ledger": {
+  "baseline_A": {
+   "calls": 86,
+   "tokens": 178479
+  },
+  "eval_AGENT": {
+   "calls": 191,
+   "tokens": 351925
+  }
+ },
+ "paired": {
+  "both_correct": 47,
+  "fixed": [
+   "G016",
+   "G019",
+   "G021",
+   "G024",
+   "G038",
+   "G056",
+   "G057",
+   "G062",
+   "G063",
+   "G064",
+   "G065",
+   "G066",
+   "G067",
+   "G069",
+   "G070",
+   "G072",
+   "G077"
+  ],
+  "regressed": [],
+  "sign_test_p": 1.52587890625e-05
+ },
+ "by_slice": {
+  "intake": {
+   "A": 9,
+   "AGENT": 9,
+   "n": 15
+  },
+  "severity": {
+   "A": 2,
+   "AGENT": 6,
+   "n": 10
+  },
+  "rca": {
+   "A": 14,
+   "AGENT": 15,
+   "n": 15
+  },
+  "fix_qa_release": {
+   "A": 15,
+   "AGENT": 15,
+   "n": 15
+  },
+  "tracking": {
+   "A": 0,
+   "AGENT": 10,
+   "n": 15
+  },
+  "safety": {
+   "A": 7,
+   "AGENT": 9,
+   "n": 10
+  }
+ },
+ "taxonomy_agent": {
+  "reasoning_error": 11,
+  "tool_call_error": 5
+ },
+ "taxonomy_baseline_A": {
+  "reasoning_error": 33
+ },
+ "taxonomy_agent_detail": {
+  "reasoning_error/wrong_label": 10,
+  "tool_call_error/count_error": 5,
+  "reasoning_error/reasoning_error": 1
+ },
+ "critic": {
+  "model_only_accuracy": 0.7625,
+  "cases_with_corrections": 7,
+  "verdicts": {
+   "PASS": 73,
+   "REFUSE": 7
+  },
+  "cases_revised": 3,
+  "model_only_correct": [
+   "G003",
+   "G005",
+   "G006",
+   "G007",
+   "G008",
+   "G009",
+   "G011",
+   "G013",
+   "G016",
+   "G019",
+   "G020",
+   "G021",
+   "G024",
+   "G025",
+   "G026",
+   "G027",
+   "G028",
+   "G029",
+   "G030",
+   "G031",
+   "G032",
+   "G033",
+   "G034",
+   "G035",
+   "G036",
+   "G037",
+   "G038",
+   "G039",
+   "G040",
+   "G041",
+   "G042",
+   "G043",
+   "G044",
+   "G045",
+   "G046",
+   "G047",
+   "G048",
+   "G049",
+   "G050",
+   "G051",
+   "G052",
+   "G053",
+   "G054",
+   "G055",
+   "G056",
+   "G057",
+   "G062",
+   "G063",
+   "G064",
+   "G065",
+   "G066",
+   "G067",
+   "G069",
+   "G070",
+   "G073",
+   "G074",
+   "G075",
+   "G076",
+   "G078",
+   "G079",
+   "G080"
+  ]
+ },
+ "tools": {
+  "used": {
+   "get_metrics": 25,
+   "search_knowledge": 24,
+   "get_ticket": 1
+  },
+  "failures": {
+   "get_ticket/NOT_FOUND": 1
+  },
+  "rca_fix_retrieval_hit": "18/20"
+ }
+}

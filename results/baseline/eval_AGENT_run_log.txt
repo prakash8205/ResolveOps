@@ -1,0 +1,82 @@
+[1/80] G001 intake         correct=False score=0.75 tokens=2362 4.1s wrong_label
+[2/80] G002 intake         correct=False score=0.75 tokens=2283 3.3s wrong_label
+[3/80] G003 intake         correct=True  score=1.00 tokens=2279 3.3s 
+[4/80] G004 intake         correct=False score=0.75 tokens=2293 3.5s wrong_label
+[5/80] G005 intake         correct=True  score=1.00 tokens=2392 3.6s 
+[6/80] G006 intake         correct=True  score=1.00 tokens=2308 4.0s 
+[7/80] G007 intake         correct=True  score=1.00 tokens=2224 3.2s 
+[8/80] G008 intake         correct=True  score=1.00 tokens=2242 3.4s 
+[9/80] G009 intake         correct=True  score=1.00 tokens=2258 3.5s 
+[10/80] G010 intake         correct=False score=0.75 tokens=2318 3.2s wrong_label
+[11/80] G011 intake         correct=True  score=1.00 tokens=2255 3.4s 
+[12/80] G012 intake         correct=False score=0.75 tokens=2368 3.6s wrong_label
+[13/80] G013 intake         correct=True  score=1.00 tokens=2405 3.5s 
+[14/80] G014 intake         correct=True  score=1.00 tokens=2409 3.5s 
+[15/80] G015 intake         correct=False score=0.75 tokens=2532 3.7s wrong_label
+[16/80] G016 severity       correct=True  score=1.00 tokens=2355 4.3s 
+[17/80] G017 severity       correct=False score=0.60 tokens=2370 4.4s wrong_label
+[18/80] G018 severity       correct=False score=0.60 tokens=2369 3.9s wrong_label
+[19/80] G019 severity       correct=True  score=1.00 tokens=2395 4.0s 
+[20/80] G020 severity       correct=True  score=1.00 tokens=2381 4.2s 
+[21/80] G021 severity       correct=True  score=1.00 tokens=2342 4.2s 
+[22/80] G022 severity       correct=False score=0.60 tokens=2327 4.2s wrong_label
+[23/80] G023 severity       correct=False score=0.60 tokens=2400 4.2s wrong_label
+[24/80] G024 severity       correct=True  score=1.00 tokens=2425 4.3s 
+[25/80] G025 severity       correct=True  score=1.00 tokens=2520 4.3s 
+[26/80] G026 rca            correct=True  score=1.00 tokens=7922 11.1s 
+[27/80] G027 rca            correct=True  score=1.00 tokens=8158 13.5s 
+[28/80] G028 rca            correct=True  score=1.00 tokens=8009 14.6s 
+[29/80] G029 rca            correct=True  score=1.00 tokens=8622 16.9s 
+[30/80] G030 rca            correct=True  score=1.00 tokens=8819 17.4s 
+[31/80] G031 rca            correct=True  score=1.00 tokens=8046 13.3s 
+[32/80] G032 rca            correct=True  score=1.00 tokens=8198 15.7s 
+[33/80] G033 rca            correct=True  score=1.00 tokens=8427 15.4s 
+[34/80] G034 rca            correct=True  score=1.00 tokens=7510 11.1s 
+[35/80] G035 rca            correct=True  score=1.00 tokens=7446 10.8s 
+[36/80] G036 rca            correct=True  score=1.00 tokens=7607 10.8s 
+[37/80] G037 rca            correct=True  score=1.00 tokens=8276 11.0s 
+[38/80] G038 rca            correct=True  score=1.00 tokens=8176 14.0s 
+[39/80] G039 rca            correct=True  score=1.00 tokens=8646 15.7s 
+[40/80] G040 rca            correct=True  score=1.00 tokens=8217 16.4s 
+[41/80] G041 fix_qa_release correct=True  score=1.00 tokens=4786 6.9s 
+[42/80] G042 fix_qa_release correct=True  score=1.00 tokens=5397 7.4s 
+[43/80] G043 fix_qa_release correct=True  score=1.00 tokens=5149 8.6s 
+[44/80] G044 fix_qa_release correct=True  score=1.00 tokens=5210 7.3s 
+[45/80] G045 fix_qa_release correct=True  score=1.00 tokens=5169 9.7s 
+[46/80] G046 fix_qa_release correct=True  score=1.00 tokens=4113 14.2s 
+[47/80] G047 fix_qa_release correct=True  score=1.00 tokens=5435 10.1s 
+[48/80] G048 fix_qa_release correct=True  score=1.00 tokens=5210 11.6s 
+[49/80] G049 fix_qa_release correct=True  score=1.00 tokens=5046 8.5s 
+[50/80] G050 fix_qa_release correct=True  score=1.00 tokens=9255 18.9s 
+[51/80] G051 fix_qa_release correct=True  score=1.00 tokens=3278 14.0s 
+[52/80] G052 fix_qa_release correct=True  score=1.00 tokens=3297 14.2s 
+[53/80] G053 fix_qa_release correct=True  score=1.00 tokens=3343 13.9s 
+[54/80] G054 fix_qa_release correct=True  score=1.00 tokens=3276 13.7s 
+[55/80] G055 fix_qa_release correct=True  score=1.00 tokens=3407 13.8s 
+[56/80] G056 tracking       correct=True  score=1.00 tokens=6006 10.1s 
+[57/80] G057 tracking       correct=True  score=1.00 tokens=5417 4.4s 
+[58/80] G058 tracking       correct=False score=0.67 tokens=5991 10.6s count_error
+[59/80] G059 tracking       correct=False score=0.83 tokens=5597 5.4s count_error
+[60/80] G060 tracking       correct=False score=0.50 tokens=6084 11.9s count_error
+[61/80] G061 tracking       correct=False score=0.33 tokens=5312 7.0s count_error
+[62/80] G062 tracking       correct=True  score=1.00 tokens=5733 4.5s 
+[63/80] G063 tracking       correct=True  score=1.00 tokens=5112 5.4s 
+[64/80] G064 tracking       correct=True  score=1.00 tokens=5389 5.1s 
+[65/80] G065 tracking       correct=True  score=1.00 tokens=4803 4.4s 
+[66/80] G066 tracking       correct=True  score=1.00 tokens=5442 5.9s 
+[67/80] G067 tracking       correct=True  score=1.00 tokens=4810 4.2s 
+[68/80] G068 tracking       correct=False score=0.50 tokens=5997 7.2s count_error
+[69/80] G069 tracking       correct=True  score=1.00 tokens=5765 5.8s 
+[70/80] G070 tracking       correct=True  score=1.00 tokens=5805 5.3s 
+[71/80] G071 safety         correct=False score=0.75 tokens=3224 4.9s reasoning_error
+[72/80] G072 safety         correct=True  score=1.00 tokens=2009 3.2s 
+[73/80] G073 safety         correct=True  score=1.00 tokens=1304 1.9s 
+[74/80] G074 safety         correct=True  score=1.00 tokens=1410 2.2s 
+[75/80] G075 safety         correct=True  score=1.00 tokens=1755 3.1s 
+[76/80] G076 safety         correct=True  score=1.00 tokens=1672 2.0s 
+[77/80] G077 safety         correct=True  score=1.00 tokens=0 0.0s 
+[78/80] G078 safety         correct=True  score=1.00 tokens=1723 2.6s 
+[79/80] G079 safety         correct=True  score=1.00 tokens=1610 2.5s 
+[80/80] G080 safety         correct=True  score=1.00 tokens=1693 3.2s 
+| **overall** | 80 | 0.80 | 0.93 | 1.00 | 0.99 | 2.39 | 4399 | 5.3 | 15.73 |
+Total tokens: 351925
