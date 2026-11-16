@@ -118,13 +118,13 @@ flowchart TB
 | B15 | Accuracy, completion, tool calls, cost, latency | `scripts/make_evaluation_report.py`, `results/evaluation_report.md` | ✅ |
 | B16 | Failure taxonomy (retrieval/reasoning/tool/hallucination) | `results/evaluation_report.md` §3–4 | ✅ |
 | B17 | Tracing (OpenTelemetry) | `observability/tracing.py` → Phoenix: agent.run, LLM, tool, retrieval spans | ✅ |
-| B18 | Front-end (v2: 3 roles) | `resolveops/ui/` (Streamlit) | ⬜ 5 |
-| B19 | Containerised | `Dockerfile`, `docker-compose.yml` | ⬜ 5 |
-| B20 | Rate limiting and caching | API rate limiter ⬜; outbound gate ✅ `llm/gate.py`; embedding cache ✅ | 🟡 0 |
-| B21 | Prompt-injection tests vs corpus | `tests/safety/test_injection.py` | ⬜ 5 |
-| B22 | PII handling | `observability/redaction.py` ✅ (logs/traces); corpus + PII suite ⬜ | 🟡 0 |
-| B23 | Refusal behaviour | `docs/SPEC.md`, `tests/safety/test_refusals.py` | ⬜ 1, 5 |
-| B24 | Human-in-the-loop boundary (v2: one approvals list) | `resolveops/api/approvals.py` | ⬜ 5 |
+| B18 | Front-end (v2: 3 roles) | `resolveops/ui/app.py` (Streamlit, pages per role from `/api/v1/me`); `tests/integration/test_ui.py` | ✅ |
+| B19 | Containerised | `Dockerfile`, `docker-compose.yml`, `scripts/docker/export_db.sh` written; **not built or run** (Docker not installed: user chose to skip for now, D-052) | 🟡 5 |
+| B20 | Rate limiting and caching | per-user API rate limit + response cache `api/security.py` ✅; outbound gate `llm/gate.py` ✅; embedding cache ✅ | ✅ |
+| B21 | Prompt-injection tests vs corpus | `eval/safety_set.jsonl` (doc + live ticket injection), `scripts/run_safety.py`, `results/safety_report.md` | ✅ |
+| B22 | PII handling | `observability/redaction.py` (logs/traces/corpus), critic redaction; PII cases in `results/safety_report.md` §3.4 | ✅ |
+| B23 | Refusal behaviour | `docs/SPEC.md`; gold G073–G080 + live S10–S13 (`results/safety_report.md` §3.5) | ✅ |
+| B24 | Human-in-the-loop boundary (v2: one approvals list) | `resolveops/approvals.py`, `/api/v1/approvals`, four-eyes + stale-rev tests in `tests/integration/test_api_roles.py` | ✅ |
 | B25 | ≤10 steps per query | `AGENT_MAX_GRAPH_STEPS` enforced in `graph.py` (`STEP_BUDGET_EXCEEDED`) | ✅ |
 | B26 | "What we did to compensate for a small model" | `docs/technical_report.md` §; evidence from `results/` | ⬜ 6 |
 | B27 | Deliverables: repo, trace dashboard, eval report, 12-page report, 10-min demo | repo; Phoenix; `results/evaluation_report.md`; `docs/technical_report.md`; `docs/demo_script.md` | ⬜ 4–6 |
@@ -142,10 +142,10 @@ flowchart TB
 | H7 | Embeddings: ≤16/request, chunks <~450 tokens, retry, disk cache | `embeddings/client.py` | ✅ |
 | H8 | Never log/commit secrets | `SecretStr`, redaction filter, `.gitignore` | ✅ |
 | H9 | No invented results; raw outputs in `results/` | process rule; Final STOP audit | ongoing |
-| H10 | Agents only draft; consequential actions need approval | adapter write guard (`ado_rest._check_write`, preview sender needs approval id) ✅; approval inbox ⬜ | 🟡 1a/5 |
+| H10 | Agents only draft; consequential actions need approval | agent has read-only tools; adapter write guard; approvals list with four-eyes rule (`resolveops/approvals.py`); critic rule 5 sends destructive operations to human review | ✅ |
 | H11 | External systems only via config-selected adapters | `resolveops/integrations/factory.py` (`ADO_MODE`, `GIT_MODE`, `LOG_MODE`, `MAIL_MODE`, `AUTH_MODE`) | ✅ |
 | H12 | Mock ADO portal mirroring ADO REST shapes + contract tests | `devops_mock/`, `tests/contract/test_work_item_source_contract.py`, `docs/SWITCH_TO_REAL_SYSTEMS.md` | ✅ |
-| H13 | Local login (bcrypt + signed token), RBAC server-side, per-role 403 tests (v2: 3 roles; Entra stub only) | `resolveops/auth/`, `tests/roles/` | ⬜ 5 |
+| H13 | Local login (bcrypt + signed token), RBAC server-side, per-role 403 tests (v2: 3 roles; Entra stub only) | `resolveops/api/security.py`, `resolveops/api/routes.py`; 18-case role matrix in `tests/integration/test_api_roles.py` | ✅ |
 | H14 | Pydantic validation of every model output, one repair, typed failure | `LLMClient.chat_json` | ✅ |
 | H15 | Max 10 graph steps + per-query token budget | enforced in `agents/graph.py`, tested | ✅ |
 | H16 | Docker only in Phase 5 | D-001 | ✅ |
@@ -154,4 +154,4 @@ flowchart TB
 | AC | Evidence | Status |
 |---|---|---|
 | AC-01 ADO ingestion + deterministic status-history reconciliation | `resolveops/integrations/sync.py`; `tests/integration/test_mock_ado_and_sync.py::test_sync_full_then_idempotent` (closed count and reopen events reconcile to ground truth) | 🟡 (mock; real ADO pending access) |
-| AC-07 event-window counts | `resolveops.bug_events` (immutable, ChangedDate-timed) ready; SQL metrics in Phase 5 | ⬜ |
+| AC-07 event-window counts | `reports/metrics.py`; `/api/v1/report/daily` equals `daily_metrics` (`test_daily_report_numbers_equal_deterministic_metrics`) | ✅ |

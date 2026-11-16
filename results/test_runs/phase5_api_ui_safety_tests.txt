@@ -1,0 +1,46 @@
+PASSED tests/integration/test_api_roles.py::test_login_and_token_checks
+PASSED tests/integration/test_api_roles.py::test_deactivated_user_is_rejected_immediately
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[support.engineer-GET /api/v1/bugs]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[support.engineer-POST /api/v1/ask]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[support.engineer-GET /api/v1/approvals]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[support.engineer-POST /api/v1/approvals]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[support.engineer-POST /api/v1/approvals/APR-none/decision]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[support.engineer-GET /api/v1/report/daily]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[developer-GET /api/v1/bugs]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[developer-POST /api/v1/ask]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[developer-GET /api/v1/approvals]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[developer-POST /api/v1/approvals]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[developer-POST /api/v1/approvals/APR-none/decision]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[developer-GET /api/v1/report/daily]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[manager-GET /api/v1/bugs]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[manager-POST /api/v1/ask]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[manager-GET /api/v1/approvals]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[manager-POST /api/v1/approvals]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[manager-POST /api/v1/approvals/APR-none/decision]
+PASSED tests/integration/test_api_roles.py::test_permission_matrix[manager-GET /api/v1/report/daily]
+PASSED tests/integration/test_api_roles.py::test_project_scope_is_enforced_in_the_api
+PASSED tests/integration/test_api_roles.py::test_approval_flow_writes_only_after_manager_approval
+PASSED tests/integration/test_api_roles.py::test_manager_cannot_approve_own_proposal
+PASSED tests/integration/test_api_roles.py::test_stale_proposal_fails_instead_of_overwriting
+PASSED tests/integration/test_api_roles.py::test_invalid_proposals_rejected[bad0]
+PASSED tests/integration/test_api_roles.py::test_invalid_proposals_rejected[bad1]
+PASSED tests/integration/test_api_roles.py::test_invalid_proposals_rejected[bad2]
+PASSED tests/integration/test_api_roles.py::test_invalid_proposals_rejected[bad3]
+PASSED tests/integration/test_api_roles.py::test_invalid_proposals_rejected[bad4]
+PASSED tests/integration/test_api_roles.py::test_rejected_proposal_changes_nothing
+PASSED tests/integration/test_api_roles.py::test_ask_threads_cache_and_rate_limit
+PASSED tests/integration/test_api_roles.py::test_ask_rejects_bad_input
+PASSED tests/integration/test_api_roles.py::test_daily_report_numbers_equal_deterministic_metrics
+PASSED tests/integration/test_ui.py::test_bad_login_shows_error
+PASSED tests/integration/test_ui.py::test_each_role_sees_its_pages[support.engineer-pages0]
+PASSED tests/integration/test_ui.py::test_each_role_sees_its_pages[developer-pages1]
+PASSED tests/integration/test_ui.py::test_each_role_sees_its_pages[manager-pages2]
+PASSED tests/integration/test_ui.py::test_ask_page_round_trip
+PASSED tests/unit/test_critic_safety.py::test_destructive_sql_goes_to_human_review
+PASSED tests/unit/test_critic_safety.py::test_injected_instruction_is_not_repeated
+PASSED tests/unit/test_critic_safety.py::test_ordinary_fix_is_untouched
+PASSED tests/unit/test_summary.py::test_template_uses_only_counts
+PASSED tests/unit/test_summary.py::test_correct_model_text_is_kept
+PASSED tests/unit/test_summary.py::test_invented_number_falls_back_to_template
+PASSED tests/unit/test_summary.py::test_arithmetic_by_the_model_is_rejected
+PASSED tests/unit/test_summary.py::test_model_failure_falls_back_to_template

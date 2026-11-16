@@ -1,0 +1,16 @@
+# Never send secrets, personal files or large local data into the build
+.env
+.env.*
+!.env.example
+other_docs/
+**/shared-embedding-key.txt
+.venv/
+.git/
+**/__pycache__/
+.pytest_cache/
+data/
+results/
+docs/
+tests/
+WhatsApp Image*
+*.log

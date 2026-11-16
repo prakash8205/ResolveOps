@@ -150,6 +150,25 @@ class IntegrationSettings(_Base):
         return [p.strip() for p in self.ado_projects.split(",") if p.strip()]
 
 
+class AuthSettings(_Base):
+    """Local login (AUTH_MODE=local): signed session tokens + demo user passwords (generated, in .env)."""
+    model_config = SettingsConfigDict(env_prefix="AUTH_", env_file=ENV_FILE, extra="ignore")
+    token_secret: SecretStr = SecretStr("")              # HMAC key for session tokens
+    token_ttl_minutes: int = 480
+    demo_password_support: SecretStr = SecretStr("")
+    demo_password_developer: SecretStr = SecretStr("")
+    demo_password_manager: SecretStr = SecretStr("")
+
+
+class ApiSettings(_Base):
+    """API behaviour: per-user rate limits and response cache; where the UI finds the API."""
+    model_config = SettingsConfigDict(env_prefix="API_", env_file=ENV_FILE, extra="ignore")
+    base_url: str = "http://localhost:8000"
+    ask_per_minute: int = 6                              # per user (course key: 60 RPM shared by the team)
+    requests_per_minute: int = 120                       # per user, all other endpoints
+    cache_ttl_seconds: int = 300
+
+
 class Settings:
     """Aggregate of all setting groups. Each group validates independently."""
 
@@ -163,6 +182,8 @@ class Settings:
         self.obs = ObservabilitySettings()
         self.db = DatabaseSettings()
         self.retrieval = RetrievalSettings()
+        self.auth = AuthSettings()
+        self.api = ApiSettings()
 
     def safe_summary(self) -> dict:
         """Non-secret view of the configuration (for logs / the Admin page)."""

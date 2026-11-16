@@ -1,10 +1,10 @@
 #!/bin/zsh
 # Run all ResolveOps services from ONE terminal (in the background), and stop them together.
 #
-#   scripts/dev.sh up            start mock ADO API (8100), ResolveOps API (8000), mock portal (8502)
+#   scripts/dev.sh up            start mock ADO API (8100), ResolveOps API (8000), ResolveOps UI (8501), mock portal (8502)
 #   scripts/dev.sh up phoenix    same, plus Phoenix traces (6006, ~420 MB RAM)
 #   scripts/dev.sh status        which services are running
-#   scripts/dev.sh logs [name]   follow logs (all, or one: mock-api | api | portal | phoenix); Ctrl-C stops following only
+#   scripts/dev.sh logs [name]   follow logs (all, or one: mock-api | api | ui | portal | phoenix); Ctrl-C stops following only
 #   scripts/dev.sh down          stop everything this script started
 #
 # Logs and process ids live in data/run/ (git-ignored). PostgreSQL is started with Homebrew if it is not running.
@@ -21,6 +21,7 @@ export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 SERVICES=(
   "mock-api|8100|http://127.0.0.1:8100/_mock/health|$VENV/uvicorn devops_mock.app:app --host 127.0.0.1 --port 8100"
   "api|8000|http://127.0.0.1:8000/health|$VENV/uvicorn resolveops.api.main:app --host 127.0.0.1 --port 8000"
+  "ui|8501|http://127.0.0.1:8501/_stcore/health|$VENV/streamlit run resolveops/ui/app.py --server.port 8501 --server.headless true --browser.gatherUsageStats false"
   "portal|8502|http://127.0.0.1:8502/_stcore/health|$VENV/streamlit run devops_mock/portal/app.py --server.port 8502 --server.headless true --browser.gatherUsageStats false"
 )
 PHOENIX="phoenix|6006|http://127.0.0.1:6006/|$VENV/phoenix serve"
@@ -53,7 +54,7 @@ case "${1:-}" in
     echo "Stop everything with: scripts/dev.sh down"
     ;;
   down)
-    for name in phoenix portal api mock-api; do
+    for name in phoenix portal ui api mock-api; do
       if running "$name"; then kill "$(cat "$RUN/$name.pid")" 2>/dev/null; echo "  stopped $name"; fi
       rm -f "$RUN/$name.pid"
     done

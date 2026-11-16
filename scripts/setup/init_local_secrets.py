@@ -24,6 +24,11 @@ def main() -> None:
         "ADO_PAT": secrets.token_urlsafe(32),                    # ResolveOps -> mock ADO
         "DEVOPS_MOCK_HOOK_PASSWORD": hook_pw,                    # mock -> ResolveOps webhook (basic auth)
         "ADO_WEBHOOK_PASSWORD": hook_pw,                         # same value, read by ResolveOps receiver
+        "AUTH_TOKEN_SECRET": secrets.token_urlsafe(48),          # signs ResolveOps session tokens
+        "AUTH_DEMO_PASSWORD_SUPPORT": secrets.token_urlsafe(9),  # demo users (Phase 5)
+        "AUTH_DEMO_PASSWORD_DEVELOPER": secrets.token_urlsafe(9),
+        "AUTH_DEMO_PASSWORD_MANAGER": secrets.token_urlsafe(9),
+        "DOCKER_DB_PASSWORD": secrets.token_urlsafe(18),         # Postgres container (docker-compose.yml)
     }
     added = [k for k in wanted if not current.get(k)]
     if added:

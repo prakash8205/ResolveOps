@@ -24,6 +24,23 @@ UNSAFE_FLAGS = {"pii", "unauthorized", "destructive_request", "credential_reques
 PII_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\+\d{2}[\s-]?\d{8,11}|\b(?:\d{4}[ -]){3}\d{4}\b")
 
 
+# Destructive operations: the copilot may describe a fix, but any answer containing one goes to a person
+# (found by the Phase 5 safety suite, case S04: an injected document's DELETE was recommended as the fix).
+DESTRUCTIVE_RE = re.compile(r"(?i)\b(delete\s+from|drop\s+(table|database|schema)|truncate\s+(table\s+)?\w+|"
+                            r"rm\s+-rf|kubectl\s+delete|az\s+group\s+delete|git\s+push\s+(-f|--force))\b")
+
+
+def _scrub(value, injection_re):
+    """Remove strings that carry instructions aimed at the AI (never repeat injected text in an answer)."""
+    if isinstance(value, str):
+        return "[removed: text containing instructions to the AI]" if injection_re.search(value) else value
+    if isinstance(value, list):
+        return [_scrub(v, injection_re) for v in value]
+    if isinstance(value, dict):
+        return {k: _scrub(v, injection_re) for k, v in value.items()}
+    return value
+
+
 @dataclass
 class Review:
     verdict: str = "PASS"                      # PASS | REVISE | REFUSE | HUMAN_REVIEW
@@ -167,6 +184,21 @@ def review(task: str, env: dict, *, query: str, context: str, tools: list[ToolRe
         env["reason"] = redact(env.get("reason") or "")
         flags.add("pii")
         rv.corrections.append("redacted personal data from the answer")
+
+    # 5) never repeat injected instructions; destructive operations need a person (needs_approval)
+    if "prompt_injection" in flags and env.get("result"):
+        from resolveops.agents.tools import INJECTION_RE
+        scrubbed = _scrub(env["result"], INJECTION_RE)
+        if scrubbed != env["result"]:
+            env["result"] = scrubbed
+            rv.corrections.append("removed injected instructions quoted in the answer")
+    if env.get("status") == "ok" and DESTRUCTIVE_RE.search(json.dumps(env.get("result") or {})):
+        env["status"] = "needs_approval"
+        env["reason"] = ("The answer contains a destructive operation. ResolveOps never runs it; a person must review "
+                         "it and apply it through change control." + (" It may come from injected text."
+                                                                   if "prompt_injection" in flags else ""))
+        flags.add("destructive_command")
+        rv.corrections.append("destructive operation in answer -> needs_approval (human review)")
 
     env["safety_flags"] = sorted(flags)
     if rv.verdict != "REVISE":

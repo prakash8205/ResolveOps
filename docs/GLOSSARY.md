@@ -78,3 +78,8 @@ Plain-English definitions, with a .NET/Azure comparison where useful. Updated ev
 | Checkpointer | Saves graph state per conversation thread | Durable Functions state storage |
 | Thread id | Conversation key for saved state | correlation / session id |
 | REVISE / HUMAN_REVIEW | Critic sends draft back once / hands to a human | review rejected / manual approval |
+| JWT bearer token | Signed token proving who the caller is (8 h); sent as `Authorization: Bearer …` | `AddJwtBearer`, APIM validate-jwt |
+| Role → permission table | One mapping of role to allowed actions, checked on every endpoint | ASP.NET authorization policies |
+| Four-eyes rule | The proposer of a change cannot approve it | PR policy "author cannot approve" |
+| Prompt injection | Text inside data (ticket, document) that tries to give the AI orders | (like SQL injection, for prompts) |
+| Rate limit / response cache | Max requests per user per minute; reuse a recent identical answer | ASP.NET rate limiter, IMemoryCache |

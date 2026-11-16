@@ -22,3 +22,5 @@ data/outbox/
 data/corpus/raw/
 data/corpus/clean/
 data/run/
+data/docker/
+data/.llm_request.lock

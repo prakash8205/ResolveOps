@@ -3,7 +3,7 @@
     .venv/bin/python scripts/reset_demo_data.py
 
 1. re-seed the mock Azure DevOps (ado_mock schema, logs, ground truth)
-2. clear ResolveOps' synced copies (bugs, bug_events, sync_state, webhook_inbox)
+2. clear ResolveOps' synced copies (bugs, bug_events, sync_state, webhook_inbox) and approvals
 3. full sync from the WorkItemSource (requires the mock API running on DEVOPS_MOCK_PORT)
 """
 from __future__ import annotations
@@ -26,7 +26,8 @@ def main() -> None:
     print("seeded:", json.dumps({k: stats[k] for k in ("work_items", "revisions", "comments")}))
     apply_schema()
     with get_pool().connection() as conn:
-        conn.execute("truncate resolveops.bug_events, resolveops.bugs, resolveops.sync_state, resolveops.webhook_inbox")
+        conn.execute("truncate resolveops.bug_events, resolveops.bugs, resolveops.sync_state, resolveops.webhook_inbox, "
+                     "resolveops.approvals")
     for r in sync_all(full=True):
         print("synced:", r)
 

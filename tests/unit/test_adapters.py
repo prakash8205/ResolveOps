@@ -59,11 +59,12 @@ def test_state_mapping_and_reopen():
 def test_ado_writes_require_flag_and_approval(fake_settings, monkeypatch):
     from resolveops.integrations.ado_rest import AdoRestWorkItemSource
     monkeypatch.setenv("ADO_PAT", "x")
+    monkeypatch.setenv("ADO_ALLOW_WRITES", "false")              # explicit: .env may enable approved writes
     from resolveops.config import Settings
     src = AdoRestWorkItemSource(Settings())
     with pytest.raises(ResolveOpsError) as ei:
         src.update_fields("Alpha", 1, {"System.State": "Active"}, expected_rev=1, approval_id="APR-1")
-    assert ei.value.code == ErrorCode.APPROVAL_REQUIRED          # ADO_ALLOW_WRITES defaults to false
+    assert ei.value.code == ErrorCode.APPROVAL_REQUIRED          # writes switched off
     monkeypatch.setenv("ADO_ALLOW_WRITES", "true")
     src = AdoRestWorkItemSource(Settings())
     with pytest.raises(ResolveOpsError) as ei:

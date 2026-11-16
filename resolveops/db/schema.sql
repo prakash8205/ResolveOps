@@ -106,3 +106,27 @@ create table if not exists resolveops.knowledge_chunks (
     embedding    vector(384)
 );
 create index if not exists knowledge_chunks_cfg_idx on resolveops.knowledge_chunks (config);
+
+-- ---------------------------------------------------------------- approvals (Phase 5)
+-- Every change to Azure DevOps proposed through ResolveOps waits here for a Manager's decision.
+create table if not exists resolveops.approvals (
+    approval_id     text primary key,
+    project         text not null,
+    work_item_id    integer not null,
+    kind            text not null check (kind in ('comment', 'fields')),
+    changes         jsonb not null default '{}',
+    comment         text,
+    reason          text not null,
+    expected_rev    integer,
+    source          text not null default 'user',          -- user | agent (suggested by the copilot)
+    proposed_by     text not null,
+    proposed_at     timestamptz not null default now(),
+    status          text not null default 'pending'
+                    check (status in ('pending', 'approved', 'rejected', 'failed')),
+    decided_by      text,
+    decided_at      timestamptz,
+    decision_reason text,
+    applied_rev     integer,
+    apply_error     text
+);
+create index if not exists approvals_status_idx on resolveops.approvals (status, project);

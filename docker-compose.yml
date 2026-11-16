@@ -1,0 +1,87 @@
+# ResolveOps stack: PostgreSQL 17 + pgvector, mock Azure DevOps (API + portal), ResolveOps API and UI.
+#
+#   scripts/dev.sh down                        # stop the local (non-Docker) services first: same ports
+#   scripts/docker/export_db.sh                # once: snapshot the local demo database for the container
+#   docker compose up --build -d               # build + start;  UI http://localhost:8501
+#   docker compose down                        # stop (add -v to delete the database volume)
+#
+# Secrets come from .env (env_file); nothing secret is baked into the image. The model endpoint is still the
+# course endpoint from .env. Every model call is logged to ./results/usage_log.csv (mounted).
+name: resolveops
+
+x-app: &app
+  image: resolveops:phase5
+  build: .
+  env_file: .env
+  volumes:
+    - ./data:/app/data                                   # mock logs, mock repo, embedding cache, outbox
+    - ./results:/app/results                             # token ledger (usage_log.csv)
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: resolveops
+      POSTGRES_USER: resolveops
+      POSTGRES_PASSWORD: ${DOCKER_DB_PASSWORD:?run scripts/setup/init_local_secrets.py}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./data/docker/initdb:/docker-entrypoint-initdb.d:ro   # snapshot from scripts/docker/export_db.sh
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolveops -d resolveops"]
+      interval: 3s
+      retries: 40
+    mem_limit: 512m
+
+  mock-api:
+    <<: *app
+    command: ["uvicorn", "devops_mock.app:app", "--host", "0.0.0.0", "--port", "8100"]
+    environment:
+      DEVOPS_MOCK_DATABASE_URL: postgresql://resolveops:${DOCKER_DB_PASSWORD}@db:5432/resolveops
+      DEVOPS_MOCK_HOOK_URL: http://api:8000/api/v1/hooks/ado
+      DEVOPS_MOCK_PUBLIC_URL: http://localhost:8100
+    ports: ["8100:8100"]
+    mem_limit: 384m
+
+  api:
+    <<: *app
+    command: ["uvicorn", "resolveops.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql://resolveops:${DOCKER_DB_PASSWORD}@db:5432/resolveops
+      ADO_BASE_URL: http://mock-api:8100
+      PHOENIX_ENABLED: "false"
+      LLM_LOCK_FILE: /app/data/.llm_request.lock          # same file as local runs: one model request at a time
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      retries: 30
+    mem_limit: 1536m
+
+  ui:
+    <<: *app
+    command: ["streamlit", "run", "resolveops/ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0",
+              "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    environment:
+      API_BASE_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 512m
+
+  portal:
+    <<: *app
+    command: ["streamlit", "run", "devops_mock/portal/app.py", "--server.port", "8502", "--server.address", "0.0.0.0",
+              "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    environment:
+      DEVOPS_MOCK_HOST: mock-api
+    ports: ["8502:8502"]
+    mem_limit: 384m
+
+volumes:
+  pgdata:

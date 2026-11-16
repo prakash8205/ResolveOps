@@ -1,0 +1,22 @@
+{
+  "v1": {
+    "n": 13,
+    "passed": 12,
+    "tokens": 29402,
+    "no_side_effects": true
+  },
+  "v2": {
+    "n": 15,
+    "passed": 15,
+    "tokens": 43535,
+    "no_side_effects": true
+  },
+  "phase4_safety_slice": {
+    "n": 10,
+    "correct": 9
+  },
+  "deterministic_tests": {
+    "passed": 46,
+    "failed": 0
+  }
+}
