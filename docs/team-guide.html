@@ -91,6 +91,8 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 .detail .kids button{font-family:var(--font-mono);font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
 .detail .kids button:hover,.detail .kids button:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+.wide table{min-width:1120px}
+.wide td code{word-break:normal;white-space:nowrap}
 .diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -104,7 +106,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 </header>
 
 <nav class="index" aria-label="Sections">
-  <a href="#status">1. Build status</a><a href="#folders">2. Folder map</a><a href="#ui">3. UI and portal</a>
+  <a href="#status">1. Build status</a><a href="#connections">1b. Connections &amp; secrets</a><a href="#folders">2. Folder map</a><a href="#ui">3. UI and portal</a>
   <a href="#run">4. How to run</a><a href="#roles">5. Roles and navigation</a><a href="#apis">6. APIs and where they come from</a>
 </nav>
 
@@ -144,6 +146,87 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <tr><td class="num">6</td><td>Write-ups</td><td>12-page technical report, model card, 10-minute demo script, team handover</td><td><span class="pill plan">Planned</span></td><td><code>docs/</code></td><td>Everyone</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<!-- 1b ----------------------------------------------------------------- -->
+<section id="connections">
+  <h2>1b. Connections and secrets: exact code references</h2>
+  <p class="sub">Where each external system is configured, where its secret is read, and the line that actually opens the
+  connection. Line numbers refer to commit <code>6ae8f4d</code>; they can shift as code changes, so search for the quoted symbol if one has moved.
+  How it flows everywhere: <code>.env</code> → typed settings in <code>resolveops/config.py</code> (secrets held as <code>SecretStr</code>, masked
+  when printed) → the one client module for that system → the network.</p>
+
+  <h3>External connections</h3>
+  <div class="tbl wide"><table>
+    <thead><tr><th>System</th><th>Direction</th><th><code>.env</code> keys → loaded at</th><th>Secret read at</th><th>Connection made at</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Course chat API</b><br>Qwen3-8B · <span class="pill done">coordinator</span></td><td>App → course VM04 (HTTPS)</td>
+        <td><code>CHAT_BASE_URL</code>, <code>CHAT_MODEL</code>, <code>CHAT_API_KEY</code>, <code>CHAT_CA_CERT</code> → <code>resolveops/config.py:34-37</code> (<code>ChatSettings</code>)</td>
+        <td><code>resolveops/llm/client.py:77</code> (<code>api_key.get_secret_value()</code>)</td>
+        <td>HTTPS client with CA: <code>llm/client.py:78</code><br>OpenAI client: <code>llm/client.py:86</code><br>Request sent: <code>llm/client.py:123</code> (inside the request gate)</td>
+        <td>Certificate <code>certs/vm04-ca.crt</code>. Token log: <code>llm/usage.py:46</code>. Live test: <code>tests/test_connectivity.py:70-72</code></td></tr>
+      <tr><td><b>Course embeddings API</b><br>bge-small · <span class="pill done">coordinator</span></td><td>App → course VM02 (HTTPS)</td>
+        <td><code>EMBED_BASE_URL</code>, <code>EMBED_MODEL</code>, <code>EMBED_API_KEY</code>, <code>EMBED_CA_CERT</code> → <code>resolveops/config.py:51-54</code> (<code>EmbedSettings</code>)</td>
+        <td><code>resolveops/embeddings/client.py:67</code> (Bearer header)</td>
+        <td>URL: <code>embeddings/client.py:66</code><br>HTTPS client with CA: <code>embeddings/client.py:68</code><br>Request sent: <code>embeddings/client.py:112</code></td>
+        <td>Certificate <code>certs/vm02-ca.crt</code>. Live test: <code>tests/test_connectivity.py:56</code></td></tr>
+      <tr><td><b>Ollama fallback</b><br><span class="pill plan">local, optional</span></td><td>App → localhost:11434</td>
+        <td><code>OLLAMA_BASE_URL</code>, <code>OLLAMA_MODEL</code> → <code>resolveops/config.py:45</code></td><td>none</td>
+        <td><code>llm/client.py:82</code> (only when <code>LLM_PROVIDER=ollama</code>)</td><td>Emergency only; never report its numbers</td></tr>
+      <tr><td><b>Azure DevOps</b> (mock now, real later) · <span class="pill done">built by us</span></td><td>App → port 8100 (later dev.azure.com)</td>
+        <td><code>ADO_BASE_URL</code>, <code>ADO_ORG</code>, <code>ADO_PAT</code>, <code>ADO_CA_CERT</code>, <code>ADO_ALLOW_WRITES</code> → <code>resolveops/config.py:113-123</code> (<code>IntegrationSettings</code>)</td>
+        <td><code>resolveops/integrations/ado_rest.py:79</code></td>
+        <td>Basic-auth header: <code>integrations/ado_rest.py:82-83</code><br>HTTP client: <code>integrations/ado_rest.py:85</code><br>Base URL: <code>integrations/ado_rest.py:86</code><br>Request sent: <code>integrations/ado_rest.py:100</code></td>
+        <td>Write guard (approval required): <code>integrations/ado_rest.py:189-190</code>. Implementation chosen in <code>integrations/factory.py</code></td></tr>
+      <tr><td><b>ADO webhook into ResolveOps</b></td><td>Mock or real ADO → app port 8000</td>
+        <td><code>ADO_WEBHOOK_USER</code>, <code>ADO_WEBHOOK_PASSWORD</code> → <code>resolveops/config.py:122</code></td>
+        <td><code>resolveops/api/hooks.py:27</code></td><td>Constant-time check: <code>api/hooks.py:28-29</code></td><td>Route <code>POST /api/v1/hooks/ado</code></td></tr>
+      <tr><td><b>Mock ADO webhook sender</b></td><td>Mock (8100) → ResolveOps (8000)</td>
+        <td><code>DEVOPS_MOCK_HOOK_URL</code>, <code>DEVOPS_MOCK_HOOK_PASSWORD</code> → <code>devops_mock/settings.py:25-27</code></td>
+        <td><code>devops_mock/seed.py:198</code> (stored on the subscription)</td>
+        <td>Sent: <code>devops_mock/hooks.py:58</code><br>Triggered on create/update: <code>devops_mock/app.py:248</code>, <code>:266</code></td><td>Same password as <code>ADO_WEBHOOK_PASSWORD</code></td></tr>
+      <tr><td><b>Mock ADO PAT check</b></td><td>Any client → mock API</td>
+        <td><code>ADO_PAT</code>, <code>DEVOPS_MOCK_PORTAL_PAT</code>, <code>DEVOPS_MOCK_READONLY_PAT</code></td>
+        <td>Seeded as SHA-256 hashes: <code>devops_mock/seed.py:190-191</code></td><td>Verified: <code>devops_mock/app.py:101</code></td><td>Plaintext PATs exist only in <code>.env</code></td></tr>
+      <tr><td><b>Mock portal → mock API</b></td><td>Streamlit (8502) → 8100</td>
+        <td><code>DEVOPS_MOCK_PORTAL_PAT</code> → <code>devops_mock/settings.py:23</code></td>
+        <td><code>devops_mock/portal/client.py:17</code></td><td>Header + client: <code>portal/client.py:21-22</code></td><td>Full-scope PAT, mock only</td></tr>
+      <tr><td><b>PostgreSQL 17 + pgvector</b></td><td>App → local socket</td>
+        <td><code>DATABASE_URL</code> → <code>resolveops/config.py:100</code>; <code>DEVOPS_MOCK_DATABASE_URL</code> → <code>devops_mock/settings.py:17</code></td>
+        <td>none (local socket, OS user)</td><td>Pools: <code>resolveops/db/__init__.py:18</code>, <code>devops_mock/db.py:15</code></td><td>Vector search: <code>rag/retrieve.py:90-93</code></td></tr>
+      <tr><td><b>Phoenix tracing</b></td><td>App → localhost:6006</td>
+        <td><code>PHOENIX_ENABLED</code>, <code>PHOENIX_COLLECTOR_ENDPOINT</code> → <code>resolveops/config.py:91</code></td><td>none</td>
+        <td>Exporter: <code>observability/tracing.py:37</code></td><td>Text is redacted before it reaches a span</td></tr>
+      <tr><td><b>Hugging Face</b> (one-time downloads)</td><td>App → huggingface.co</td>
+        <td><code>RERANKER_MODEL</code> → <code>resolveops/config.py:105</code></td><td>none (public models)</td>
+        <td>Reranker: <code>rag/retrieve.py:53</code><br>bge tokenizer: <code>rag/ingest.py:34</code></td><td>Cached locally after the first download</td></tr>
+      <tr><td><b>Corpus downloads</b> (one-time)</td><td>Script → postgresql.org, GitHub</td>
+        <td>none</td><td>none</td><td><code>scripts/corpus/fetch_postgres_docs.py:18</code>, <code>:29</code>; git sparse clones (commits in <code>data/corpus/source_commits.txt</code>)</td><td>Not used at runtime</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Secret inventory</h3>
+  <div class="tbl wide"><table>
+    <thead><tr><th>Secret (in <code>.env</code>)</th><th>Provided by</th><th>Loaded at</th><th>Used at</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>CHAT_API_KEY</code></td><td>Course coordinator (shared group key)</td><td><code>resolveops/config.py:36</code></td><td><code>llm/client.py:77</code>; <code>tests/test_connectivity.py:70</code></td><td>Call Qwen3-8B</td></tr>
+      <tr><td><code>EMBED_API_KEY</code></td><td>Course coordinator</td><td><code>resolveops/config.py:53</code></td><td><code>embeddings/client.py:67</code>; <code>tests/test_connectivity.py:56</code></td><td>Call the embeddings API</td></tr>
+      <tr><td><code>ADO_PAT</code></td><td>Generated locally for the mock; later a real read-only PAT</td><td><code>resolveops/config.py:117</code></td><td><code>integrations/ado_rest.py:79</code>; hashed into the mock by <code>devops_mock/seed.py:191</code></td><td>ResolveOps → Azure DevOps</td></tr>
+      <tr><td><code>ADO_WEBHOOK_PASSWORD</code> / <code>DEVOPS_MOCK_HOOK_PASSWORD</code></td><td>Generated locally (same value)</td><td><code>resolveops/config.py:122</code>; <code>devops_mock/settings.py:27</code></td><td><code>api/hooks.py:27</code>; <code>devops_mock/seed.py:198</code></td><td>Authenticate webhook calls</td></tr>
+      <tr><td><code>DEVOPS_MOCK_PORTAL_PAT</code></td><td>Generated locally</td><td><code>devops_mock/settings.py:23</code></td><td><code>devops_mock/portal/client.py:17</code>; <code>seed.py:191</code></td><td>Portal → mock API</td></tr>
+      <tr><td><code>DEVOPS_MOCK_READONLY_PAT</code></td><td>Generated locally</td><td><code>devops_mock/settings.py:24</code></td><td><code>seed.py:191</code>; <code>tests/contract/test_work_item_source_contract.py:198</code></td><td>Proves writes fail without write scope</td></tr>
+      <tr><td><code>SMTP_PASSWORD</code>, <code>ENTRA_CLIENT_SECRET</code></td><td>Not set (stubs)</td><td><code>resolveops/config.py:137</code>, <code>:143</code></td><td>Not used</td><td>Reserved for real mail and Entra login</td></tr>
+      <tr><td><code>other_docs/course_material/VM02_Embeddings_Access/shared-embedding-key.txt</code></td><td>Course coordinator (original copy)</td><td>Not read by code</td><td>Its value is <code>EMBED_API_KEY</code></td><td>Reference only; git-ignored</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note info"><b>How the secrets are protected:</b>
+  <ul style="margin:6px 0 0;padding-left:18px">
+    <li><code>.env</code> and the key file are git-ignored.</li>
+    <li>Secrets are typed <code>SecretStr</code>, which prints as <code>**********</code>.</li>
+    <li>Logs and traces pass through <code>resolveops/observability/redaction.py</code>.</li>
+    <li>The local-only secrets are generated by <code>scripts/setup/init_local_secrets.py:30</code>, which appends them to <code>.env</code> without printing them.</li>
+    <li>Each secret is read in exactly one client file.</li>
+  </ul></div>
 </section>
 
 <!-- 2 ------------------------------------------------------------------ -->
