@@ -91,6 +91,6 @@ Streamlit or React front-end, containerised, with rate limiting and caching. Res
 
 ## Provided infrastructure (as received so far)
 
-- **Embeddings endpoint:** `https://103.42.50.41:1035/v1/embeddings`, model `bge-small-en-v1.5` (384-dim), max 16 texts per request, max 512 model tokens per text, self-signed CA certificate `vm02-ca.crt`. See `VM02_Embeddings_Access/Embedding_API_Quickstart.md`.
-- **Chat-completions endpoint:** `https://103.42.50.41:1034/v1/chat/completions` (groups 046-065, VM04), model `Qwen/Qwen3-8B`, CA certificate `vm04-ca.crt`. Limits: 1 active request per group key, 60 requests/min, 8,192 tokens input+output, output 512 default / 1,024 max. Supports streaming and tool calls; no embeddings. See `docs/Track_B_Inference_API_Learner_Guide.docx.txt`.
+- **Embeddings endpoint:** `https://103.42.50.41:1035/v1/embeddings`, model `bge-small-en-v1.5` (384-dim), max 16 texts per request, max 512 model tokens per text, self-signed CA certificate `vm02-ca.crt`. See `other_docs/course_material/VM02_Embeddings_Access/Embedding_API_Quickstart.md`.
+- **Chat-completions endpoint:** `https://103.42.50.41:1034/v1/chat/completions` (groups 046-065, VM04), model `Qwen/Qwen3-8B`, CA certificate `vm04-ca.crt`. Limits: 1 active request per group key, 60 requests/min, 8,192 tokens input+output, output 512 default / 1,024 max. Supports streaming and tool calls; no embeddings. See `other_docs/course_material/Track_B_Inference_API_Learner_Guide.docx.txt`.
 - **Starter agent skeleton:** _pending from coordinator_.

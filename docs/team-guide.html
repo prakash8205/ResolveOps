@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style>
+<title>ResolveOps Team Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column with a sticky section index; tables scroll inside their own boxes */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b2230; --muted:#5b6475; --line:#dfe3ea;
+  --accent:#2457c5; --accent-soft:#e7eefc;
+  --done:#1d7a46; --done-bg:#e3f4ea; --wip:#9a6200; --wip-bg:#fdf1db; --plan:#5b6475; --plan-bg:#eceef2; --warn:#b3261e; --warn-bg:#fbe7e5;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,-apple-system,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --surface:#181d26; --fg:#e6e9ef; --muted:#9aa3b5; --line:#2a313d;
+  --accent:#7ea2ff; --accent-soft:#1d2840;
+  --done:#6fd39a; --done-bg:#16301f; --wip:#f0b75a; --wip-bg:#33270f; --plan:#9aa3b5; --plan-bg:#232a35; --warn:#ff8a80; --warn-bg:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#181d26; --fg:#e6e9ef; --muted:#9aa3b5; --line:#2a313d;
+  --accent:#7ea2ff; --accent-soft:#1d2840;
+  --done:#6fd39a; --done-bg:#16301f; --wip:#f0b75a; --wip-bg:#33270f; --plan:#9aa3b5; --plan-bg:#232a35; --warn:#ff8a80; --warn-bg:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:grid;gap:6px;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--font-display);font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--font-display);font-size:22px;margin:0 0 4px;text-wrap:balance}
+h3{font-family:var(--font-display);font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.lede{color:var(--muted);max-width:72ch}
+nav.index{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}
+nav.index a{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--surface)}
+nav.index a:hover,nav.index a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+section{margin-top:34px;display:grid;gap:10px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+code,.mono{font-family:var(--font-mono);font-size:12.5px}
+td code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;word-break:break-word}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.done{color:var(--done);background:var(--done-bg)} .wip{color:var(--wip);background:var(--wip-bg)} .plan{color:var(--plan);background:var(--plan-bg)} .warn{color:var(--warn);background:var(--warn-bg)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--font-display);font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.note{border-left:3px solid var(--wip);background:var(--wip-bg);padding:10px 14px;border-radius:0 8px 8px 0;max-width:80ch}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;min-width:0}
+.steps li strong{font-weight:600}
+pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;white-space:pre}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card ul{margin:6px 0 0;padding-left:18px} .card li{margin:3px 0}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+/* explorer (VS Code-like) */
+.explorer{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:12px;align-items:start}
+@media (max-width:760px){.explorer{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.pane-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.pane-head .title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:auto}
+.pane-head input{flex:1 1 140px;min-width:0;font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.pane-head input:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.tbtn{font:inherit;font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+.tbtn:hover,.tbtn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.tree{max-height:560px;overflow:auto;padding:6px 0;font-size:13px}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree li ul{margin-left:14px;border-left:1px solid var(--line)}
+.node{display:flex;align-items:center;gap:6px;width:100%;text-align:left;font:inherit;font-size:13px;color:var(--fg);background:none;border:0;padding:3px 10px 3px 8px;cursor:pointer;white-space:nowrap}
+.node:hover{background:var(--bg)}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.node.sel{background:var(--accent-soft);color:var(--accent)}
+.chev{width:12px;display:inline-block;color:var(--muted);transition:transform .12s}
+.node[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.ico{width:16px;height:16px;flex:none;display:inline-grid;place-items:center;font-family:var(--font-mono);font-size:9px;font-weight:700;border-radius:3px}
+.ico.dir{color:#c99a2e}.ico.py{color:#3572a5}.ico.md{color:#5b6475}.ico.json{color:#b8860b}.ico.sql{color:#d35400}.ico.env{color:var(--warn)}.ico.crt{color:#1d7a46}.ico.html{color:#e44d26}.ico.other{color:var(--muted)}
+.node .nm{overflow:hidden;text-overflow:ellipsis}
+.node .tag{margin-left:auto;font-size:10px;font-weight:600;padding:0 6px;border-radius:999px}
+.dim .nm{opacity:.6}
+.detail{padding:16px 18px;display:grid;gap:10px}
+.detail .path{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);word-break:break-all}
+.detail h3{margin:0;font-size:18px}
+.detail dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0;font-size:14px}
+.detail dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.detail dd{margin:0;min-width:0}
+.detail .kids{display:flex;flex-wrap:wrap;gap:6px}
+.detail .kids button{font-family:var(--font-mono);font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+.detail .kids button:hover,.detail .kids button:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">IIT Kharagpur · Track B capstone · status as of 16 Nov 2026</div>
+  <h1>ResolveOps AI: team guide</h1>
+  <p class="lede">What we are building, what is finished, where everything lives in the repository, how to run it, and which APIs
+  we use (course-provided vs built by us). Scope follows <code>docs/SCOPE.md</code> (simplified v2).</p>
+</header>
+
+<nav class="index" aria-label="Sections">
+  <a href="#status">1. Build status</a><a href="#folders">2. Folder map</a><a href="#ui">3. UI and portal</a>
+  <a href="#run">4. How to run</a><a href="#roles">5. Roles and navigation</a><a href="#apis">6. APIs and where they come from</a>
+</nav>
+
+<div class="summary" aria-label="Progress summary">
+  <div class="stat"><b>5 / 8</b><span>phases complete (S, 0, 1a, 1, 2)</span></div>
+  <div class="stat"><b>161</b><span>automated tests passing</span></div>
+  <div class="stat"><b>80</b><span>frozen gold cases (Week 1 gate)</span></div>
+  <div class="stat"><b>545</b><span>knowledge-base documents</span></div>
+  <div class="stat"><b>0.588</b><span>best baseline accuracy (strategy A)</span></div>
+</div>
+
+<!-- 1 ------------------------------------------------------------------ -->
+<section id="status">
+  <h2>1. Build status: everything we have to build</h2>
+  <p class="sub">Done = built, tested and committed. Next = the phase we start now. Planned = not started.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Item</th><th>What it is</th><th>Status</th><th>Where / evidence</th><th>Course role</th></tr></thead>
+    <tbody>
+    <tr><td class="num">S</td><td>Machine setup</td><td>Python 3.11 venv, PostgreSQL 17 + pgvector, Ollama fallback, connectivity tests</td><td><span class="pill done">Done</span></td><td><code>requirements.txt</code>, <code>tests/test_connectivity.py</code></td><td>Deployment</td></tr>
+    <tr><td class="num">0</td><td>Model client</td><td>The only path to Qwen3-8B: 1 request at a time, retries 2/4/8 s, token budget, JSON validation + 1 repair, token log</td><td><span class="pill done">Done</span></td><td><code>resolveops/llm/</code></td><td>Prompt eng.</td></tr>
+    <tr><td class="num">0</td><td>Embeddings client</td><td>Batches of 16, retries, on-disk cache</td><td><span class="pill done">Done</span></td><td><code>resolveops/embeddings/</code></td><td>RAG</td></tr>
+    <tr><td class="num">0</td><td>Logging + tracing</td><td>JSON logs with redaction; OpenTelemetry traces to Phoenix</td><td><span class="pill done">Done</span></td><td><code>resolveops/observability/</code></td><td>Observability</td></tr>
+    <tr><td class="num">1a</td><td>Mock Azure DevOps</td><td>ADO-shaped REST API, 150 seeded bugs with history, hidden answer key, Streamlit portal</td><td><span class="pill done">Done</span></td><td><code>devops_mock/</code></td><td>Orchestration</td></tr>
+    <tr><td class="num">1a</td><td>Adapters + sync</td><td>Swap mock ↔ real ADO via <code>.env</code>; webhook + polling sync; contract tests</td><td><span class="pill done">Done</span></td><td><code>resolveops/integrations/</code>, <code>docs/SWITCH_TO_REAL_SYSTEMS.md</code></td><td>Orchestration</td></tr>
+    <tr><td class="num">1</td><td>Spec + gold set</td><td>What the copilot does and refuses; 80 frozen questions with answers</td><td><span class="pill done">Done</span></td><td><code>docs/SPEC.md</code>, <code>eval/gold_set.jsonl</code> (commit 0d99245)</td><td>Spec &amp; eval</td></tr>
+    <tr><td class="num">1</td><td>Prompting baseline</td><td>Strategies A / B / C (+ constrained decoding) on all 80 cases</td><td><span class="pill done">Done</span></td><td><code>results/baseline_report.md</code></td><td>Prompt eng.</td></tr>
+    <tr><td class="num">2</td><td>Knowledge base</td><td>545 docs (Kubernetes, Azure, PostgreSQL, OWASP + labelled synthetic), provenance, redaction</td><td><span class="pill done">Done</span></td><td><code>resolveops/rag/</code>, <code>data/corpus/PROVENANCE.csv</code></td><td>RAG</td></tr>
+    <tr><td class="num">2</td><td>Retrieval experiment</td><td>Chunks 256 vs 450; BM25 / dense / hybrid / +reranker; Recall@k, MRR</td><td><span class="pill done">Done</span></td><td><code>results/retrieval_report.md</code></td><td>RAG</td></tr>
+    <tr><td class="num">3</td><td>Agent</td><td>Planner → Executor → Critic; 3 tools (<code>get_ticket</code>, <code>search_knowledge</code>, <code>get_metrics</code>); saved state; ≤10 steps</td><td><span class="pill wip">Next</span></td><td><code>resolveops/agents/</code> (empty)</td><td>Orchestration</td></tr>
+    <tr><td class="num">4</td><td>Evaluation</td><td>Agent vs baseline A on the same 80 cases; failure taxonomy; cost and latency</td><td><span class="pill plan">Planned</span></td><td><code>results/evaluation_report.md</code></td><td>Spec &amp; eval / Observability</td></tr>
+    <tr><td class="num">5</td><td>ResolveOps API</td><td>Login, ask, bugs, approvals, daily report; role checks, rate limit, cache</td><td><span class="pill plan">Planned</span></td><td><code>resolveops/api/</code> (only health + webhook today)</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>ResolveOps UI</td><td>One Streamlit app, simple login, 3 roles</td><td><span class="pill plan">Planned</span></td><td><code>resolveops/ui/</code> (empty)</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>Approvals list</td><td>Proposed ticket updates wait for a Manager's approve/reject</td><td><span class="pill plan">Planned</span></td><td>API + UI</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>Daily summary</td><td>Dashboard counts + short AI summary, numbers checked by code; preview only</td><td><span class="pill plan">Planned</span></td><td><code>resolveops/reports/</code> (metrics code done)</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>Safety tests</td><td>Prompt injection (tickets + documents), PII, refusals, approval boundary</td><td><span class="pill plan">Planned</span></td><td><code>tests/safety/</code>, <code>results/safety_report.md</code></td><td>Observability &amp; safety</td></tr>
+    <tr><td class="num">5</td><td>Docker</td><td>One Dockerfile + docker-compose; built and run once</td><td><span class="pill plan">Planned</span></td><td>repo root</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">6</td><td>Write-ups</td><td>12-page technical report, model card, 10-minute demo script, team handover</td><td><span class="pill plan">Planned</span></td><td><code>docs/</code></td><td>Everyone</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 2 ------------------------------------------------------------------ -->
+<section id="folders">
+  <h2>2. Folder map: what each folder is for</h2>
+  <p class="sub">Explore it the way it looks in VS Code. Click a folder to open it, click any item to see what it is for.
+  Paths are relative to <code>~/dev/resolveops</code>.</p>
+  <div class="legend" aria-label="Tag legend"><span class="pill done">built</span><span class="pill plan">planned</span><span class="pill warn">secret</span><span class="pill wip">not in git</span><span class="pill plan">generated</span></div>
+  <div class="explorer">
+    <div class="pane">
+      <div class="pane-head">
+        <span class="title">Explorer</span>
+        <input id="tree-filter" type="search" placeholder="Filter files…" aria-label="Filter files">
+        <button class="tbtn" id="expand-all" type="button">Expand all</button>
+        <button class="tbtn" id="collapse-all" type="button">Collapse</button>
+      </div>
+      <div class="tree" id="tree" role="tree" aria-label="Repository folders"></div>
+    </div>
+    <div class="pane" aria-live="polite"><div class="detail" id="detail"></div></div>
+  </div>
+
+  <h3>How the folders connect when the app runs</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  UI["resolveops/ui<br/>(Phase 5)"] --> API["resolveops/api"]
+  API --> AG["resolveops/agents<br/>(Phase 3)"]
+  AG --> LLM["resolveops/llm"] --> CHAT(("Course chat API<br/>Qwen3-8B"))
+  AG --> RAG["resolveops/rag"] --> EMB["resolveops/embeddings"] --> EAPI(("Course embeddings API"))
+  RAG --> DB[("PostgreSQL<br/>resolveops/db")]
+  AG --> REP["resolveops/reports<br/>+ domain"] --> DB
+  AG --> INT["resolveops/integrations"] --> MOCK["devops_mock<br/>(mock Azure DevOps)"]
+  MOCK --> PORTAL["devops_mock/portal"]
+  CFG["config/ + .env + certs/"] -.-> LLM & EMB & INT
+  OBS["resolveops/observability"] -.-> PHX(("Phoenix traces"))
+  </pre></div>
+
+  <details><summary class="sub" style="cursor:pointer">Show the same information as a flat table</summary>
+  <div class="tbl"><table>
+    <thead><tr><th>Folder / file</th><th>Purpose</th><th>Contains</th></tr></thead>
+    <tbody>
+    <tr><td><code>.env</code> <span class="pill warn">secret, not in git</span></td><td>All settings and keys</td><td>Course chat + embeddings endpoint URLs and keys, mock PATs, demo passwords, mode switches (<code>ADO_MODE</code>, <code>AUTH_MODE</code>…). Share privately, never in chat or git. Template: <code>.env.example</code></td></tr>
+    <tr><td><code>certs/</code></td><td>Connection to the course endpoints</td><td>CA certificates: <code>vm04-ca.crt</code> (chat API), <code>vm02-ca.crt</code> (embeddings API). Used to verify HTTPS.</td></tr>
+    <tr><td><code>other_docs/</code></td><td>Reference material, not used by the app</td><td>Team tracker and PRD (.docx), coordinator material (embeddings quickstart incl. the git-ignored key file, API learner guide), original build prompt, personal files</td></tr>
+    <tr><td><code>config/</code></td><td>Business rules as data</td><td><code>state_mapping.json</code> (ADO state → status), <code>routing.json</code> (area → team), <code>sla_policy.json</code> (P1–P4 targets)</td></tr>
+    <tr><td><code>resolveops/</code></td><td>The ResolveOps application (Python package)</td><td>Subfolders below</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/config.py</code></td><td>Typed settings loader</td><td>Reads <code>.env</code> into validated settings; keys are masked</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/llm/</code></td><td><b>Connection to the chat endpoint</b></td><td>Client, request gate (1 in flight, ≤60/min), token estimates and budgets, JSON repair, token ledger</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/embeddings/</code></td><td><b>Connection to the embeddings endpoint</b></td><td>Batching, retries, SQLite cache</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/integrations/</code></td><td><b>Connection to external systems</b></td><td>Azure DevOps REST client (mock or real), code repo, logs, mail (preview), identity; sync engine; state mapping</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/db/</code></td><td>Database schema</td><td><code>schema.sql</code>: bugs, bug_events, approvals (planned), users, knowledge tables</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/domain/</code></td><td>Policy code</td><td>SLA clock, routing, escalation rule</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/reports/</code></td><td>Metrics</td><td>Deterministic raised / fixed / closed / reopened / backlog / SLA counts</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/rag/</code></td><td>Knowledge base</td><td>Loaders, ingestion, chunking, BM25 + vector + hybrid search, reranker, experiment</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/evaluation/</code></td><td>Exam harness</td><td>Prompts, strategies A/B/C, answer schemas, deterministic scoring, runner</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/observability/</code></td><td>Logs and traces</td><td>Redaction, JSON logging, Phoenix tracing</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/api/</code></td><td>ResolveOps REST API</td><td>Today: <code>/health</code> + ADO webhook. Phase 5: login, ask, approvals, report</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/agents/</code>, <code>auth/</code>, <code>ui/</code></td><td>Phases 3 and 5</td><td>Empty placeholders: agent graph, login/roles, <b>ResolveOps UI</b></td></tr>
+    <tr><td><code>devops_mock/</code></td><td>Our stand-in for Azure DevOps</td><td><code>app.py</code> (REST API), <code>store.py</code> (rules), <code>wiql.py</code> (queries), <code>seed.py</code> (150 bugs), <code>portal/</code> (<b>mock portal UI</b>)</td></tr>
+    <tr><td><code>eval/</code></td><td>The frozen exam</td><td><code>gold_set.jsonl</code> + checksum, <code>concepts.py</code>, <code>retrieval_set.jsonl</code>, builder scripts</td></tr>
+    <tr><td><code>data/seed/</code></td><td>Answer key</td><td><code>ground_truth.jsonl</code>: true category / root cause / fix for each seeded bug (never shown to the model)</td></tr>
+    <tr><td><code>data/mock_repo/</code></td><td>Fake source code</td><td>22 small files containing the seeded defects (used for fix drafts)</td></tr>
+    <tr><td><code>data/corpus/</code></td><td>Knowledge-base sources</td><td><code>PROVENANCE.csv</code>, <code>ATTRIBUTION.md</code>, <code>synthetic/</code> (runbooks, red-team docs); <code>raw/</code> downloads <span class="pill warn">not in git</span></td></tr>
+    <tr><td><code>data/mock_logs/</code>, <code>data/cache/</code>, <code>data/outbox/</code></td><td>Generated working data <span class="pill warn">not in git</span></td><td>Seeded app logs, embedding cache, report previews</td></tr>
+    <tr><td><code>results/</code></td><td>Every reported number</td><td><code>usage_log.csv</code> (tokens), <code>baseline/</code>, <code>retrieval/</code>, the reports, test runs</td></tr>
+    <tr><td><code>tests/</code></td><td>Automated tests</td><td><code>unit/</code> (no network), <code>integration/</code> (Postgres), <code>contract/</code> (ADO contract), <code>test_connectivity.py</code> (live endpoints)</td></tr>
+    <tr><td><code>scripts/</code></td><td>Helper commands</td><td>Reset demo data, secrets generator, smoke test, corpus download, report generator</td></tr>
+    <tr><td><code>docs/</code></td><td>Documentation</td><td>PRD, brief, SPEC, SCOPE, PLAN, DECISIONS, GLOSSARY, switch guide, <code>explainers/</code> per phase</td></tr>
+    </tbody>
+  </table></div>
+  </details>
+</section>
+
+<!-- 3 ------------------------------------------------------------------ -->
+<section id="ui">
+  <h2>3. UI and portal: do we need to shrink them?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Mock DevOps portal (built)</h3>
+      <p><code>devops_mock/portal/</code>, port 8502. A stand-in for Azure Boards: bug list with filters, board, work-item page, create bug.</p>
+      <p><b>Recommendation: keep as is and freeze it.</b> It is finished and small (one file), and it is <b>not</b> the graded product UI. It only shows where the bugs come from. In the demo, show it for about 30 seconds.</p>
+    </div>
+    <div class="card">
+      <h3>ResolveOps app (not built yet)</h3>
+      <p><code>resolveops/ui/</code>, port 8501. The graded front-end: login and the copilot. Already reduced in scope v2: <b>3 roles</b> and <b>4 pages</b> in total, instead of 7 roles with separate UIs.</p>
+      <p><b>No further shrinking needed.</b> It is the minimum the course asks for (a front-end with a human-approval step).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ------------------------------------------------------------------ -->
+<section id="run">
+  <h2>4. How to run (what works today)</h2>
+  <div class="note info"><b>New teammate:</b> clone the repo, then get <code>.env</code> and <code>certs/</code> privately from Kaustubh. Then run
+  <code>python3.11 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt</code> and
+  <code>.venv/bin/python scripts/setup/init_local_secrets.py</code>. A full README with Mac setup comes in Phase 5.</div>
+  <ol class="steps">
+    <li><strong>Start the database</strong> (once per login; runs in the background)<pre>brew services start postgresql@17</pre></li>
+    <li><strong>Start the mock Azure DevOps API</strong> (keep this terminal open), port 8100<pre>.venv/bin/uvicorn devops_mock.app:app --port 8100</pre></li>
+    <li><strong>Reset the demo data</strong> (150 bugs, exactly as seeded; run whenever you've edited bugs)<pre>.venv/bin/python scripts/reset_demo_data.py</pre></li>
+    <li><strong>Open the mock portal</strong>, then browse to http://localhost:8502. No login: you act as "Portal Admin".<pre>.venv/bin/streamlit run devops_mock/portal/app.py --server.port 8502</pre></li>
+    <li><strong>Start the ResolveOps API</strong> (optional today), port 8000. Interactive API docs are at http://localhost:8000/docs<pre>.venv/bin/uvicorn resolveops.api.main:app --port 8000</pre></li>
+    <li><strong>See traces</strong> (optional; uses about 420 MB RAM), at http://localhost:6006<pre>.venv/bin/phoenix serve</pre></li>
+    <li><strong>Run the tests</strong> (no tokens used)<pre>.venv/bin/pytest -q</pre></li>
+  </ol>
+  <p class="sub">Stop servers with Ctrl-C when you're done; each uses 150–400 MB of RAM.</p>
+</section>
+
+<!-- 5 ------------------------------------------------------------------ -->
+<section id="roles">
+  <h2>5. Roles and navigation</h2>
+  <div class="note"><b>Not available yet.</b> Role-based login is built in Phase 5. Today the only UI is the mock portal, which has
+  no login. The table below is the agreed design (<code>docs/SCOPE.md</code>), so the team can prepare the demo.</div>
+  <h3>Mock portal today (no roles)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Page</th><th>What you can do</th></tr></thead>
+    <tbody>
+      <tr><td>Bugs</td><td>Filter by state, area, priority, assignee, title; click a row to open it</td></tr>
+      <tr><td>Board</td><td>Open bugs in columns by state; toggle Closed; open a card</td></tr>
+      <tr><td>Work item</td><td>Fields, description, repro steps, attachments, comments (add), history; change state / assignee / priority / blocked</td></tr>
+      <tr><td>New bug</td><td>Create a bug (sends a webhook to ResolveOps if its API is running)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>ResolveOps app after Phase 5 (planned)</h3>
+  <p class="sub">Run <code>.venv/bin/streamlit run resolveops/ui/app.py</code> → http://localhost:8501 → log in with a demo user (passwords in <code>.env</code>).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Login</th><th>Projects</th><th>Pages</th><th>Can do</th><th>Blocked (server returns 403)</th></tr></thead>
+    <tbody>
+      <tr><td><code>support.engineer</code></td><td>Alpha, Beta</td><td>Ask Copilot · Bugs</td><td>Triage questions, bug lookup, see triage suggestions</td><td>Approvals, Dashboard, proposing changes</td></tr>
+      <tr><td><code>developer</code></td><td>Alpha only</td><td>Ask Copilot · Bugs</td><td>Root-cause analysis with citations, fix ideas, propose a ticket update</td><td>Any Beta data, Approvals, Dashboard</td></tr>
+      <tr><td><code>manager</code></td><td>Alpha, Beta</td><td>Ask Copilot · Bugs · Approvals · Dashboard</td><td>Approve / reject proposed updates, view metrics and the daily summary</td><td>Nothing in scope (cannot deploy or send email; nobody can)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 6 ------------------------------------------------------------------ -->
+<section id="apis">
+  <h2>6. APIs and where they come from</h2>
+  <h3>Provided by the course coordinator</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>API</th><th>Used for</th><th>Config / cert</th><th>Limits</th><th>Called from</th></tr></thead>
+    <tbody>
+      <tr><td><b>Chat completions</b>, model <code>Qwen/Qwen3-8B</code> (OpenAI-compatible)</td><td>Every model call: baseline runs, agent (Phase 3), summary</td><td><code>CHAT_*</code> in <code>.env</code>, <code>certs/vm04-ca.crt</code></td><td>1 active request per group key (shared by all 6 of us), 60/min, 8,192 tokens, ≤1,024 output</td><td><code>resolveops/llm/client.py</code> only</td></tr>
+      <tr><td><b>Embeddings</b>, model <code>bge-small-en-v1.5</code> (384-d)</td><td>Turning documents and questions into vectors for search</td><td><code>EMBED_*</code> in <code>.env</code>, <code>certs/vm02-ca.crt</code></td><td>≤16 texts per request, &lt;512 tokens each</td><td><code>resolveops/embeddings/client.py</code> only</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Built by us</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>API</th><th>Endpoints</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mock Azure DevOps</b> (port 8100, <code>devops_mock/app.py</code>). Same URLs and JSON as real ADO, PAT login</td>
+        <td><code>GET …/_apis/wit/workitems/{id}</code> · <code>GET …/workitems?ids=</code> · <code>POST …/wiql</code> · <code>POST …/workitems/$Bug</code> · <code>PATCH …/workitems/{id}</code> · <code>GET …/updates</code> · <code>GET/POST …/comments</code> · <code>GET /_apis/projects</code> · <code>GET/POST /_apis/hooks/subscriptions</code></td>
+        <td><span class="pill done">Done</span></td></tr>
+      <tr><td><b>ResolveOps API</b> (port 8000, <code>resolveops/api/</code>)</td>
+        <td><code>GET /health</code> · <code>POST /api/v1/hooks/ado</code> (receives mock/real ADO webhooks)</td><td><span class="pill done">Done</span></td></tr>
+      <tr><td></td><td><code>POST /api/v1/login</code> · <code>POST /api/v1/ask</code> · <code>GET /api/v1/bugs</code> · <code>GET/POST /api/v1/approvals</code> · <code>GET /api/v1/report/daily</code></td><td><span class="pill plan">Phase 5</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Third-party, used only to download things (no runtime dependency)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Service</th><th>What we downloaded</th></tr></thead>
+    <tbody>
+      <tr><td>GitHub (public repos)</td><td>Kubernetes, Azure and OWASP documentation (licences in <code>data/corpus/ATTRIBUTION.md</code>)</td></tr>
+      <tr><td>postgresql.org</td><td>PostgreSQL 17 documentation pages</td></tr>
+      <tr><td>Hugging Face</td><td>Reranker model (MiniLM cross-encoder) and the bge tokenizer: run locally on CPU</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Real systems later (switch in <code>.env</code>)</h3>
+  <p>Azure DevOps (<code>dev.azure.com</code>, read-only PAT), Microsoft Entra ID login, SMTP and Azure Monitor are documented in
+  <code>docs/SWITCH_TO_REAL_SYSTEMS.md</code> but not connected in this capstone.</p>
+</section>
+
+<script>
+// Folder tree data: [name, description, tag, children?]. tag: built | planned | secret | ignored | generated | ""
+const T = (n, d, tag = "", kids) => ({ n, d, tag, kids });
+const TREE = T("resolveops", "Project root (~/dev/resolveops). Everything the team needs is in here; open folders on the left to explore.", "", [
+  T(".env", "All settings and secrets: course chat + embeddings endpoint URLs and keys, mock PATs, demo passwords, mode switches (ADO_MODE, AUTH_MODE…). Share privately; never paste in chat or commit.", "secret"),
+  T(".env.example", "Safe template of .env with placeholders. Copy it to .env on a new laptop and fill in the values.", "built"),
+  T(".gitignore", "Keeps secrets, caches, downloads and personal files out of git.", "built"),
+  T("requirements.txt", "Direct Python dependencies with pinned versions (like PackageReferences in a .csproj).", "built"),
+  T("requirements.lock.txt", "Every installed package with its exact version, for an identical install.", "built"),
+  T("pytest.ini", "Test settings: which folders hold tests and which markers exist (connectivity, contract, integration).", "built"),
+  T(".venv", "The project's private Python environment (installed packages). Recreate with pip install -r requirements.txt.", "ignored"),
+  T("certs", "CA certificates that let us verify the course's HTTPS endpoints. Used by the chat and embeddings clients.", "built", [
+    T("vm04-ca.crt", "Certificate for the course chat API (Qwen3-8B, VM04).", "built"),
+    T("vm02-ca.crt", "Certificate for the course embeddings API (VM02).", "built"),
+  ]),
+  T("config", "Business rules as editable data, so a real organisation can change them without code changes.", "built", [
+    T("state_mapping.json", "Azure DevOps states → ResolveOps statuses (New, In Progress, Fixed…) and which states count as open, resolved or closed.", "built"),
+    T("routing.json", "Area path → owning team (e.g. Alpha\\Checkout → Checkout).", "built"),
+    T("sla_policy.json", "Resolution targets per priority (P1 24 h … P4 720 h), at-risk threshold, report cutoff 18:30 IST.", "built"),
+  ]),
+  T("resolveops", "The ResolveOps application itself (Python package). Each subfolder is one part of the system.", "built", [
+    T("config.py", "Reads .env into typed, validated settings; secrets are masked when printed.", "built"),
+    T("errors.py", "Typed error codes shared by all layers (UNAUTHORIZED, TOKEN_BUDGET_EXCEEDED, MALFORMED_MODEL_OUTPUT…).", "built"),
+    T("llm", "Connection to the course chat endpoint. The ONLY way the app calls the model.", "built", [
+      T("client.py", "Sends chat requests: retries 2/4/8 s, token-window checks, strips <think>, validates JSON with one repair, logs tokens, traces.", "built"),
+      T("gate.py", "Queue that allows one request at a time across all processes, at most one per second (the group key limit).", "built"),
+      T("tokens.py", "Token estimates and per-query token budgets.", "built"),
+      T("json_utils.py", "Pulls JSON out of messy model replies; compact schema hints for repair prompts.", "built"),
+      T("usage.py", "Writes one row per model call to results/usage_log.csv.", "built"),
+    ]),
+    T("embeddings", "Connection to the course embeddings endpoint.", "built", [
+      T("client.py", "Batches of 16, retries, on-disk cache so documents are never embedded twice.", "built"),
+    ]),
+    T("integrations", "Connection to external systems through swappable adapters (mock now, real later via .env).", "built", [
+      T("base.py", "The interfaces: WorkItemSource, CodeRepoSource, LogSource, NotificationSender, IdentityProvider.", "built"),
+      T("ado_rest.py", "Azure DevOps REST client, the same code for the mock and real ADO. Enforces project scope and approval-gated writes.", "built"),
+      T("factory.py", "Picks the implementation for each adapter from .env (like DI registration).", "built"),
+      T("sync.py", "Copies work items and their change history into ResolveOps (webhook + polling fallback).", "built"),
+      T("state_mapping.py", "Applies config/state_mapping.json; detects reopen transitions.", "built"),
+      T("code_repo.py", "Read-only access to source files (mock repo now).", "built"),
+      T("logs.py", "Sanitised application logs (secrets and personal data redacted).", "built"),
+      T("notifications.py", "Mail adapter: preview only (writes to data/outbox), SMTP is a stub.", "built"),
+      T("identity.py", "Local login with bcrypt passwords; Entra ID is a stub.", "built"),
+    ]),
+    T("db", "Database schema for ResolveOps.", "built", [
+      T("schema.sql", "Tables: bugs, bug_events, sync_state, webhook_inbox, users, knowledge_documents, knowledge_chunks (with vectors).", "built"),
+    ]),
+    T("domain", "Business policy in code.", "built", [T("policy.py", "SLA clock, team routing, escalation rule.", "built")]),
+    T("reports", "Deterministic metrics, no AI involved.", "built", [T("metrics.py", "Raised / fixed / QA verified / closed / reopened / backlog / SLA lists for any window.", "built")]),
+    T("rag", "Knowledge base and search.", "built", [
+      T("loaders.py", "Reads the downloaded Kubernetes, Azure, PostgreSQL and OWASP docs.", "built"),
+      T("synthetic.py", "Builds incident notes from resolved bugs (with the leakage guard), loads runbooks and red-team docs.", "built"),
+      T("ingest.py", "Redact → chunk (256/450 tokens) → embed → store in Postgres; writes the provenance ledger.", "built"),
+      T("retrieve.py", "Search: BM25, vector, hybrid (RRF), reranker; project access check before ranking; citations.", "built"),
+      T("experiment.py", "Retrieval experiment: Hit@k, Recall@k, MRR per configuration.", "built"),
+    ]),
+    T("evaluation", "The exam harness for the 80 gold cases.", "built", [
+      T("prompts.py", "System prompts, policy text and few-shot examples.", "built"),
+      T("strategies.py", "Strategies A (few-shot), B (decomposition), C (self-consistency).", "built"),
+      T("schemas.py", "Answer contract as Pydantic models.", "built"),
+      T("scoring.py", "Deterministic grading and failure labels.", "built"),
+      T("context.py", "Turns tickets, logs and events into compact prompt text.", "built"),
+      T("harness.py", "Runs cases one at a time, resumable, saves every raw output.", "built"),
+    ]),
+    T("observability", "Logs and traces.", "built", [
+      T("logging.py", "JSON logs.", "built"), T("redaction.py", "Removes keys, tokens, e-mails, card numbers from text.", "built"),
+      T("tracing.py", "OpenTelemetry spans sent to Phoenix.", "built"),
+    ]),
+    T("api", "ResolveOps REST API (FastAPI, port 8000).", "built", [
+      T("main.py", "App entry point; /health today. Login, ask, bugs, approvals and report endpoints come in Phase 5.", "built"),
+      T("hooks.py", "Receives Azure DevOps webhooks and syncs the changed bug.", "built"),
+    ]),
+    T("agents", "Planner → Executor → Critic agent with 3 tools.", "planned"),
+    T("auth", "Login tokens and role/project checks for the API.", "planned"),
+    T("ui", "The ResolveOps app: login, Ask Copilot, Bugs, Approvals, Dashboard (3 roles).", "planned"),
+  ]),
+  T("devops_mock", "Our stand-in for Azure DevOps (port 8100). Same URLs and JSON as the real service, so switching later is a .env change.", "built", [
+    T("app.py", "The REST API: work items, WIQL queries, updates, comments, service hooks.", "built"),
+    T("store.py", "Rules: revisions, state transitions, auto dates, optimistic concurrency.", "built"),
+    T("wiql.py", "Turns ADO's WIQL queries into safe SQL.", "built"),
+    T("process.py", "Bug states and allowed transitions.", "built"),
+    T("hooks.py", "Sends webhooks to ResolveOps when a bug changes.", "built"),
+    T("seed.py", "Creates the 150 demo bugs with 6 weeks of history (same result every run).", "built"),
+    T("seed_catalog.py", "The 24 bug types with their hidden root causes and fixes.", "built"),
+    T("schema.sql", "Mock's own tables (schema ado_mock).", "built"),
+    T("portal", "The mock DevOps portal UI (Streamlit, port 8502). Finished; keep frozen.", "built", [
+      T("app.py", "Pages: Bugs, Board, Work item, New bug.", "built"),
+      T("client.py", "Calls the mock API over REST.", "built"),
+    ]),
+  ]),
+  T("eval", "The frozen exam and retrieval test set.", "built", [
+    T("gold_set.jsonl", "80 gold questions with answers (frozen in commit 0d99245).", "built"),
+    T("GOLD_SET.sha256", "Checksum proving the gold set has not changed.", "built"),
+    T("concepts.py", "Synonym lists used to grade free-text answers.", "built"),
+    T("build_gold_set.py", "Builds the gold set from the seeded answer key.", "built"),
+    T("retrieval_set.jsonl", "56 labelled search queries (incl. 16 hand-written hard ones).", "built"),
+    T("build_retrieval_set.py", "Builds the retrieval queries.", "built"),
+  ]),
+  T("data", "Working data for the demo.", "built", [
+    T("seed", "Answer key.", "built", [T("ground_truth.jsonl", "True category, root cause and fix for every seeded bug. Never shown to the model.", "built")]),
+    T("mock_repo", "22 small fake source files containing the seeded defects (used for fix drafts).", "built"),
+    T("corpus", "Knowledge-base sources.", "built", [
+      T("PROVENANCE.csv", "Every document's source, licence, checksum and version.", "built"),
+      T("ATTRIBUTION.md", "Licence credits required by CC BY / CC BY-SA.", "built"),
+      T("synthetic", "Hand-written runbooks (15) and red-team documents (5).", "built"),
+      T("raw", "Downloaded public docs (Kubernetes, Azure, PostgreSQL, OWASP).", "ignored"),
+    ]),
+    T("mock_logs", "Seeded application logs per bug.", "generated"),
+    T("cache", "Embedding cache (SQLite).", "generated"),
+    T("outbox", "Report previews (no e-mail is sent).", "generated"),
+  ]),
+  T("results", "Every number we report comes from a file in here.", "built", [
+    T("usage_log.csv", "Token ledger: one row per model call, with model and endpoint.", "built"),
+    T("baseline_report.md", "Week 1 prompting baseline and how the model breaks.", "built"),
+    T("retrieval_report.md", "Chunking and retriever comparison.", "built"),
+    T("baseline", "Raw outputs and summaries of strategies A, A-constrained, B, C.", "built"),
+    T("retrieval", "Per-query rankings and the experiment summary.", "built"),
+    T("test_runs", "Saved test results.", "built"),
+  ]),
+  T("tests", "Automated tests (161 passing).", "built", [
+    T("unit", "Fast tests, no network, no tokens.", "built"),
+    T("integration", "Tests that need the local Postgres (separate test database).", "built"),
+    T("contract", "Same tests against the mock or real Azure DevOps.", "built"),
+    T("test_connectivity.py", "Live checks of the course endpoints, Postgres and the reranker.", "built"),
+  ]),
+  T("scripts", "Helper commands.", "built", [
+    T("reset_demo_data.py", "Restores the 150 demo bugs exactly as seeded.", "built"),
+    T("make_baseline_report.py", "Builds baseline tables from results/.", "built"),
+    T("smoke_clients.py", "Quick live check of the model and embeddings clients.", "built"),
+    T("setup", "init_local_secrets.py: creates local-only mock secrets in .env.", "built"),
+    T("corpus", "fetch_postgres_docs.py: downloads PostgreSQL docs.", "built"),
+  ]),
+  T("docs", "Documentation for the team and the examiners.", "built", [
+    T("TRACK_B_BRIEF.md", "Course requirements (these override everything).", "built"),
+    T("SCOPE.md", "What we will build (simplified v2).", "built"),
+    T("PRD.md", "Original product design.", "built"),
+    T("SPEC.md", "What the copilot does and refuses; scoring rules.", "built"),
+    T("PLAN.md", "Architecture and requirement traceability.", "built"),
+    T("DECISIONS.md", "Every design decision and why.", "built"),
+    T("GLOSSARY.md", "Terms explained with .NET/Azure comparisons.", "built"),
+    T("SWITCH_TO_REAL_SYSTEMS.md", "How to move from mocks to real Azure DevOps, Entra, SMTP.", "built"),
+    T("CORPUS_PROPOSAL.md", "Approved knowledge-base sources.", "built"),
+    T("explainers", "Plain-English explainer per phase.", "built"),
+  ]),
+  T("other_docs", "Reference material moved out of the way; nothing in the app uses it.", "built", [
+    T("README.md", "What is in this folder.", "built"),
+    T("team_files", "Team progress tracker (.xlsx) and PRD (.docx).", "built"),
+    T("course_material", "Coordinator material: embeddings quickstart (with the secret key file), API learner guide, a duplicate certificate.", "secret"),
+    T("personal", "Personal files.", "ignored"),
+  ]),
+]);
+
+const TAGS = { built: ["done", "built"], planned: ["plan", "planned"], secret: ["warn", "secret"], ignored: ["wip", "not in git"], generated: ["plan", "generated"] };
+const treeEl = document.getElementById("tree"), detailEl = document.getElementById("detail");
+let selectedBtn = null;
+
+function icon(node) {
+  if (node.kids) return ["dir", "▸"];
+  const ext = node.n.includes(".") ? node.n.split(".").pop() : "";
+  const map = { py: ["py", "PY"], md: ["md", "MD"], json: ["json", "{}"], jsonl: ["json", "{}"], sql: ["sql", "DB"], env: ["env", "!"], example: ["env", "!"],
+    crt: ["crt", "🔒"], csv: ["json", "CSV"], txt: ["md", "TXT"], ini: ["other", "⚙"], sha256: ["other", "#"], html: ["html", "<>"], gitignore: ["other", "⊘"] };
+  return map[ext] || ["other", "•"];
+}
+
+function walk(node, path, fn) { fn(node, path); (node.kids || []).forEach(k => walk(k, path + "/" + k.n, fn)); }
+
+function render(node, path, depth) {
+  const li = document.createElement("li");
+  li.setAttribute("role", "none");
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "node"; btn.setAttribute("role", "treeitem");
+  btn.style.paddingLeft = (8 + depth * 0) + "px";
+  btn.dataset.path = path;
+  const [cls, glyph] = icon(node);
+  const chev = node.kids ? '<span class="chev" aria-hidden="true">›</span>' : '<span class="chev" aria-hidden="true"></span>';
+  const ico = node.kids ? '<span class="ico dir" aria-hidden="true">▣</span>' : `<span class="ico ${cls}" aria-hidden="true">${glyph}</span>`;
+  const tag = node.tag && node.tag !== "built" ? `<span class="tag pill ${TAGS[node.tag][0]}">${TAGS[node.tag][1]}</span>` : "";
+  btn.innerHTML = `${chev}${ico}<span class="nm">${node.n}${node.kids ? "/" : ""}</span>${tag}`;
+  if (node.tag === "planned" || node.tag === "ignored" || node.tag === "generated") btn.classList.add("dim");
+  li.appendChild(btn);
+  if (node.kids) {
+    const ul = document.createElement("ul"); ul.setAttribute("role", "group");
+    node.kids.forEach(k => ul.appendChild(render(k, path + "/" + k.n, depth + 1)));
+    const open = depth === 0;
+    ul.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    li.appendChild(ul);
+    btn.addEventListener("click", () => { const o = btn.getAttribute("aria-expanded") === "true"; setOpen(btn, !o); select(btn, node, path); });
+  } else {
+    btn.addEventListener("click", () => select(btn, node, path));
+  }
+  return li;
+}
+
+function setOpen(btn, open) { btn.setAttribute("aria-expanded", String(open)); const ul = btn.nextElementSibling; if (ul) ul.hidden = !open; }
+
+function select(btn, node, path) {
+  if (selectedBtn) selectedBtn.classList.remove("sel");
+  selectedBtn = btn; btn.classList.add("sel");
+  const [cls] = icon(node);
+  const kind = node.kids ? "Folder" : "File";
+  const tag = node.tag ? `<span class="pill ${TAGS[node.tag][0]}">${TAGS[node.tag][1]}</span>` : "";
+  const kids = node.kids ? `<dt>Contains</dt><dd class="kids">${node.kids.map(k => `<button type="button" data-go="${path}/${k.n}">${k.n}${k.kids ? "/" : ""}</button>`).join("")}</dd>` : "";
+  detailEl.innerHTML = `<div class="path">${path.replace(/^resolveops/, "~/dev/resolveops")}${node.kids ? "/" : ""}</div>
+    <h3>${node.n}${node.kids ? "/" : ""}</h3>
+    <dl><dt>Type</dt><dd>${kind} ${tag}</dd><dt>Purpose</dt><dd>${node.d}</dd>${kids}</dl>`;
+  detailEl.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.go)));
+}
+
+function goTo(path) {
+  const btn = treeEl.querySelector(`[data-path="${CSS.escape(path)}"]`);
+  if (!btn) return;
+  let ul = btn.closest("ul");
+  while (ul && ul !== treeEl.firstChild) { ul.hidden = false; const p = ul.previousElementSibling; if (p) p.setAttribute("aria-expanded", "true"); ul = ul.parentElement.closest("ul"); }
+  btn.click(); if (btn.getAttribute("aria-expanded") === "false") setOpen(btn, true);
+  btn.scrollIntoView({ block: "nearest" }); btn.focus();
+}
+
+const rootUl = document.createElement("ul"); rootUl.setAttribute("role", "group");
+rootUl.appendChild(render(TREE, "resolveops", 0)); treeEl.appendChild(rootUl);
+select(treeEl.querySelector(".node"), TREE, "resolveops");
+
+document.getElementById("expand-all").addEventListener("click", () => treeEl.querySelectorAll('.node[aria-expanded]').forEach(b => setOpen(b, true)));
+document.getElementById("collapse-all").addEventListener("click", () => treeEl.querySelectorAll('.node[aria-expanded]').forEach((b, i) => setOpen(b, i === 0)));
+
+document.getElementById("tree-filter").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  treeEl.querySelectorAll("li").forEach(li => { li.hidden = false; });
+  if (!q) return;
+  const nodes = [];
+  walk(TREE, "resolveops", (n, p) => nodes.push([n, p]));
+  const keep = new Set();
+  nodes.forEach(([n, p]) => {
+    if ((n.n + " " + n.d).toLowerCase().includes(q)) { const parts = p.split("/"); for (let i = 1; i <= parts.length; i++) keep.add(parts.slice(0, i).join("/")); }
+  });
+  treeEl.querySelectorAll(".node").forEach(b => {
+    const li = b.parentElement, p = b.dataset.path;
+    li.hidden = !keep.has(p);
+    if (keep.has(p) && b.hasAttribute("aria-expanded")) setOpen(b, true);
+  });
+});
+</script>
+
+<footer>Source of truth: the repository (<code>docs/SCOPE.md</code>, <code>docs/PLAN.md</code>, <code>results/</code>). Numbers on this page come from <code>results/baseline_report.md</code>, <code>results/retrieval_report.md</code> and the test runs.</footer>
+</div>
+
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true});</script></body></html>

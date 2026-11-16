@@ -1,6 +1,6 @@
 # Secrets
 .env
-VM02_Embeddings_Access/shared-embedding-key.txt
+**/shared-embedding-key.txt
 
 # Python
 .venv/
