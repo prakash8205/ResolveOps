@@ -1,0 +1,13 @@
+{
+  "_comment": "Area path -> owning team (routing policy). Edit per organisation.",
+  "areas": {
+    "Alpha\\Payments Gateway": "Payments",
+    "Alpha\\Checkout": "Checkout",
+    "Alpha\\Notifications": "Notifications",
+    "Alpha\\Ledger": "Ledger",
+    "Beta\\Identity": "Identity",
+    "Beta\\Search": "Search",
+    "Beta\\Reporting": "Reporting",
+    "Beta\\Mobile API": "Mobile"
+  }
+}

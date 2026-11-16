@@ -1,0 +1,8 @@
+{
+  "_comment": "Resolution SLA by current ADO Priority (contractual), calendar hours from System.CreatedDate to first Resolved. No pause rules in v1.",
+  "resolution_hours": {"1": 24, "2": 72, "3": 240, "4": 720},
+  "at_risk_fraction": 0.75,
+  "report_timezone": "Asia/Kolkata",
+  "report_cutoff_local": "18:30",
+  "ageing_threshold_days": 14
+}

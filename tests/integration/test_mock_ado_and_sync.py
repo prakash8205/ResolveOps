@@ -108,3 +108,44 @@ def test_webhook_receiver(rops_env, mock_ado_server):
         row = c.execute("select processed_at, error from resolveops.webhook_inbox where delivery_id=%s",
                         (payload["id"],)).fetchone()
     assert row["processed_at"] is not None and row["error"] is None
+
+
+@pytest.mark.parametrize("project,day", [("Alpha", "2026-11-13"), ("Alpha", "2026-11-10"), ("Beta", "2026-11-11")])
+def test_daily_metrics_match_independent_replay(rops_env, project, day):
+    """Recompute the evening-report counts straight from the mock's raw revisions (independent code path)."""
+    from datetime import date
+
+    import psycopg
+    from psycopg.rows import dict_row
+
+    from resolveops.db import get_pool
+    from resolveops.integrations.sync import sync_all
+    from resolveops.reports.metrics import daily_metrics, window
+    sync_all(full=True)
+    start, end = window(date.fromisoformat(day))
+    with psycopg.connect(TEST_DSN, row_factory=dict_row) as c:
+        ups = c.execute("select u.work_item_id, u.rev, u.changed_at, u.fields from ado_mock.work_item_updates u "
+                        "join ado_mock.work_items w on w.id = u.work_item_id where w.project=%s "
+                        "order by u.work_item_id, u.rev", (project,)).fetchall()
+    resolved_like, open_like = {"Resolved", "In QA", "QA Verified", "Closed"}, {"New", "Triaged", "Active"}
+    exp = {"raised": set(), "fixed": set(), "closed": set(), "reopened": set()}
+    state_at_end: dict[int, str] = {}
+    for u in ups:
+        st = u["fields"].get("System.State")
+        if u["rev"] == 1 and start <= u["changed_at"] < end:
+            exp["raised"].add(u["work_item_id"])
+        if st and start <= u["changed_at"] < end:
+            if st["newValue"] == "Resolved":
+                exp["fixed"].add(u["work_item_id"])
+            if st["newValue"] == "Closed":
+                exp["closed"].add(u["work_item_id"])
+            if st.get("oldValue") in resolved_like and st["newValue"] in open_like:
+                exp["reopened"].add(u["work_item_id"])
+        if st and u["changed_at"] < end:
+            state_at_end[u["work_item_id"]] = st["newValue"]
+    backlog = {w for w, s in state_at_end.items() if s not in ("Closed", "Removed")}
+    with get_pool().connection() as conn:
+        got = daily_metrics(conn, project, date.fromisoformat(day))
+    assert set(got.raised) == exp["raised"] and set(got.fixed) == exp["fixed"]
+    assert set(got.closed) == exp["closed"] and set(got.reopened) == exp["reopened"]
+    assert set(got.backlog) == backlog

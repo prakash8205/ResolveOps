@@ -29,3 +29,8 @@ Short architecture decision records (ADR-style). Newest last.
 | D-023 | 2026-11-16 | Writes off by default (`ADO_ALLOW_WRITES=false`) and require approval id in adapter | HITL enforced at the last layer | UI-only checks |
 | D-024 | 2026-11-16 | SMTP, Azure Monitor, Entra as documented stubs | Out of scope / no real e-mails; interfaces + docs ready | implementing now |
 | D-025 | 2026-11-16 | Backlog = items not in closed/removed categories (resolved-but-not-closed still counts) | Matches PRD "open at window end"; to confirm in SPEC | open-category only |
+| D-026 | 2026-11-16 | Deterministic scoring only (concept groups, exact fields, exact counts); no LLM-as-judge | Only one ≤8B model allowed; a weak judge adds noise and cost; deterministic = reproducible | Qwen3-8B as judge |
+| D-027 | 2026-11-16 | Gold contexts frozen inside gold_set.jsonl | Baseline reproducible even if the DB changes | building context at run time |
+| D-028 | 2026-11-16 | SLA clock uses current ADO Priority (contractual); suggested severity is separate | PRD: never override contractual priority | SLA by suggested severity |
+| D-029 | 2026-11-16 | Severity slice balanced (5 within SLA/at risk, 5 breached); 4 cases where reported severity ≠ policy | Avoid a "always breached" shortcut | random sample (8/10 breached) |
+| D-030 | 2026-11-16 | Baseline per-case token budget 40k (agents later use AGENT_QUERY_TOKEN_BUDGET) | Measure natural cost of strategies, esp. self-consistency | 12k cap |
