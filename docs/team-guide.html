@@ -326,6 +326,14 @@ flowchart LR
   never see Homebrew. Fix once by creating <code>~/.zshenv</code> with
   <code>eval "$(/opt/homebrew/bin/brew shellenv)"</code> and
   <code>export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"</code>, then open a new terminal tab (or run <code>source ~/.zshenv</code>).</div>
+  <h3>Quick start: everything from one terminal</h3>
+  <ol class="steps">
+    <li><strong>Start all services in the background</strong>: PostgreSQL, mock ADO API (8100), ResolveOps API (8000), mock portal (8502). Add <code>phoenix</code> at the end for traces (6006).<pre>cd ~/dev/resolveops && scripts/dev.sh up</pre></li>
+    <li><strong>Check what's running</strong> and <strong>follow the logs</strong> (Ctrl-C stops following, not the services)<pre>scripts/dev.sh status</pre><pre>scripts/dev.sh logs portal</pre></li>
+    <li><strong>Stop everything</strong> (frees RAM)<pre>scripts/dev.sh down</pre></li>
+  </ol>
+  <p class="sub">Logs and process ids are in <code>data/run/</code>. If a port is already used, for example because you started a service by hand, the script skips it and <code>status</code> shows "started elsewhere".</p>
+  <h3>Or step by step (one terminal tab per service)</h3>
   <ol class="steps">
     <li><strong>Go to the project folder</strong> (every command below assumes you are here)<pre>cd ~/dev/resolveops</pre></li>
     <li><strong>Start the database</strong> (once per login; runs in the background)<pre>brew services start postgresql@17</pre></li>

@@ -21,3 +21,4 @@ data/mock_logs/
 data/outbox/
 data/corpus/raw/
 data/corpus/clean/
+data/run/
