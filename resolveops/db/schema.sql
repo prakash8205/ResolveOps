@@ -75,3 +75,34 @@ create table if not exists resolveops.users (
     active        boolean not null default true,
     created_at    timestamptz not null default now()
 );
+
+-- ---------------------------------------------------------------- knowledge base (Phase 2)
+create extension if not exists vector;
+
+create table if not exists resolveops.knowledge_documents (
+    doc_id           text primary key,
+    source           text not null,                  -- k8s | azure | postgres | owasp | incident | runbook | redteam
+    source_type      text not null,                  -- public | synthetic
+    title            text not null,
+    url              text,
+    licence          text not null,
+    version          integer not null default 1,
+    sha256           text not null,
+    projects         text[] not null default '{}',   -- ACL: empty = visible to every project
+    redaction_status text not null,
+    injection_test   boolean not null default false,
+    n_tokens         integer,
+    text             text not null,
+    ingested_at      timestamptz not null default now()
+);
+
+create table if not exists resolveops.knowledge_chunks (
+    chunk_id     text primary key,                   -- <doc_id>#<config>-<ord>
+    doc_id       text not null references resolveops.knowledge_documents(doc_id) on delete cascade,
+    config       text not null,                      -- c256 | c450
+    ord          integer not null,
+    text         text not null,
+    n_tokens     integer not null,
+    embedding    vector(384)
+);
+create index if not exists knowledge_chunks_cfg_idx on resolveops.knowledge_chunks (config);

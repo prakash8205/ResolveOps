@@ -19,3 +19,5 @@ WhatsApp Image*.jpeg
 data/.llm_request.lock
 data/mock_logs/
 data/outbox/
+data/corpus/raw/
+data/corpus/clean/

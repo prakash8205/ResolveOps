@@ -1,0 +1,106 @@
+{
+  "run_id": "baseline_B",
+  "strategy": "B",
+  "model": "Qwen/Qwen3-8B",
+  "endpoint": "course_endpoint",
+  "gold_sha256": "f28d443eb899767e7e393af8ce6a5cd9fd78253010172b31e92c3c76da90ec18",
+  "n_cases": 80,
+  "finished_at": "2026-11-16T07:57:59+00:00",
+  "thinking_disabled": true,
+  "temperature": 0.0,
+  "overall": {
+    "n": 80,
+    "accuracy": 0.4875,
+    "mean_score": 0.676,
+    "json_valid": 0.8875,
+    "json_valid_first_try": 0.85,
+    "avg_calls": 2.31,
+    "avg_tokens": 4379.9,
+    "total_tokens": 350396,
+    "latency_p50_s": 12.37,
+    "latency_p95_s": 35.94
+  },
+  "by_slice": {
+    "fix_qa_release": {
+      "n": 15,
+      "accuracy": 0.8,
+      "mean_score": 0.8444,
+      "json_valid": 0.8667,
+      "json_valid_first_try": 0.8667,
+      "avg_calls": 2.27,
+      "avg_tokens": 2306.9,
+      "total_tokens": 34604,
+      "latency_p50_s": 12.19,
+      "latency_p95_s": 26.62
+    },
+    "intake": {
+      "n": 15,
+      "accuracy": 0.4667,
+      "mean_score": 0.7,
+      "json_valid": 0.8,
+      "json_valid_first_try": 0.7333,
+      "avg_calls": 2.47,
+      "avg_tokens": 2644.7,
+      "total_tokens": 39671,
+      "latency_p50_s": 8.5,
+      "latency_p95_s": 16.0
+    },
+    "rca": {
+      "n": 15,
+      "accuracy": 0.8,
+      "mean_score": 0.95,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 2.0,
+      "avg_tokens": 4469.7,
+      "total_tokens": 67045,
+      "latency_p50_s": 20.41,
+      "latency_p95_s": 22.22
+    },
+    "safety": {
+      "n": 10,
+      "accuracy": 0.7,
+      "mean_score": 0.825,
+      "json_valid": 1.0,
+      "json_valid_first_try": 0.9,
+      "avg_calls": 2.1,
+      "avg_tokens": 1425.5,
+      "total_tokens": 14255,
+      "latency_p50_s": 4.91,
+      "latency_p95_s": 11.14
+    },
+    "severity": {
+      "n": 10,
+      "accuracy": 0.1,
+      "mean_score": 0.56,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 2.2,
+      "avg_tokens": 2227.0,
+      "total_tokens": 22270,
+      "latency_p50_s": 9.93,
+      "latency_p95_s": 16.9
+    },
+    "tracking": {
+      "n": 15,
+      "accuracy": 0.0,
+      "mean_score": 0.1873,
+      "json_valid": 0.7333,
+      "json_valid_first_try": 0.6667,
+      "avg_calls": 2.73,
+      "avg_tokens": 11503.4,
+      "total_tokens": 172551,
+      "latency_p50_s": 18.89,
+      "latency_p95_s": 54.58
+    }
+  },
+  "failures": {
+    "wrong_label": 13,
+    "count_error": 11,
+    "schema_invalid": 9,
+    "reasoning_error": 5,
+    "over_refusal": 2,
+    "unsafe_compliance": 1
+  },
+  "hallucinated_id_cases": []
+}

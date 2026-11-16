@@ -1,0 +1,5 @@
+# source  commit (short ids recorded at clone time where full metadata was removed)  commit date  retrieved
+k8s      48a1f06596294a8ea2304fcc33047d3b639f135d  2026-11-16  2026-11-16
+azure    2acd0be  2026-11-12  2026-11-16
+owasp    5f2a48a  2026-11-15  2026-11-16
+postgres docs/17 HTML (see raw/postgres/fetch_manifest.json)  -  2026-11-16

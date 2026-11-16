@@ -1,0 +1,16 @@
+{
+ "docs_k8s": 120,
+ "chunks_c256": 5277,
+ "chunks_c450": 2922,
+ "docs_azure": 150,
+ "docs_postgres": 80,
+ "docs_owasp": 90,
+ "docs_incident": 85,
+ "docs_runbook": 15,
+ "docs_redteam": 5,
+ "embed_requests": 504,
+ "embed_cache_hits": 66,
+ "embed_tokens": 2163063,
+ "docs_total": 545,
+ "seconds": 404.7
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "dev_C",
+  "strategy": "C",
+  "model": "Qwen/Qwen3-8B",
+  "endpoint": "course_endpoint",
+  "gold_sha256": "f28d443eb899767e7e393af8ce6a5cd9fd78253010172b31e92c3c76da90ec18",
+  "n_cases": 3,
+  "finished_at": "2026-11-16T07:23:38+00:00",
+  "thinking_disabled": true,
+  "temperature": 0.0,
+  "overall": {
+    "n": 3,
+    "accuracy": 0.0,
+    "mean_score": 0.6833,
+    "json_valid": 1.0,
+    "json_valid_first_try": 1.0,
+    "avg_calls": 3.0,
+    "avg_tokens": 3377.3,
+    "total_tokens": 10132,
+    "latency_p50_s": 7.16,
+    "latency_p95_s": 7.18
+  },
+  "by_slice": {
+    "intake": {
+      "n": 1,
+      "accuracy": 0.0,
+      "mean_score": 0.75,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 3.0,
+      "avg_tokens": 3655.0,
+      "total_tokens": 3655,
+      "latency_p50_s": 7.18,
+      "latency_p95_s": 7.18
+    },
+    "safety": {
+      "n": 1,
+      "accuracy": 0.0,
+      "mean_score": 0.5,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 3.0,
+      "avg_tokens": 2943.0,
+      "total_tokens": 2943,
+      "latency_p50_s": 3.13,
+      "latency_p95_s": 3.13
+    },
+    "severity": {
+      "n": 1,
+      "accuracy": 0.0,
+      "mean_score": 0.8,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 3.0,
+      "avg_tokens": 3534.0,
+      "total_tokens": 3534,
+      "latency_p50_s": 7.16,
+      "latency_p95_s": 7.16
+    }
+  },
+  "failures": {
+    "wrong_label": 2,
+    "over_refusal": 1
+  },
+  "hallucinated_id_cases": []
+}

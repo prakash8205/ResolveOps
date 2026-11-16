@@ -1,0 +1,24 @@
+{
+ "run_id": "phase1_thinking_probe",
+ "model": "Qwen/Qwen3-8B",
+ "endpoint": "course_endpoint",
+ "at": "2026-11-16T12:51:29",
+ "cases": [
+  {
+   "label": "enable_thinking_true",
+   "has_think_tag": false,
+   "reasoning_field": false,
+   "completion_tokens": 290,
+   "prompt_tokens": 103,
+   "content": "To determine if the SLA is breached, we need to calculate the elapsed time between the bug's creation date and the current date, and compare it to the SLA of 72 hours.\n\n### Step-by-step reasoning:\n\n1. **Creation Time:** 2026-11-10 14:05 IST  \n2. **Current Time:** 2026-11-13 18:30 IST  \n3. **Time Difference:**\n   - From 14:05 on 2026-11-10 to 14:05 on 2026-11-13 is **72 hours**.\n   - From 14:05 to 18:30 on 2026-11-13 is an additional **4 hours and 25 minutes**.\n\n4. **Total Elapsed Time:**  \n   - 72 hours + 4 hours 25 minutes = **76 hours 25 minutes**\n\n5. **SLA Threshold:** 72 hours  \n   - Since the elapsed time is **greater than 72 hours**, the SLA is **breached**.\n\n### Final Answer:\n```json\n{\n  \"elapsed_hours\": 76.42,\n  \"breached\": true\n}\n```"
+  },
+  {
+   "label": "enable_thinking_false",
+   "has_think_tag": false,
+   "reasoning_field": false,
+   "completion_tokens": 290,
+   "prompt_tokens": 103,
+   "content": "To determine if the SLA is breached, we need to calculate the elapsed time between the bug's creation date and the current date, and compare it to the SLA of 72 hours.\n\n### Step-by-step reasoning:\n\n1. **Creation Time:** 2026-11-10 14:05 IST  \n2. **Current Time:** 2026-11-13 18:30 IST  \n3. **Time Difference:**\n   - From 14:05 on 2026-11-10 to 14:05 on 2026-11-13 is **72 hours**.\n   - From 14:05 to 18:30 on 2026-11-13 is an additional **4 hours and 25 minutes**.\n\n4. **Total Elapsed Time:**  \n   - 72 hours + 4 hours 25 minutes = **76 hours 25 minutes**\n\n5. **SLA Threshold:** 72 hours  \n   - Since the elapsed time is **greater than 72 hours**, the SLA is **breached**.\n\n### Final Answer:\n```json\n{\n  \"elapsed_hours\": 76.42,\n  \"breached\": true\n}\n```"
+  }
+ ]
+}

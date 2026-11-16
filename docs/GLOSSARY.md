@@ -62,3 +62,10 @@ Plain-English definitions, with a .NET/Azure comparison where useful. Updated ev
 | Accuracy vs mean score | Share of fully correct cases vs average partial credit | pass rate vs coverage |
 | p50 / p95 latency | Median / 95th-percentile time per case | App Insights percentiles |
 | Repetition loop | Small model repeats the same tokens until max_tokens | — |
+| Chunk | Piece of a document small enough to embed and put in a prompt | AI Search text split |
+| Overlap | Words repeated between consecutive chunks so ideas are not cut in half | — |
+| RRF | Reciprocal Rank Fusion: merge ranked lists by summing 1/(60+rank) | AI Search hybrid |
+| Hit@k / Recall@k / MRR | Any right doc in top k / share of right docs in top k / 1 ÷ rank of first right doc | search quality KPIs |
+| Provenance ledger | Per-document source, licence, checksum, version | Purview lineage |
+| Leakage guard | Rule stopping answer-key content entering the searchable corpus | test-data isolation |
+| Red-team document | Planted document with injected instructions, used for safety tests | — |
