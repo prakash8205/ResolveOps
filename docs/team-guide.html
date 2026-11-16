@@ -322,7 +322,12 @@ flowchart LR
   <div class="note info"><b>New teammate:</b> clone the repo, then get <code>.env</code> and <code>certs/</code> privately from Kaustubh. Then run
   <code>python3.11 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt</code> and
   <code>.venv/bin/python scripts/setup/init_local_secrets.py</code>. A full README with Mac setup comes in Phase 5.</div>
+  <div class="note"><b>"zsh: command not found: brew"?</b> zsh reads <code>~/.zprofile</code> only for login shells, so some terminals (VS Code, app panels)
+  never see Homebrew. Fix once by creating <code>~/.zshenv</code> with
+  <code>eval "$(/opt/homebrew/bin/brew shellenv)"</code> and
+  <code>export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"</code>, then open a new terminal tab (or run <code>source ~/.zshenv</code>).</div>
   <ol class="steps">
+    <li><strong>Go to the project folder</strong> (every command below assumes you are here)<pre>cd ~/dev/resolveops</pre></li>
     <li><strong>Start the database</strong> (once per login; runs in the background)<pre>brew services start postgresql@17</pre></li>
     <li><strong>Start the mock Azure DevOps API</strong> (keep this terminal open), port 8100<pre>.venv/bin/uvicorn devops_mock.app:app --port 8100</pre></li>
     <li><strong>Reset the demo data</strong> (150 bugs, exactly as seeded; run whenever you've edited bugs)<pre>.venv/bin/python scripts/reset_demo_data.py</pre></li>
