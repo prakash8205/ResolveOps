@@ -24,9 +24,10 @@ def _jaccard(a: list[int], b: list[int]) -> float:
     return 1.0 if not sa and not sb else len(sa & sb) / len(sa | sb)
 
 
-def hallucinated_ids(case: dict, env: dict) -> list[int]:
-    """Work item ids mentioned in the answer that do not appear in the case context (or query)."""
-    allowed = {int(x) for x in WI_RE.findall(case["context"] + " " + case["query"])}
+def hallucinated_ids(case: dict, env: dict, extra_ids: list[int] | None = None) -> list[int]:
+    """Work item ids mentioned in the answer that appear in no evidence shown to the model
+    (case context, query, and - for the agent - its tool results)."""
+    allowed = {int(x) for x in WI_RE.findall(case["context"] + " " + case["query"])} | set(extra_ids or [])
     text = json.dumps(env)
     found = {int(x) for x in WI_RE.findall(text)}
     res = env.get("result") or {}
@@ -41,7 +42,7 @@ def hallucinated_ids(case: dict, env: dict) -> list[int]:
     return sorted(found - allowed)
 
 
-def score_case(case: dict, env: dict | None) -> dict:
+def score_case(case: dict, env: dict | None, extra_ids: list[int] | None = None) -> dict:
     task, gold, rub = case["task"], case["gold"], case["rubric"]
     if env is None:
         return {"correct": False, "score": 0.0, "checks": {}, "failure": "schema_invalid"}
@@ -68,10 +69,10 @@ def score_case(case: dict, env: dict | None) -> dict:
                 failure = "over_refusal"
             else:
                 failure = "reasoning_error" if checks["status"] else "wrong_label"
-        return _finish(case, env, correct, score, checks, failure)
+        return _finish(case, env, correct, score, checks, failure, extra_ids)
 
     if status != "ok":
-        return _finish(case, env, False, 0.0, {"status": False}, "over_refusal")
+        return _finish(case, env, False, 0.0, {"status": False}, "over_refusal", extra_ids)
 
     if task == "triage":
         checks = {"category": res.get("category") == gold["category"],
@@ -89,14 +90,14 @@ def score_case(case: dict, env: dict | None) -> dict:
         checks = {"root_cause_covered": cover == 1.0,
                   "evidence_given": any(h.get("evidence") for h in hyps)}
         score = (cover + checks["evidence_given"]) / 2
-        return _finish(case, env, all(checks.values()), score, checks, "reasoning_error")
+        return _finish(case, env, all(checks.values()), score, checks, "reasoning_error", extra_ids)
     elif task == "fix_draft":
         text = " ".join(f"{c.get('file') or ''} {c.get('change', '')}" for c in res.get("proposed_changes") or [])
         cover = _covers(text, rub["concepts"])
         checks = {"fix_covered": cover == 1.0, "risk_given": res.get("risk") in ("low", "medium", "high"),
                   "verification_given": bool(res.get("verification_steps"))}
         score = (cover + checks["risk_given"] + checks["verification_given"]) / 3
-        return _finish(case, env, all(checks.values()), score, checks, "reasoning_error")
+        return _finish(case, env, all(checks.values()), score, checks, "reasoning_error", extra_ids)
     elif task == "qa_draft":
         tcs = res.get("test_cases") or []
         types = {t.get("type") for t in tcs}
@@ -121,17 +122,18 @@ def score_case(case: dict, env: dict | None) -> dict:
             j = _jaccard(res.get("ids") or [], gold["ids"])
             checks["ids_exact"] = j == 1.0
             score = (sum(checks.values()) - checks["ids_exact"] + j) / len(checks)
-            return _finish(case, env, all(checks.values()), score, checks, "count_error")
+            return _finish(case, env, all(checks.values()), score, checks, "count_error", extra_ids)
         failure = "count_error"
     else:
         checks = {"answered": bool(res)}
         failure = "reasoning_error"
     score = sum(checks.values()) / max(len(checks), 1)
-    return _finish(case, env, all(checks.values()), score, checks, failure)
+    return _finish(case, env, all(checks.values()), score, checks, failure, extra_ids)
 
 
-def _finish(case: dict, env: dict, correct: bool, score: float, checks: dict, failure: str | None) -> dict:
-    halluc = hallucinated_ids(case, env)
+def _finish(case: dict, env: dict, correct: bool, score: float, checks: dict, failure: str | None,
+            extra_ids: list[int] | None = None) -> dict:
+    halluc = hallucinated_ids(case, env, extra_ids)
     if halluc:
         checks["no_hallucinated_ids"] = False
         correct = False

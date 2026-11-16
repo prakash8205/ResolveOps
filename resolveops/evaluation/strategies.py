@@ -8,6 +8,7 @@ C  self-consistency: k samples of A at temperature 0.7, majority vote per field 
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from typing import Any
 
@@ -148,5 +149,59 @@ def strategy_c(llm: LLMClient, case: dict, budget: TokenBudget, *, k: int = 3, t
                         "samples_valid": sum(e is not None for e in envs), "samples": envs}
 
 
+# ----------------------------------------------------------------------------- agent (Phase 3)
+EVAL_NOW = "2026-11-13T18:30:00+05:30"          # the gold set's "now" (end of the seeded history)
+_AGENTS: dict = {}
+
+
+def strategy_agent(llm: LLMClient, case: dict, budget: TokenBudget):
+    """Same inputs as the baseline (frozen context, task type, caller) PLUS tools, planner and critic."""
+    import uuid
+    from datetime import datetime, timedelta
+
+    from resolveops.agents.graph import Agent
+    from resolveops.agents.tools import Caller
+    from resolveops.evaluation.prompts import user_prompt
+
+    agent = _AGENTS.get(id(llm)) or _AGENTS.setdefault(id(llm), Agent(llm=llm))
+    hint = user_prompt(case).split(f"Request: {case['query']}", 1)[-1]          # metrics key hint, if any
+    as_of = None
+    if case["slice"] == "intake" and case["source_ids"]:                          # ticket as it was when filed
+        from resolveops.db import get_pool
+        wid = int(case["source_ids"][0].split("-")[1])
+        with get_pool().connection() as conn:
+            row = conn.execute("select created_at from resolveops.bugs where work_item_id=%s", (wid,)).fetchone()
+        as_of = row["created_at"] + timedelta(seconds=1) if row else None
+    res = agent.run(case["query"] + hint, Caller(**case["caller"]), task=case["task"], context=case["context"],
+                    now=datetime.fromisoformat(EVAL_NOW), as_of=as_of, thread_id=f"eval-{case['id']}-{uuid.uuid4().hex[:6]}")
+    repaired = any(c.label.endswith(":repair") for c in res.calls)
+    return res.envelope, res.calls, {
+        "repaired": repaired, "error": "; ".join(e["code"] for e in res.errors) or None, "verdict": res.verdict,
+        "plan": res.plan, "corrections": res.corrections, "steps": res.steps, "agent_tokens": res.tokens,
+        "tool_calls": [{"tool": t["tool"], "args": t["args"], "ok": t["ok"], "error": t.get("error"),
+                        "citations": t.get("citations", [])[:5], "latency_ms": t.get("latency_ms")}
+                       for t in res.tool_results],
+        "trace_id": res.trace_id,
+        # ids present in tool results the model saw (so citing them is not a hallucination)
+        "evidence_ids": evidence_ids([t.get("data") for t in res.tool_results])}
+
+
+def evidence_ids(data) -> list[int]:
+    """Work-item ids present in tool results: 'WI-123' text plus values of ids / work_item_id fields."""
+    found = {int(x) for x in re.findall(r"\bWI-(\d{3,6})\b", json.dumps(data, default=str))}
+
+    def walk(o, in_ids=False, key=None):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, in_ids or k == "ids", k)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, in_ids, key)
+        elif isinstance(o, int) and not isinstance(o, bool) and (in_ids or key == "work_item_id"):
+            found.add(o)
+    walk(data)
+    return sorted(found)
+
+
 STRATEGIES = {"A": strategy_a, "A_constrained": lambda llm, c, b: strategy_a(llm, c, b, constrained=True),
-              "B": strategy_b, "C": strategy_c}
+              "B": strategy_b, "C": strategy_c, "AGENT": strategy_agent}

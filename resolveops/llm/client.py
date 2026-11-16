@@ -45,6 +45,7 @@ class ChatResult:
     endpoint: str
     retries: int = 0
     finish_reason: str | None = None
+    label: str = ""
 
     @property
     def total_tokens(self) -> int:
@@ -146,7 +147,7 @@ class LLMClient:
             c_tok = usage.completion_tokens if usage else 0
             result = ChatResult(text=strip_think(raw), raw_text=raw, prompt_tokens=p_tok, completion_tokens=c_tok,
                                 latency_s=latency, model=self.model, endpoint=self.endpoint, retries=retries,
-                                finish_reason=choice.finish_reason)
+                                finish_reason=choice.finish_reason, label=label)
             sp.set_attribute("llm.token_count.prompt", p_tok)
             sp.set_attribute("llm.token_count.completion", c_tok)
             sp.set_attribute("llm.latency_s", round(latency, 3))

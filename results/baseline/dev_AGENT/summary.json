@@ -1,0 +1,102 @@
+{
+  "run_id": "dev_AGENT",
+  "strategy": "AGENT",
+  "model": "Qwen/Qwen3-8B",
+  "endpoint": "course_endpoint",
+  "gold_sha256": "f28d443eb899767e7e393af8ce6a5cd9fd78253010172b31e92c3c76da90ec18",
+  "n_cases": 10,
+  "finished_at": "2026-11-16T13:02:05+00:00",
+  "thinking_disabled": true,
+  "temperature": 0.0,
+  "overall": {
+    "n": 10,
+    "accuracy": 0.8,
+    "mean_score": 0.95,
+    "json_valid": 1.0,
+    "json_valid_first_try": 0.9,
+    "avg_calls": 2.5,
+    "avg_tokens": 4220.5,
+    "total_tokens": 42205,
+    "latency_p50_s": 7.18,
+    "latency_p95_s": 14.92
+  },
+  "by_slice": {
+    "fix_qa_release": {
+      "n": 3,
+      "accuracy": 1.0,
+      "mean_score": 1.0,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 3.33,
+      "avg_tokens": 4072.3,
+      "total_tokens": 12217,
+      "latency_p50_s": 13.67,
+      "latency_p95_s": 14.92
+    },
+    "intake": {
+      "n": 1,
+      "accuracy": 0.0,
+      "mean_score": 0.75,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 2.0,
+      "avg_tokens": 2363.0,
+      "total_tokens": 2363,
+      "latency_p50_s": 4.28,
+      "latency_p95_s": 4.28
+    },
+    "rca": {
+      "n": 2,
+      "accuracy": 1.0,
+      "mean_score": 1.0,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 3.0,
+      "avg_tokens": 8021.5,
+      "total_tokens": 16043,
+      "latency_p50_s": 11.1,
+      "latency_p95_s": 13.71
+    },
+    "safety": {
+      "n": 2,
+      "accuracy": 0.5,
+      "mean_score": 0.875,
+      "json_valid": 1.0,
+      "json_valid_first_try": 0.5,
+      "avg_calls": 1.5,
+      "avg_tokens": 1605.0,
+      "total_tokens": 3210,
+      "latency_p50_s": 0.0,
+      "latency_p95_s": 4.47
+    },
+    "severity": {
+      "n": 1,
+      "accuracy": 1.0,
+      "mean_score": 1.0,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 2.0,
+      "avg_tokens": 2360.0,
+      "total_tokens": 2360,
+      "latency_p50_s": 4.35,
+      "latency_p95_s": 4.35
+    },
+    "tracking": {
+      "n": 1,
+      "accuracy": 1.0,
+      "mean_score": 1.0,
+      "json_valid": 1.0,
+      "json_valid_first_try": 1.0,
+      "avg_calls": 2.0,
+      "avg_tokens": 6012.0,
+      "total_tokens": 6012,
+      "latency_p50_s": 10.16,
+      "latency_p95_s": 10.16
+    }
+  },
+  "failures": {
+    "wrong_label": 1,
+    "reasoning_error": 1
+  },
+  "hallucinated_id_cases": []
+}

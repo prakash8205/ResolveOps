@@ -51,7 +51,7 @@ def run_case(llm: LLMClient, strategy: str, case: dict) -> dict:
     with span("eval.case", kind="CHAIN", case_id=case["id"], strategy=strategy, slice=case["slice"]):
         env, calls, meta = STRATEGIES[strategy](llm, case, budget)
     wall = time.perf_counter() - t0
-    score = score_case(case, env)
+    score = score_case(case, env, meta.get("evidence_ids"))
     first_valid = None
     if calls:
         first_valid = not meta.get("repaired", False)

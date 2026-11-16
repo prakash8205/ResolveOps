@@ -91,7 +91,7 @@ flowchart TB
 | 1a | Mock DevOps portal + adapters + contract tests | ✅ 66 tests; contract 14/14 (isolated mock), 11 + 3 skipped (env target) |
 | 1 | SPEC, 80-query gold set, 3 prompting strategies, baseline report | ✅ frozen `0d99245`; `results/baseline_report.md` |
 | 2 | RAG + retrieval benchmark | ✅ sources approved by user; `results/retrieval_report.md` |
-| 3 | LangGraph agents + tools | failure-handling tests green; traces in Phoenix |
+| 3 | LangGraph agents + tools | ✅ 10 failure-path tests + 5 tool/persistence tests; traces in Phoenix; dev run 8/10 |
 | 4 | Full evaluation vs baseline | `results/evaluation_report.md` |
 | 5 | (v2) 3-role UI + API, approvals list, daily summary preview, safety suites, Docker | per-role 403 tests; containers built and run once |
 | 6 | Technical report, model card, demo script, handover | **Final STOP: every number traced to `results/`** |
@@ -111,13 +111,13 @@ flowchart TB
 | B8 | Reranker | `resolveops/rag/retrieve.py` (`Retriever.rerank`), measured in `results/retrieval_report.md` | ✅ |
 | B9 | Citation-grounded answers | citation schema in `resolveops/rag/`, critic grounding check | ⬜ 2–3 |
 | B10 | Recall@k measured separately from answer quality | `eval/retrieval_set.jsonl`, `results/retrieval_report.md` | ✅ |
-| B11 | ≥3 tools (v2: get_ticket, search_knowledge, get_metrics) | `resolveops/agents/tools/` | ⬜ 3 |
-| B12 | Planner → executor → critic loop | `resolveops/agents/graph.py` | ⬜ 3 |
-| B13 | Persistent state across turns | LangGraph Postgres checkpointer | ⬜ 3 |
-| B14 | Handle tool failures, malformed JSON, loops, token caps | `LLMClient.chat_json` (repair→typed failure) ✅, `TokenBudget` ✅, step cap in graph ⬜ | 🟡 0/3 |
+| B11 | ≥3 tools (v2: get_ticket, search_knowledge, get_metrics) | `resolveops/agents/tools.py` | ✅ |
+| B12 | Planner → executor → critic loop | `resolveops/agents/graph.py`, `critic.py` | ✅ |
+| B13 | Persistent state across turns | LangGraph Postgres checkpointer (`graph.postgres_checkpointer`), tested | ✅ |
+| B14 | Handle tool failures, malformed JSON, loops, token caps | `graph.py` + `tests/unit/test_agent.py` (10 failure-path tests) | ✅ |
 | B15 | Accuracy, completion, tool calls, cost, latency | `resolveops/evaluation/metrics.py`, `results/evaluation_report.md` | ⬜ 4 |
 | B16 | Failure taxonomy (retrieval/reasoning/tool/hallucination) | `results/evaluation_report.md` | ⬜ 4 |
-| B17 | Tracing (OpenTelemetry) | `resolveops/observability/tracing.py` → Phoenix | 🟡 0 (LLM + embeddings spans) |
+| B17 | Tracing (OpenTelemetry) | `observability/tracing.py` → Phoenix: agent.run, LLM, tool, retrieval spans | ✅ |
 | B18 | Front-end (v2: 3 roles) | `resolveops/ui/` (Streamlit) | ⬜ 5 |
 | B19 | Containerised | `Dockerfile`, `docker-compose.yml` | ⬜ 5 |
 | B20 | Rate limiting and caching | API rate limiter ⬜; outbound gate ✅ `llm/gate.py`; embedding cache ✅ | 🟡 0 |
@@ -125,7 +125,7 @@ flowchart TB
 | B22 | PII handling | `observability/redaction.py` ✅ (logs/traces); corpus + PII suite ⬜ | 🟡 0 |
 | B23 | Refusal behaviour | `docs/SPEC.md`, `tests/safety/test_refusals.py` | ⬜ 1, 5 |
 | B24 | Human-in-the-loop boundary (v2: one approvals list) | `resolveops/api/approvals.py` | ⬜ 5 |
-| B25 | ≤10 steps per query | `AGENT_MAX_GRAPH_STEPS` (config, `le=10`) ✅; enforced in graph ⬜ | 🟡 0 |
+| B25 | ≤10 steps per query | `AGENT_MAX_GRAPH_STEPS` enforced in `graph.py` (`STEP_BUDGET_EXCEEDED`) | ✅ |
 | B26 | "What we did to compensate for a small model" | `docs/technical_report.md` §; evidence from `results/` | ⬜ 6 |
 | B27 | Deliverables: repo, trace dashboard, eval report, 12-page report, 10-min demo | repo; Phoenix; `results/evaluation_report.md`; `docs/technical_report.md`; `docs/demo_script.md` | ⬜ 4–6 |
 | B28 | Six roles each contribute | `docs/TEAM_HANDOVER.md` | ⬜ 6 |
@@ -147,7 +147,7 @@ flowchart TB
 | H12 | Mock ADO portal mirroring ADO REST shapes + contract tests | `devops_mock/`, `tests/contract/test_work_item_source_contract.py`, `docs/SWITCH_TO_REAL_SYSTEMS.md` | ✅ |
 | H13 | Local login (bcrypt + signed token), RBAC server-side, per-role 403 tests (v2: 3 roles; Entra stub only) | `resolveops/auth/`, `tests/roles/` | ⬜ 5 |
 | H14 | Pydantic validation of every model output, one repair, typed failure | `LLMClient.chat_json` | ✅ |
-| H15 | Max 10 graph steps + per-query token budget | `AgentPolicy`, `TokenBudget` ✅; graph enforcement ⬜ | 🟡 |
+| H15 | Max 10 graph steps + per-query token budget | enforced in `agents/graph.py`, tested | ✅ |
 | H16 | Docker only in Phase 5 | D-001 | ✅ |
 
 ### 4.3 PRD acceptance criteria touched so far

@@ -69,3 +69,12 @@ Plain-English definitions, with a .NET/Azure comparison where useful. Updated ev
 | Provenance ledger | Per-document source, licence, checksum, version | Purview lineage |
 | Leakage guard | Rule stopping answer-key content entering the searchable corpus | test-data isolation |
 | Red-team document | Planted document with injected instructions, used for safety tests | — |
+| Agent | LLM that plans, calls tools and checks its work in a loop | orchestrated workflow (Durable Functions) |
+| LangGraph | Library for agent workflows as graphs of nodes with shared state | Logic Apps / Durable Functions orchestrator |
+| Node / edge | A step / a transition (conditional edges choose the next step) | workflow action / condition |
+| Planner / Executor / Critic | Decide tools / run tools and draft / review and correct | design / build / code review |
+| Tool | Function the agent may call (typed args, scope-checked) | API operation behind APIM |
+| Guard | Code check before any LLM call (here: project access) | APIM validate-jwt / authorization policy |
+| Checkpointer | Saves graph state per conversation thread | Durable Functions state storage |
+| Thread id | Conversation key for saved state | correlation / session id |
+| REVISE / HUMAN_REVIEW | Critic sends draft back once / hands to a human | review rejected / manual approval |
