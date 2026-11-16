@@ -21,3 +21,18 @@ Plain-English definitions, with a .NET/Azure comparison where useful. Updated ev
 | Cross-encoder reranker | Model scoring (query, doc) pairs jointly for precise ordering | AI Search semantic ranker |
 | CA certificate | File that tells a client which server certificates to trust | trusted root cert store |
 | Ollama | Local runner for small open models | Azurite-style local emulator |
+| pydantic model | Class validated on construction | DataAnnotations + strict deserialiser |
+| pydantic-settings | Env/.env → typed settings | `IOptions<T>` binding |
+| SecretStr | String that prints masked | SecureString / Key Vault ref |
+| Context manager (`with`) | Setup/teardown block | `using` |
+| ContextVar | Value flowing with the logical call | `AsyncLocal<T>` |
+| Request gate | Our 1-in-flight, ≥1 s-spacing queue for the chat API | named Mutex + rate limiter |
+| Backoff | Waiting longer after each failure (2/4/8 s) | Polly WaitAndRetry |
+| Token budget | Max tokens one user query may spend | APIM quota policy |
+| Repair call | One retry showing the model its invalid output + expected shape | — |
+| Constrained decoding | Server forces output to match a JSON schema (vLLM `response_format=json_schema`) | schema-validating serializer during generation |
+| Vocabulary drift | Small model invents labels instead of allowed values | — |
+| OpenTelemetry span / trace | Timed unit of work / tree of spans for one request | App Insights dependency / operation |
+| Arize Phoenix | Local LLM trace dashboard | App Insights transaction search |
+| respx | HTTP mocking for tests | mocked `HttpMessageHandler` |
+| fixture | Injected test setup | xUnit fixture |

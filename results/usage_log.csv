@@ -6,3 +6,11 @@ timestamp,run_id,label,model,endpoint,prompt_tokens,completion_tokens,total_toke
 2026-11-16T11:47:58,phaseS_thinking_probe,think_tag,Qwen/Qwen3-8B,course_endpoint,25,7,32,1
 2026-11-16T11:48:49,connectivity_test,chat_json_smoke,Qwen/Qwen3-8B,course_endpoint,35,13,48,1
 2026-11-16T11:57:05,connectivity_test,chat_json_smoke,Qwen/Qwen3-8B,course_endpoint,35,13,48,1
+2026-11-16T12:04:13,phase0_smoke,smoke_prompted_json,Qwen/Qwen3-8B,course_endpoint,88,50,138,1
+2026-11-16T12:04:14,phase0_smoke,smoke_prompted_json:repair,Qwen/Qwen3-8B,course_endpoint,216,40,256,1
+2026-11-16T12:04:16,phase0_smoke,smoke_constrained_json_schema,Qwen/Qwen3-8B,course_endpoint,88,50,138,1
+2026-11-16T12:04:17,phase0_smoke,smoke_json_object,Qwen/Qwen3-8B,course_endpoint,88,50,138,1
+2026-11-16T12:04:44,phase0_smoke,smoke_prompted_json,Qwen/Qwen3-8B,course_endpoint,88,50,138,1
+2026-11-16T12:04:45,phase0_smoke,smoke_prompted_json:repair,Qwen/Qwen3-8B,course_endpoint,216,40,256,1
+2026-11-16T12:04:46,phase0_smoke,smoke_constrained_json_schema,Qwen/Qwen3-8B,course_endpoint,88,50,138,1
+2026-11-16T12:04:47,phase0_smoke,smoke_json_object,Qwen/Qwen3-8B,course_endpoint,88,50,138,1

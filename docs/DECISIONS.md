@@ -12,3 +12,11 @@ Short architecture decision records (ADR-style). Newest last.
 | D-006 | 2026-11-16 | Embeddings auth = `Authorization: Bearer <key>` | Verified: `X-API-Key`/`api-key` return 401 | — |
 | D-007 | 2026-11-16 | Always send `chat_template_kwargs.enable_thinking=False` and strip `<think>` defensively | Probe showed server returns no thinking in any mode (appears disabled server-side); sending the flag is harmless and protects us if the server config changes. Re-verify with a harder prompt in Week 1 baseline. | Rely on `/no_think` only |
 | D-008 | 2026-11-16 | Log every LLM call's tokens to `results/usage_log.csv` | Shared group key; cost reporting | — |
+| D-009 | 2026-11-16 | Streamlit UI (not React as in PRD §5) | Build instructions specify Streamlit; one language for a Python-new team; faster | React + FastAPI |
+| D-010 | 2026-11-16 | Single `LLMClient` with own retry loop (SDK `max_retries=0`) | Course 2/4/8 s policy explicit + unit-tested; gate released during backoff | SDK retries, tenacity |
+| D-011 | 2026-11-16 | Cross-process file-lock request gate (`data/.llm_request.lock`) | Enforces 1 in-flight + ≥1 s spacing for API, UI and eval processes without Redis | Redis queue; per-process lock only |
+| D-012 | 2026-11-16 | Token estimation via tiktoken cl100k × 1.15 | Qwen tokenizer not available offline; over-estimate is safe; server usage is the accounting truth | Qwen tokenizer via HF download |
+| D-013 | 2026-11-16 | `chat_json`: Pydantic validation → one repair call (error + compact schema hint) → `MalformedModelOutput` | PRD §5.2; bounded cost | unlimited repairs; no repair |
+| D-014 | 2026-11-16 | Constrained decoding (`response_format=json_schema`) available per call, not forced | Server supports it (`results/phase0_smoke.json`); keep prompt-only path so Week 1 can measure the difference | always on |
+| D-015 | 2026-11-16 | Embedding cache in SQLite, vectors stored/returned as float32 | No extra service; bit-identical fresh vs cached vectors | Postgres table; float64 |
+| D-016 | 2026-11-16 | Plain OpenTelemetry SDK + OTLP/HTTP → Phoenix; Phoenix started only when needed (~420 MB RSS) | Vendor-neutral; RAM | phoenix.otel helper; always-on Phoenix |

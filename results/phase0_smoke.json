@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "endpoint": "course_endpoint",
+  "started": "2026-11-16T12:04:43",
+  "checks": {
+    "prompted_json": {
+      "ok": true,
+      "value": {
+        "component": "payments",
+        "severity": "S1",
+        "reason": "Card payments are failing with HTTP 504 gateway timeout for approximately 30% of EU customers after the recent release."
+      },
+      "repaired": true,
+      "tokens": 394,
+      "latency_s": 2.26,
+      "raw_per_call": [
+        "{\n  \"component\": \"Payment Gateway\",\n  \"severity\": \"S1\",\n  \"reason\": \"Card payments are failing with HTTP 504 gateway timeout for approximately 30% of EU customers after the recent release.\"\n}",
+        "{\"component\":\"payments\",\"severity\":\"S1\",\"reason\":\"Card payments are failing with HTTP 504 gateway timeout for approximately 30% of EU customers after the recent release.\"}"
+      ]
+    },
+    "constrained_json_schema": {
+      "ok": true,
+      "value": {
+        "component": "payments",
+        "severity": "S1",
+        "reason": "Card payments are failing with HTTP 504 gateway timeout for approximately 30% of EU customers after the recent release."
+      },
+      "repaired": false,
+      "tokens": 138,
+      "latency_s": 1.21,
+      "raw_per_call": [
+        "{\n  \"component\": \"payments\",\n  \"severity\": \"S1\",\n  \"reason\": \"Card payments are failing with HTTP 504 gateway timeout for approximately 30% of EU customers after the recent release.\"\n}"
+      ]
+    },
+    "json_object_mode": {
+      "ok": true,
+      "raw": "{\n  \"component\": \"Payment Gateway\",\n  \"severity\": \"S1\",\n  \"reason\": \"Card payments are failing with HTTP 504 gateway timeout for approximately 30% of EU customers after the recent release.\"\n}",
+      "tokens": 138
+    },
+    "embeddings": {
+      "ok": true,
+      "dims": 384,
+      "cache_hit_on_repeat": true,
+      "stats": {
+        "requests": 1,
+        "cache_hits": 1,
+        "embedded": 2,
+        "tokens": 15
+      }
+    }
+  },
+  "budget": {
+    "limit": 4000,
+    "used": 670,
+    "calls": 4
+  }
+}
