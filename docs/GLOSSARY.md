@@ -50,3 +50,15 @@ Plain-English definitions, with a .NET/Azure comparison where useful. Updated ev
 | Ground truth | Hidden correct answers for each seeded bug | test oracle |
 | Canonical status | ResolveOps' process-neutral status (state_mapping.json) | — |
 | Contract test | Same tests against mock and real implementations | Pact / consumer-driven contracts |
+| Gold set | Frozen questions + correct answers used to grade the system | acceptance test suite |
+| Slice | Group of gold cases of one kind (intake, rca, …) | test category |
+| Few-shot | Showing the model one or more worked examples in the prompt | — |
+| Decomposition prompting | Splitting a task into sub-questions answered first | — |
+| Self-consistency | Sample several answers (temperature > 0) and take the majority | quorum / voting |
+| Temperature | Randomness of generation (0 = most likely tokens) | — |
+| Constrained (guided) decoding | Server only allows tokens that keep output valid for a JSON schema | — |
+| Oracle test | Feed the scorer a perfect answer built from gold; it must be marked correct | testing the test |
+| Concept group | List of synonyms; free text "covers" it if any appears | — |
+| Accuracy vs mean score | Share of fully correct cases vs average partial credit | pass rate vs coverage |
+| p50 / p95 latency | Median / 95th-percentile time per case | App Insights percentiles |
+| Repetition loop | Small model repeats the same tokens until max_tokens | — |

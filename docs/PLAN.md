@@ -1,7 +1,13 @@
 # ResolveOps AI — Build plan and requirement traceability
 
 Living document. Status: ✅ done · 🟡 partial · ⬜ planned. Updated at the end of every phase.
-Source precedence: `docs/TRACK_B_BRIEF.md` (course, mandatory) > build instructions > `docs/PRD.md` (our design).
+Source precedence: `docs/TRACK_B_BRIEF.md` (course, mandatory) > **`docs/SCOPE.md` (scope v2, 16-Nov-2026)** > build instructions > `docs/PRD.md` (our design).
+
+> **Scope v2 is in force (D-034).** The plan was simplified. `docs/SCOPE.md` is the authoritative list of what
+> will be built, and it overrides the diagram, layout and traceability rows below where they differ:
+> 3 roles instead of 7; 3 agent tools; one approvals list; a preview-only daily summary; about 500 documents;
+> chunking 256 vs 450; SMTP/Entra/Azure Monitor frozen as stubs. Rows below that mention cut features are
+> marked "(v2: cut)" or "(v2: simplified)".
 
 ## 1. Architecture
 
@@ -87,7 +93,7 @@ flowchart TB
 | 2 | RAG + retrieval benchmark | **STOP: corpus source list approved by user before ingestion** |
 | 3 | LangGraph agents + tools | failure-handling tests green; traces in Phoenix |
 | 4 | Full evaluation vs baseline | `results/evaluation_report.md` |
-| 5 | Auth/RBAC UI, approvals, PM report, safety suites, Docker | per-role 403 tests; containers built and run once |
+| 5 | (v2) 3-role UI + API, approvals list, daily summary preview, safety suites, Docker | per-role 403 tests; containers built and run once |
 | 6 | Technical report, model card, demo script, handover | **Final STOP: every number traced to `results/`** |
 
 ## 4. Requirement traceability
@@ -99,26 +105,26 @@ flowchart TB
 | B2 | 60–100 gold queries written before code | `eval/gold_set.jsonl` (80), `eval/GOLD_SET.sha256` | ⬜ 1 |
 | B3 | ≥3 prompting strategies compared, document how the model breaks | `resolveops/evaluation/strategies.py`, `results/baseline_report.md` | ⬜ 1 |
 | B4 | Week-1 gate: eval frozen + baseline before agent code | git history (freeze commit precedes `resolveops/agents/`) | ⬜ 1 |
-| B5 | RAG over 500–2,000 documents | `resolveops/rag/ingest.py`, `data/corpus/PROVENANCE.csv` | ⬜ 2 |
-| B6 | Chunking experiments | `results/retrieval/chunking_*.json` | ⬜ 2 |
+| B5 | RAG over 500–2,000 documents (v2: ~500) | `resolveops/rag/ingest.py`, `data/corpus/PROVENANCE.csv` | ⬜ 2 |
+| B6 | Chunking experiments (v2: 256 vs 450 tokens) | `results/retrieval/chunking_*.json` | ⬜ 2 |
 | B7 | Hybrid BM25 + dense | `resolveops/rag/retrieve.py` | ⬜ 2 |
 | B8 | Reranker | `resolveops/rag/rerank.py` | ⬜ 2 |
 | B9 | Citation-grounded answers | citation schema in `resolveops/rag/`, critic grounding check | ⬜ 2–3 |
 | B10 | Recall@k measured separately from answer quality | `eval/retrieval_labels.jsonl`, `results/retrieval_report.md` | ⬜ 2 |
-| B11 | ≥3 tools | `resolveops/agents/tools/` | ⬜ 3 |
+| B11 | ≥3 tools (v2: get_ticket, search_knowledge, get_metrics) | `resolveops/agents/tools/` | ⬜ 3 |
 | B12 | Planner → executor → critic loop | `resolveops/agents/graph.py` | ⬜ 3 |
 | B13 | Persistent state across turns | LangGraph Postgres checkpointer | ⬜ 3 |
 | B14 | Handle tool failures, malformed JSON, loops, token caps | `LLMClient.chat_json` (repair→typed failure) ✅, `TokenBudget` ✅, step cap in graph ⬜ | 🟡 0/3 |
 | B15 | Accuracy, completion, tool calls, cost, latency | `resolveops/evaluation/metrics.py`, `results/evaluation_report.md` | ⬜ 4 |
 | B16 | Failure taxonomy (retrieval/reasoning/tool/hallucination) | `results/evaluation_report.md` | ⬜ 4 |
 | B17 | Tracing (OpenTelemetry) | `resolveops/observability/tracing.py` → Phoenix | 🟡 0 (LLM + embeddings spans) |
-| B18 | Front-end | `resolveops/ui/` (Streamlit) | ⬜ 5 |
+| B18 | Front-end (v2: 3 roles) | `resolveops/ui/` (Streamlit) | ⬜ 5 |
 | B19 | Containerised | `Dockerfile`, `docker-compose.yml` | ⬜ 5 |
 | B20 | Rate limiting and caching | API rate limiter ⬜; outbound gate ✅ `llm/gate.py`; embedding cache ✅ | 🟡 0 |
 | B21 | Prompt-injection tests vs corpus | `tests/safety/test_injection.py` | ⬜ 5 |
 | B22 | PII handling | `observability/redaction.py` ✅ (logs/traces); corpus + PII suite ⬜ | 🟡 0 |
 | B23 | Refusal behaviour | `docs/SPEC.md`, `tests/safety/test_refusals.py` | ⬜ 1, 5 |
-| B24 | Human-in-the-loop boundary | approval inbox `resolveops/api/approvals.py` | ⬜ 5 |
+| B24 | Human-in-the-loop boundary (v2: one approvals list) | `resolveops/api/approvals.py` | ⬜ 5 |
 | B25 | ≤10 steps per query | `AGENT_MAX_GRAPH_STEPS` (config, `le=10`) ✅; enforced in graph ⬜ | 🟡 0 |
 | B26 | "What we did to compensate for a small model" | `docs/technical_report.md` §; evidence from `results/` | ⬜ 6 |
 | B27 | Deliverables: repo, trace dashboard, eval report, 12-page report, 10-min demo | repo; Phoenix; `results/evaluation_report.md`; `docs/technical_report.md`; `docs/demo_script.md` | ⬜ 4–6 |
@@ -139,7 +145,7 @@ flowchart TB
 | H10 | Agents only draft; consequential actions need approval | adapter write guard (`ado_rest._check_write`, preview sender needs approval id) ✅; approval inbox ⬜ | 🟡 1a/5 |
 | H11 | External systems only via config-selected adapters | `resolveops/integrations/factory.py` (`ADO_MODE`, `GIT_MODE`, `LOG_MODE`, `MAIL_MODE`, `AUTH_MODE`) | ✅ |
 | H12 | Mock ADO portal mirroring ADO REST shapes + contract tests | `devops_mock/`, `tests/contract/test_work_item_source_contract.py`, `docs/SWITCH_TO_REAL_SYSTEMS.md` | ✅ |
-| H13 | Local login (bcrypt + JWT), Entra-ready; RBAC enforced server-side; per-role 403 tests | `resolveops/auth/`, `tests/roles/` | ⬜ 5 |
+| H13 | Local login (bcrypt + signed token), RBAC server-side, per-role 403 tests (v2: 3 roles; Entra stub only) | `resolveops/auth/`, `tests/roles/` | ⬜ 5 |
 | H14 | Pydantic validation of every model output, one repair, typed failure | `LLMClient.chat_json` | ✅ |
 | H15 | Max 10 graph steps + per-query token budget | `AgentPolicy`, `TokenBudget` ✅; graph enforcement ⬜ | 🟡 |
 | H16 | Docker only in Phase 5 | D-001 | ✅ |
