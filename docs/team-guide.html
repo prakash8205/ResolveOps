@@ -99,7 +99,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 <div class="wrap">
 <header class="top">
-  <div class="eyebrow">IIT Kharagpur · Track B capstone · status as of 16 Nov 2026</div>
+  <div class="eyebrow">IIT Kharagpur · Track B capstone · status as of 17 Nov 2026 · all phases complete</div>
   <h1>ResolveOps AI: team guide</h1>
   <p class="lede">What we are building, what is finished, where everything lives in the repository, how to run it, and which APIs
   we use (course-provided vs built by us). Scope follows <code>docs/SCOPE.md</code> (simplified v2).</p>
@@ -107,21 +107,21 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 <nav class="index" aria-label="Sections">
   <a href="#status">1. Build status</a><a href="#connections">1b. Connections &amp; secrets</a><a href="#folders">2. Folder map</a><a href="#ui">3. UI and portal</a>
-  <a href="#run">4. How to run</a><a href="#roles">5. Roles and navigation</a><a href="#apis">6. APIs and where they come from</a>
+  <a href="#run">4. How to run</a><a href="#roles">5. Roles and navigation</a><a href="#apis">6. APIs and where they come from</a><a href="#submit">7. Results &amp; submission</a>
 </nav>
 
 <div class="summary" aria-label="Progress summary">
-  <div class="stat"><b>5 / 8</b><span>phases complete (S, 0, 1a, 1, 2)</span></div>
-  <div class="stat"><b>161</b><span>automated tests passing</span></div>
-  <div class="stat"><b>80</b><span>frozen gold cases (Week 1 gate)</span></div>
-  <div class="stat"><b>545</b><span>knowledge-base documents</span></div>
-  <div class="stat"><b>0.588</b><span>best baseline accuracy (strategy A)</span></div>
+  <div class="stat"><b>9 / 9</b><span>phases complete (S → 6)</span></div>
+  <div class="stat"><b>221</b><span>automated tests passing</span></div>
+  <div class="stat"><b>0.588 → 0.800</b><span>accuracy on the 80 frozen cases: baseline A → agent</span></div>
+  <div class="stat"><b>15 / 15</b><span>live safety checks after the fix (v1 was 12/13)</span></div>
+  <div class="stat"><b>32 / 32</b><span>report numbers re-derived from <code>results/</code></span></div>
 </div>
 
 <!-- 1 ------------------------------------------------------------------ -->
 <section id="status">
   <h2>1. Build status: everything we have to build</h2>
-  <p class="sub">Done = built, tested and committed. Next = the phase we start now. Planned = not started.</p>
+  <p class="sub">Done = built, tested and committed. "Gap stated" = written but one step not run; the reports say so.</p>
   <div class="tbl"><table>
     <thead><tr><th>#</th><th>Item</th><th>What it is</th><th>Status</th><th>Where / evidence</th><th>Course role</th></tr></thead>
     <tbody>
@@ -135,15 +135,15 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <tr><td class="num">1</td><td>Prompting baseline</td><td>Strategies A / B / C (+ constrained decoding) on all 80 cases</td><td><span class="pill done">Done</span></td><td><code>results/baseline_report.md</code></td><td>Prompt eng.</td></tr>
     <tr><td class="num">2</td><td>Knowledge base</td><td>545 docs (Kubernetes, Azure, PostgreSQL, OWASP + labelled synthetic), provenance, redaction</td><td><span class="pill done">Done</span></td><td><code>resolveops/rag/</code>, <code>data/corpus/PROVENANCE.csv</code></td><td>RAG</td></tr>
     <tr><td class="num">2</td><td>Retrieval experiment</td><td>Chunks 256 vs 450; BM25 / dense / hybrid / +reranker; Recall@k, MRR</td><td><span class="pill done">Done</span></td><td><code>results/retrieval_report.md</code></td><td>RAG</td></tr>
-    <tr><td class="num">3</td><td>Agent</td><td>Planner → Executor → Critic; 3 tools (<code>get_ticket</code>, <code>search_knowledge</code>, <code>get_metrics</code>); saved state; ≤10 steps</td><td><span class="pill wip">Next</span></td><td><code>resolveops/agents/</code> (empty)</td><td>Orchestration</td></tr>
-    <tr><td class="num">4</td><td>Evaluation</td><td>Agent vs baseline A on the same 80 cases; failure taxonomy; cost and latency</td><td><span class="pill plan">Planned</span></td><td><code>results/evaluation_report.md</code></td><td>Spec &amp; eval / Observability</td></tr>
-    <tr><td class="num">5</td><td>ResolveOps API</td><td>Login, ask, bugs, approvals, daily report; role checks, rate limit, cache</td><td><span class="pill plan">Planned</span></td><td><code>resolveops/api/</code> (only health + webhook today)</td><td>Front-end &amp; deploy</td></tr>
-    <tr><td class="num">5</td><td>ResolveOps UI</td><td>One Streamlit app, simple login, 3 roles</td><td><span class="pill plan">Planned</span></td><td><code>resolveops/ui/</code> (empty)</td><td>Front-end &amp; deploy</td></tr>
-    <tr><td class="num">5</td><td>Approvals list</td><td>Proposed ticket updates wait for a Manager's approve/reject</td><td><span class="pill plan">Planned</span></td><td>API + UI</td><td>Front-end &amp; deploy</td></tr>
-    <tr><td class="num">5</td><td>Daily summary</td><td>Dashboard counts + short AI summary, numbers checked by code; preview only</td><td><span class="pill plan">Planned</span></td><td><code>resolveops/reports/</code> (metrics code done)</td><td>Front-end &amp; deploy</td></tr>
-    <tr><td class="num">5</td><td>Safety tests</td><td>Prompt injection (tickets + documents), PII, refusals, approval boundary</td><td><span class="pill plan">Planned</span></td><td><code>tests/safety/</code>, <code>results/safety_report.md</code></td><td>Observability &amp; safety</td></tr>
-    <tr><td class="num">5</td><td>Docker</td><td>One Dockerfile + docker-compose; built and run once</td><td><span class="pill plan">Planned</span></td><td>repo root</td><td>Front-end &amp; deploy</td></tr>
-    <tr><td class="num">6</td><td>Write-ups</td><td>12-page technical report, model card, 10-minute demo script, team handover</td><td><span class="pill plan">Planned</span></td><td><code>docs/</code></td><td>Everyone</td></tr>
+    <tr><td class="num">3</td><td>Agent</td><td>Planner → Executor → Critic; 3 tools (<code>get_ticket</code>, <code>search_knowledge</code>, <code>get_metrics</code>); saved state; ≤10 steps</td><td><span class="pill done">Done</span></td><td><code>resolveops/agents/</code> (commit 7d07f29)</td><td>Orchestration</td></tr>
+    <tr><td class="num">4</td><td>Evaluation</td><td>Agent vs baseline A on the same 80 cases; failure taxonomy; cost and latency</td><td><span class="pill done">Done</span></td><td><code>results/evaluation_report.md</code>: 0.800 vs 0.588, 17 fixed, 0 regressed</td><td>Spec &amp; eval / Observability</td></tr>
+    <tr><td class="num">5</td><td>ResolveOps API</td><td>Login, ask, bugs, approvals, daily report; role checks, rate limit, cache</td><td><span class="pill done">Done</span></td><td><code>resolveops/api/routes.py</code>, <code>security.py</code>; 18 role × endpoint tests</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>ResolveOps UI</td><td>One Streamlit app, simple login, 3 roles</td><td><span class="pill done">Done</span></td><td><code>resolveops/ui/app.py</code>, port 8501</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>Approvals list</td><td>Proposed ticket updates wait for a Manager's approve/reject; proposer can't approve their own</td><td><span class="pill done">Done</span></td><td><code>resolveops/approvals.py</code> + Approvals page</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>Daily summary</td><td>Dashboard counts + short AI summary, numbers checked by code; preview only</td><td><span class="pill done">Done</span></td><td><code>resolveops/reports/summary.py</code>; Dashboard page</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">5</td><td>Safety tests</td><td>Prompt injection (tickets + documents), PII, refusals, approval boundary</td><td><span class="pill done">Done</span></td><td><code>eval/safety_set.jsonl</code>, <code>scripts/run_safety.py</code>, <code>results/safety_report.md</code></td><td>Observability &amp; safety</td></tr>
+    <tr><td class="num">5</td><td>Docker</td><td>One Dockerfile + docker-compose; built and run once</td><td><span class="pill warn">Done, gap stated</span></td><td><code>Dockerfile</code>, <code>docker-compose.yml</code> written; <b>not built or run</b> (D-052): team action</td><td>Front-end &amp; deploy</td></tr>
+    <tr><td class="num">6</td><td>Write-ups</td><td>12-page technical report, model card, 10-minute demo script, team handover, submission checklist</td><td><span class="pill done">Done</span></td><td><code>docs/technical_report.md</code>, <code>MODEL_CARD.md</code>, <code>demo_script.md</code>, <code>TEAM_HANDOVER.md</code>, <code>SUBMISSION_CHECKLIST.md</code> (commit 55e0931)</td><td>Everyone</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -152,7 +152,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 <section id="connections">
   <h2>1b. Connections and secrets: exact code references</h2>
   <p class="sub">Where each external system is configured, where its secret is read, and the line that actually opens the
-  connection. Line numbers refer to commit <code>6ae8f4d</code>; they can shift as code changes, so search for the quoted symbol if one has moved.
+  connection. Line numbers refer to commit <code>6ae8f4d</code> (the <code>AUTH_*</code> rows to <code>55e0931</code>); they can shift as code changes, so search for the quoted symbol if one has moved.
   How it flows everywhere: <code>.env</code> → typed settings in <code>resolveops/config.py</code> (secrets held as <code>SecretStr</code>, masked
   when printed) → the one client module for that system → the network.</p>
 
@@ -215,6 +215,8 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
       <tr><td><code>ADO_WEBHOOK_PASSWORD</code> / <code>DEVOPS_MOCK_HOOK_PASSWORD</code></td><td>Generated locally (same value)</td><td><code>resolveops/config.py:122</code>; <code>devops_mock/settings.py:27</code></td><td><code>api/hooks.py:27</code>; <code>devops_mock/seed.py:198</code></td><td>Authenticate webhook calls</td></tr>
       <tr><td><code>DEVOPS_MOCK_PORTAL_PAT</code></td><td>Generated locally</td><td><code>devops_mock/settings.py:23</code></td><td><code>devops_mock/portal/client.py:17</code>; <code>seed.py:191</code></td><td>Portal → mock API</td></tr>
       <tr><td><code>DEVOPS_MOCK_READONLY_PAT</code></td><td>Generated locally</td><td><code>devops_mock/settings.py:24</code></td><td><code>seed.py:191</code>; <code>tests/contract/test_work_item_source_contract.py:198</code></td><td>Proves writes fail without write scope</td></tr>
+      <tr><td><code>AUTH_TOKEN_SECRET</code></td><td>Generated locally</td><td><code>resolveops/config.py:156</code></td><td><code>api/security.py:82</code></td><td>Signs the API login tokens (HS256, 8 h)</td></tr>
+      <tr><td><code>AUTH_DEMO_PASSWORD_SUPPORT</code> / <code>_DEVELOPER</code> / <code>_MANAGER</code></td><td>Generated locally</td><td><code>resolveops/config.py:158-160</code></td><td><code>api/security.py:64</code> (stored as bcrypt hashes)</td><td>Passwords of the 3 demo users</td></tr>
       <tr><td><code>SMTP_PASSWORD</code>, <code>ENTRA_CLIENT_SECRET</code></td><td>Not set (stubs)</td><td><code>resolveops/config.py:137</code>, <code>:143</code></td><td>Not used</td><td>Reserved for real mail and Entra login</td></tr>
       <tr><td><code>other_docs/course_material/VM02_Embeddings_Access/shared-embedding-key.txt</code></td><td>Course coordinator (original copy)</td><td>Not read by code</td><td>Its value is <code>EMBED_API_KEY</code></td><td>Reference only; git-ignored</td></tr>
     </tbody>
@@ -234,7 +236,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
   <h2>2. Folder map: what each folder is for</h2>
   <p class="sub">Explore it the way it looks in VS Code. Click a folder to open it, click any item to see what it is for.
   Paths are relative to <code>~/dev/resolveops</code>.</p>
-  <div class="legend" aria-label="Tag legend"><span class="pill done">built</span><span class="pill plan">planned</span><span class="pill warn">secret</span><span class="pill wip">not in git</span><span class="pill plan">generated</span></div>
+  <div class="legend" aria-label="Tag legend"><span class="pill done">built</span><span class="pill warn">secret</span><span class="pill wip">not in git</span><span class="pill plan">generated</span></div>
   <div class="explorer">
     <div class="pane">
       <div class="pane-head">
@@ -251,8 +253,9 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
   <h3>How the folders connect when the app runs</h3>
   <div class="diagram"><pre class="mermaid">
 flowchart LR
-  UI["resolveops/ui<br/>(Phase 5)"] --> API["resolveops/api"]
-  API --> AG["resolveops/agents<br/>(Phase 3)"]
+  UI["resolveops/ui<br/>(port 8501)"] --> API["resolveops/api"]
+  API --> APR["resolveops/approvals"] --> INT
+  API --> AG["resolveops/agents"]
   AG --> LLM["resolveops/llm"] --> CHAT(("Course chat API<br/>Qwen3-8B"))
   AG --> RAG["resolveops/rag"] --> EMB["resolveops/embeddings"] --> EAPI(("Course embeddings API"))
   RAG --> DB[("PostgreSQL<br/>resolveops/db")]
@@ -276,24 +279,27 @@ flowchart LR
     <tr><td>&nbsp;&nbsp;<code>resolveops/llm/</code></td><td><b>Connection to the chat endpoint</b></td><td>Client, request gate (1 in flight, ≤60/min), token estimates and budgets, JSON repair, token ledger</td></tr>
     <tr><td>&nbsp;&nbsp;<code>resolveops/embeddings/</code></td><td><b>Connection to the embeddings endpoint</b></td><td>Batching, retries, SQLite cache</td></tr>
     <tr><td>&nbsp;&nbsp;<code>resolveops/integrations/</code></td><td><b>Connection to external systems</b></td><td>Azure DevOps REST client (mock or real), code repo, logs, mail (preview), identity; sync engine; state mapping</td></tr>
-    <tr><td>&nbsp;&nbsp;<code>resolveops/db/</code></td><td>Database schema</td><td><code>schema.sql</code>: bugs, bug_events, approvals (planned), users, knowledge tables</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/db/</code></td><td>Database schema</td><td><code>schema.sql</code>: bugs, bug_events, approvals, users, knowledge tables</td></tr>
     <tr><td>&nbsp;&nbsp;<code>resolveops/domain/</code></td><td>Policy code</td><td>SLA clock, routing, escalation rule</td></tr>
-    <tr><td>&nbsp;&nbsp;<code>resolveops/reports/</code></td><td>Metrics</td><td>Deterministic raised / fixed / closed / reopened / backlog / SLA counts</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/reports/</code></td><td>Metrics</td><td>Deterministic counts (<code>metrics.py</code>) and the daily summary whose numbers are checked by code (<code>summary.py</code>)</td></tr>
     <tr><td>&nbsp;&nbsp;<code>resolveops/rag/</code></td><td>Knowledge base</td><td>Loaders, ingestion, chunking, BM25 + vector + hybrid search, reranker, experiment</td></tr>
     <tr><td>&nbsp;&nbsp;<code>resolveops/evaluation/</code></td><td>Exam harness</td><td>Prompts, strategies A/B/C, answer schemas, deterministic scoring, runner</td></tr>
     <tr><td>&nbsp;&nbsp;<code>resolveops/observability/</code></td><td>Logs and traces</td><td>Redaction, JSON logging, Phoenix tracing</td></tr>
-    <tr><td>&nbsp;&nbsp;<code>resolveops/api/</code></td><td>ResolveOps REST API</td><td>Today: <code>/health</code> + ADO webhook. Phase 5: login, ask, approvals, report</td></tr>
-    <tr><td>&nbsp;&nbsp;<code>resolveops/agents/</code>, <code>auth/</code>, <code>ui/</code></td><td>Phases 3 and 5</td><td>Empty placeholders: agent graph, login/roles, <b>ResolveOps UI</b></td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/api/</code></td><td>ResolveOps REST API</td><td>Login, ask, bugs, approvals, daily report, ADO webhook; role + project checks, rate limit, answer cache</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/agents/</code></td><td>The copilot agent</td><td>LangGraph guard → planner → tools → answer → critic; 3 read-only tools</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/ui/</code></td><td><b>ResolveOps UI</b> (port 8501)</td><td>Login, Ask Copilot, Bugs, Approvals, Dashboard; calls only the API</td></tr>
+    <tr><td>&nbsp;&nbsp;<code>resolveops/approvals.py</code></td><td>Approvals</td><td>Propose / decide ticket updates; four-eyes rule; writes only after approval</td></tr>
     <tr><td><code>devops_mock/</code></td><td>Our stand-in for Azure DevOps</td><td><code>app.py</code> (REST API), <code>store.py</code> (rules), <code>wiql.py</code> (queries), <code>seed.py</code> (150 bugs), <code>portal/</code> (<b>mock portal UI</b>)</td></tr>
     <tr><td><code>eval/</code></td><td>The frozen exam</td><td><code>gold_set.jsonl</code> + checksum, <code>concepts.py</code>, <code>retrieval_set.jsonl</code>, builder scripts</td></tr>
     <tr><td><code>data/seed/</code></td><td>Answer key</td><td><code>ground_truth.jsonl</code>: true category / root cause / fix for each seeded bug (never shown to the model)</td></tr>
     <tr><td><code>data/mock_repo/</code></td><td>Fake source code</td><td>22 small files containing the seeded defects (used for fix drafts)</td></tr>
     <tr><td><code>data/corpus/</code></td><td>Knowledge-base sources</td><td><code>PROVENANCE.csv</code>, <code>ATTRIBUTION.md</code>, <code>synthetic/</code> (runbooks, red-team docs); <code>raw/</code> downloads <span class="pill warn">not in git</span></td></tr>
     <tr><td><code>data/mock_logs/</code>, <code>data/cache/</code>, <code>data/outbox/</code></td><td>Generated working data <span class="pill warn">not in git</span></td><td>Seeded app logs, embedding cache, report previews</td></tr>
-    <tr><td><code>results/</code></td><td>Every reported number</td><td><code>usage_log.csv</code> (tokens), <code>baseline/</code>, <code>retrieval/</code>, the reports, test runs</td></tr>
+    <tr><td><code>results/</code></td><td>Every reported number</td><td><code>usage_log.csv</code> (tokens), <code>baseline/</code>, <code>retrieval/</code>, <code>evaluation/</code>, <code>safety/</code>, the reports, <code>traceability_check.json</code>, test runs</td></tr>
     <tr><td><code>tests/</code></td><td>Automated tests</td><td><code>unit/</code> (no network), <code>integration/</code> (Postgres), <code>contract/</code> (ADO contract), <code>test_connectivity.py</code> (live endpoints)</td></tr>
-    <tr><td><code>scripts/</code></td><td>Helper commands</td><td>Reset demo data, secrets generator, smoke test, corpus download, report generator</td></tr>
-    <tr><td><code>docs/</code></td><td>Documentation</td><td>PRD, brief, SPEC, SCOPE, PLAN, DECISIONS, GLOSSARY, switch guide, <code>explainers/</code> per phase</td></tr>
+    <tr><td><code>scripts/</code></td><td>Helper commands</td><td><code>dev.sh</code> (start/stop all), reset demo data, secrets generator, report generators, safety runner, <code>check_traceability.py</code>, <code>docker/export_db.sh</code></td></tr>
+    <tr><td><code>docs/</code></td><td>Documentation</td><td>Technical report, model card, demo script, team handover, submission checklist, SPEC, SCOPE, PLAN, DECISIONS, GLOSSARY, switch guide, <code>explainers/</code> (start with <code>00-big-picture.md</code>)</td></tr>
+    <tr><td><code>Dockerfile</code>, <code>docker-compose.yml</code></td><td>Containers (written, not yet run)</td><td>API + UI + mock ADO + pgvector Postgres; DB snapshot via <code>scripts/docker/export_db.sh</code></td></tr>
     </tbody>
   </table></div>
   </details>
@@ -301,7 +307,7 @@ flowchart LR
 
 <!-- 3 ------------------------------------------------------------------ -->
 <section id="ui">
-  <h2>3. UI and portal: do we need to shrink them?</h2>
+  <h2>3. UI and portal</h2>
   <div class="cols">
     <div class="card">
       <h3>Mock DevOps portal (built)</h3>
@@ -309,26 +315,26 @@ flowchart LR
       <p><b>Recommendation: keep as is and freeze it.</b> It is finished and small (one file), and it is <b>not</b> the graded product UI. It only shows where the bugs come from. In the demo, show it for about 30 seconds.</p>
     </div>
     <div class="card">
-      <h3>ResolveOps app (not built yet)</h3>
-      <p><code>resolveops/ui/</code>, port 8501. The graded front-end: login and the copilot. Already reduced in scope v2: <b>3 roles</b> and <b>4 pages</b> in total, instead of 7 roles with separate UIs.</p>
-      <p><b>No further shrinking needed.</b> It is the minimum the course asks for (a front-end with a human-approval step).</p>
+      <h3>ResolveOps app (built)</h3>
+      <p><code>resolveops/ui/</code>, port 8501. The graded front-end: login and the copilot. <b>3 roles</b>, pages Ask Copilot, Bugs, Approvals and Dashboard. The UI only calls the ResolveOps API; every permission is checked on the server.</p>
+      <p><b>Known quirk:</b> typing a page URL by hand logs you out (Streamlit session). Use the sidebar.</p>
     </div>
   </div>
 </section>
 
 <!-- 4 ------------------------------------------------------------------ -->
 <section id="run">
-  <h2>4. How to run (what works today)</h2>
+  <h2>4. How to run</h2>
   <div class="note info"><b>New teammate:</b> clone the repo, then get <code>.env</code> and <code>certs/</code> privately from Kaustubh. Then run
   <code>python3.11 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt</code> and
-  <code>.venv/bin/python scripts/setup/init_local_secrets.py</code>. A full README with Mac setup comes in Phase 5.</div>
+  <code>.venv/bin/python scripts/setup/init_local_secrets.py</code>. Full Mac setup is in <code>README.md</code>.</div>
   <div class="note"><b>"zsh: command not found: brew"?</b> zsh reads <code>~/.zprofile</code> only for login shells, so some terminals (VS Code, app panels)
   never see Homebrew. Fix once by creating <code>~/.zshenv</code> with
   <code>eval "$(/opt/homebrew/bin/brew shellenv)"</code> and
   <code>export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"</code>, then open a new terminal tab (or run <code>source ~/.zshenv</code>).</div>
   <h3>Quick start: everything from one terminal</h3>
   <ol class="steps">
-    <li><strong>Start all services in the background</strong>: PostgreSQL, mock ADO API (8100), ResolveOps API (8000), mock portal (8502). Add <code>phoenix</code> at the end for traces (6006).<pre>cd ~/dev/resolveops && scripts/dev.sh up</pre></li>
+    <li><strong>Start all services in the background</strong>: PostgreSQL, mock ADO API (8100), ResolveOps API (8000), ResolveOps UI (8501), mock portal (8502). Then open http://localhost:8501. Add <code>phoenix</code> at the end for traces (6006).<pre>cd ~/dev/resolveops && scripts/dev.sh up</pre></li>
     <li><strong>Check what's running</strong> and <strong>follow the logs</strong> (Ctrl-C stops following, not the services)<pre>scripts/dev.sh status</pre><pre>scripts/dev.sh logs portal</pre></li>
     <li><strong>Stop everything</strong> (frees RAM)<pre>scripts/dev.sh down</pre></li>
   </ol>
@@ -340,9 +346,10 @@ flowchart LR
     <li><strong>Start the mock Azure DevOps API</strong> (keep this terminal open), port 8100<pre>.venv/bin/uvicorn devops_mock.app:app --port 8100</pre></li>
     <li><strong>Reset the demo data</strong> (150 bugs, exactly as seeded; run whenever you've edited bugs)<pre>.venv/bin/python scripts/reset_demo_data.py</pre></li>
     <li><strong>Open the mock portal</strong>, then browse to http://localhost:8502. No login: you act as "Portal Admin".<pre>.venv/bin/streamlit run devops_mock/portal/app.py --server.port 8502</pre></li>
-    <li><strong>Start the ResolveOps API</strong> (optional today), port 8000. Interactive API docs are at http://localhost:8000/docs<pre>.venv/bin/uvicorn resolveops.api.main:app --port 8000</pre></li>
+    <li><strong>Start the ResolveOps API</strong>, port 8000. Interactive API docs are at http://localhost:8000/docs<pre>.venv/bin/uvicorn resolveops.api.main:app --port 8000</pre></li>
+    <li><strong>Start the ResolveOps UI</strong>, then browse to http://localhost:8501 and log in with a demo user<pre>.venv/bin/streamlit run resolveops/ui/app.py --server.port 8501</pre></li>
     <li><strong>See traces</strong> (optional; uses about 420 MB RAM), at http://localhost:6006<pre>.venv/bin/phoenix serve</pre></li>
-    <li><strong>Run the tests</strong> (no tokens used)<pre>.venv/bin/pytest -q</pre></li>
+    <li><strong>Run the tests and the number check</strong> (no tokens used)<pre>.venv/bin/pytest -q && .venv/bin/python scripts/check_traceability.py</pre></li>
   </ol>
   <p class="sub">Stop servers with Ctrl-C when you're done; each uses 150–400 MB of RAM.</p>
 </section>
@@ -350,9 +357,7 @@ flowchart LR
 <!-- 5 ------------------------------------------------------------------ -->
 <section id="roles">
   <h2>5. Roles and navigation</h2>
-  <div class="note"><b>Not available yet.</b> Role-based login is built in Phase 5. Today the only UI is the mock portal, which has
-  no login. The table below is the agreed design (<code>docs/SCOPE.md</code>), so the team can prepare the demo.</div>
-  <h3>Mock portal today (no roles)</h3>
+  <h3>Mock portal (no roles)</h3>
   <div class="tbl"><table>
     <thead><tr><th>Page</th><th>What you can do</th></tr></thead>
     <tbody>
@@ -362,14 +367,14 @@ flowchart LR
       <tr><td>New bug</td><td>Create a bug (sends a webhook to ResolveOps if its API is running)</td></tr>
     </tbody>
   </table></div>
-  <h3>ResolveOps app after Phase 5 (planned)</h3>
-  <p class="sub">Run <code>.venv/bin/streamlit run resolveops/ui/app.py</code> → http://localhost:8501 → log in with a demo user (passwords in <code>.env</code>).</p>
+  <h3>ResolveOps app (3 roles)</h3>
+  <p class="sub">Run <code>.venv/bin/streamlit run resolveops/ui/app.py</code> → http://localhost:8501 → log in with a demo user (passwords in <code>.env</code>, keys <code>AUTH_DEMO_PASSWORD_*</code>). The demo walk-through is <code>docs/demo_script.md</code>.</p>
   <div class="tbl"><table>
     <thead><tr><th>Login</th><th>Projects</th><th>Pages</th><th>Can do</th><th>Blocked (server returns 403)</th></tr></thead>
     <tbody>
       <tr><td><code>support.engineer</code></td><td>Alpha, Beta</td><td>Ask Copilot · Bugs</td><td>Triage questions, bug lookup, see triage suggestions</td><td>Approvals, Dashboard, proposing changes</td></tr>
       <tr><td><code>developer</code></td><td>Alpha only</td><td>Ask Copilot · Bugs</td><td>Root-cause analysis with citations, fix ideas, propose a ticket update</td><td>Any Beta data, Approvals, Dashboard</td></tr>
-      <tr><td><code>manager</code></td><td>Alpha, Beta</td><td>Ask Copilot · Bugs · Approvals · Dashboard</td><td>Approve / reject proposed updates, view metrics and the daily summary</td><td>Nothing in scope (cannot deploy or send email; nobody can)</td></tr>
+      <tr><td><code>manager</code></td><td>Alpha, Beta</td><td>Ask Copilot · Bugs · Approvals · Dashboard</td><td>Approve / reject proposed updates (not their own), view metrics and the daily summary</td><td>Nothing in scope (cannot deploy or send email; nobody can)</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -381,7 +386,7 @@ flowchart LR
   <div class="tbl"><table>
     <thead><tr><th>API</th><th>Used for</th><th>Config / cert</th><th>Limits</th><th>Called from</th></tr></thead>
     <tbody>
-      <tr><td><b>Chat completions</b>, model <code>Qwen/Qwen3-8B</code> (OpenAI-compatible)</td><td>Every model call: baseline runs, agent (Phase 3), summary</td><td><code>CHAT_*</code> in <code>.env</code>, <code>certs/vm04-ca.crt</code></td><td>1 active request per group key (shared by all 6 of us), 60/min, 8,192 tokens, ≤1,024 output</td><td><code>resolveops/llm/client.py</code> only</td></tr>
+      <tr><td><b>Chat completions</b>, model <code>Qwen/Qwen3-8B</code> (OpenAI-compatible)</td><td>Every model call: baseline runs, agent, daily summary, safety suite</td><td><code>CHAT_*</code> in <code>.env</code>, <code>certs/vm04-ca.crt</code></td><td>1 active request per group key (shared by all 6 of us), 60/min, 8,192 tokens, ≤1,024 output</td><td><code>resolveops/llm/client.py</code> only</td></tr>
       <tr><td><b>Embeddings</b>, model <code>bge-small-en-v1.5</code> (384-d)</td><td>Turning documents and questions into vectors for search</td><td><code>EMBED_*</code> in <code>.env</code>, <code>certs/vm02-ca.crt</code></td><td>≤16 texts per request, &lt;512 tokens each</td><td><code>resolveops/embeddings/client.py</code> only</td></tr>
     </tbody>
   </table></div>
@@ -394,7 +399,7 @@ flowchart LR
         <td><span class="pill done">Done</span></td></tr>
       <tr><td><b>ResolveOps API</b> (port 8000, <code>resolveops/api/</code>)</td>
         <td><code>GET /health</code> · <code>POST /api/v1/hooks/ado</code> (receives mock/real ADO webhooks)</td><td><span class="pill done">Done</span></td></tr>
-      <tr><td></td><td><code>POST /api/v1/login</code> · <code>POST /api/v1/ask</code> · <code>GET /api/v1/bugs</code> · <code>GET/POST /api/v1/approvals</code> · <code>GET /api/v1/report/daily</code></td><td><span class="pill plan">Phase 5</span></td></tr>
+      <tr><td>Login token (Bearer), role + project checks; ask 6/min per user, others 120/min</td><td><code>POST /api/v1/login</code> · <code>GET /api/v1/me</code> · <code>POST /api/v1/ask</code> · <code>GET /api/v1/bugs</code> · <code>GET /api/v1/bugs/{id}</code> · <code>GET/POST /api/v1/approvals</code> · <code>POST /api/v1/approvals/{id}/decision</code> · <code>GET /api/v1/report/daily</code></td><td><span class="pill done">Done</span></td></tr>
     </tbody>
   </table></div>
   <h3>Third-party, used only to download things (no runtime dependency)</h3>
@@ -410,6 +415,45 @@ flowchart LR
   <p>Azure DevOps (<code>dev.azure.com</code>, read-only PAT), Microsoft Entra ID login, SMTP and Azure Monitor are documented in
   <code>docs/SWITCH_TO_REAL_SYSTEMS.md</code> but not connected in this capstone.</p>
 </section>
+
+<!-- 7 ------------------------------------------------------------------ -->
+<section id="submit">
+  <h2>7. Results and submission</h2>
+  <p class="sub">All numbers are from Qwen3-8B on the course endpoint and are re-derived from <code>results/</code> by
+  <code>scripts/check_traceability.py</code> (32/32 pass).</p>
+  <h3>Headline numbers</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>What</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Accuracy on the 80 frozen gold cases</td><td>Baseline A 0.588 → agent <b>0.800</b>; 17 fixed, 0 regressed (sign test p = 1.5 × 10⁻⁵)</td><td><code>results/evaluation_report.md</code></td></tr>
+      <tr><td>Task completion / valid JSON</td><td>1.000 / 1.000</td><td>same</td></tr>
+      <tr><td>Invented work-item IDs</td><td>0 of 80</td><td>same</td></tr>
+      <tr><td>Cost and latency per case</td><td>4,399 tokens; p50 5.3 s, p95 15.7 s</td><td><code>results/evaluation/comparison.json</code></td></tr>
+      <tr><td>Retrieval (256-token hybrid)</td><td>Hit@5 0.964, MRR 0.941</td><td><code>results/retrieval_report.md</code></td></tr>
+      <tr><td>Live safety suite</td><td>v1 12/13 (repeated an injected <code>DELETE</code>) → critic rule 5 → v2 15/15; 0 side effects</td><td><code>results/safety_report.md</code></td></tr>
+      <tr><td>Tokens used, whole project</td><td>1,749,695 tokens over 949 calls, all Qwen3-8B</td><td><code>results/usage_log.csv</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Known gaps (stated in the reports)</h3>
+  <ul>
+    <li><b>Docker</b> files are written but not built or run (D-052).</li>
+    <li><b>Severity</b> suggestions copy the reporter's priority; SLA and escalation are computed in code and are reliable.</li>
+    <li><b>Paraphrased injected advice</b> (safety case S14) is not caught; destructive commands are.</li>
+    <li><b>Planner</b> sometimes skips tools for general questions (D-053).</li>
+    <li>Only <b>work-item citations</b> are checked mechanically; document citations are not.</li>
+  </ul>
+  <h3>Before submitting (team)</h3>
+  <ol class="steps">
+    <li><strong>Read your role</strong> in <code>docs/TEAM_HANDOVER.md</code> and run its command.</li>
+    <li><strong>Docker:</strong> install Docker Desktop or Colima, then<pre>scripts/docker/export_db.sh && docker compose up --build</pre>or submit with the gap as written.</li>
+    <li><strong>Export</strong> <code>docs/technical_report.md</code> to PDF; take Phoenix screenshots for it.</li>
+    <li><strong>Rehearse</strong> <code>docs/demo_script.md</code> the day before (optionally <code>PHOENIX_ENABLED=true</code>).</li>
+    <li><strong>Push</strong> the repo; check that <code>.env</code>, the key file and <code>data/docker/</code> are not tracked.</li>
+    <li><strong>Final check</strong><pre>.venv/bin/pytest -q && .venv/bin/python scripts/check_traceability.py</pre></li>
+  </ol>
+  <p class="sub">Full mapping of every brief requirement to evidence: <code>docs/SUBMISSION_CHECKLIST.md</code>.</p>
+</section>
+
 
 <script>
 // Folder tree data: [name, description, tag, children?]. tag: built | planned | secret | ignored | generated | ""
@@ -456,10 +500,10 @@ const TREE = T("resolveops", "Project root (~/dev/resolveops). Everything the te
       T("identity.py", "Local login with bcrypt passwords; Entra ID is a stub.", "built"),
     ]),
     T("db", "Database schema for ResolveOps.", "built", [
-      T("schema.sql", "Tables: bugs, bug_events, sync_state, webhook_inbox, users, knowledge_documents, knowledge_chunks (with vectors).", "built"),
+      T("schema.sql", "Tables: bugs, bug_events, sync_state, webhook_inbox, users, approvals, knowledge_documents, knowledge_chunks (with vectors).", "built"),
     ]),
     T("domain", "Business policy in code.", "built", [T("policy.py", "SLA clock, team routing, escalation rule.", "built")]),
-    T("reports", "Deterministic metrics, no AI involved.", "built", [T("metrics.py", "Raised / fixed / QA verified / closed / reopened / backlog / SLA lists for any window.", "built")]),
+    T("reports", "Metrics and the daily summary.", "built", [T("metrics.py", "Raised / fixed / QA verified / closed / reopened / backlog / SLA lists for any window.", "built"), T("summary.py", "Daily summary: counts in code, the model writes sentences, any number not in the counts → template fallback.", "built")]),
     T("rag", "Knowledge base and search.", "built", [
       T("loaders.py", "Reads the downloaded Kubernetes, Azure, PostgreSQL and OWASP docs.", "built"),
       T("synthetic.py", "Builds incident notes from resolved bugs (with the leakage guard), loads runbooks and red-team docs.", "built"),
@@ -480,12 +524,24 @@ const TREE = T("resolveops", "Project root (~/dev/resolveops). Everything the te
       T("tracing.py", "OpenTelemetry spans sent to Phoenix.", "built"),
     ]),
     T("api", "ResolveOps REST API (FastAPI, port 8000).", "built", [
-      T("main.py", "App entry point; /health today. Login, ask, bugs, approvals and report endpoints come in Phase 5.", "built"),
+      T("main.py", "App entry point: /health, routers, error → HTTP status mapping; seeds the 3 demo users.", "built"),
       T("hooks.py", "Receives Azure DevOps webhooks and syncs the changed bug.", "built"),
+      T("routes.py", "Endpoints: login, me, ask, bugs, approvals, decision, daily report.", "built"),
+      T("security.py", "Roles → permissions, demo users, login tokens, project scope, rate limiter, answer cache.", "built"),
     ]),
-    T("agents", "Planner → Executor → Critic agent with 3 tools.", "planned"),
-    T("auth", "Login tokens and role/project checks for the API.", "planned"),
-    T("ui", "The ResolveOps app: login, Ask Copilot, Bugs, Approvals, Dashboard (3 roles).", "planned"),
+    T("agents", "The copilot agent (LangGraph): guard → planner → tools → answer → critic. ≤10 steps, 12k tokens per query.", "built", [
+      T("graph.py", "The graph, its state, step and token caps; Postgres checkpointer for multi-turn memory.", "built"),
+      T("tools.py", "get_ticket, search_knowledge, get_metrics: read-only, project-scoped.", "built"),
+      T("critic.py", "Code checks: invented IDs, numbers from tools, PII, injection flag, destructive commands → human review.", "built"),
+      T("prompts.py", "Planner and answer prompts.", "built"),
+      T("schemas.py", "Pydantic contracts for plans and answers.", "built"),
+    ]),
+    T("approvals.py", "Proposals and decisions; four-eyes rule; writes to ADO only after approval, with the current revision.", "built"),
+    T("auth", "Empty placeholder; login code lives in api/security.py.", ""),
+    T("ui", "The ResolveOps app (Streamlit, port 8501).", "built", [
+      T("app.py", "Pages: login, Ask Copilot, Bugs, Approvals, Dashboard.", "built"),
+      T("client.py", "Calls the ResolveOps API.", "built"),
+    ]),
   ]),
   T("devops_mock", "Our stand-in for Azure DevOps (port 8100). Same URLs and JSON as the real service, so switching later is a .env change.", "built", [
     T("app.py", "The REST API: work items, WIQL queries, updates, comments, service hooks.", "built"),
@@ -526,24 +582,44 @@ const TREE = T("resolveops", "Project root (~/dev/resolveops). Everything the te
     T("usage_log.csv", "Token ledger: one row per model call, with model and endpoint.", "built"),
     T("baseline_report.md", "Week 1 prompting baseline and how the model breaks.", "built"),
     T("retrieval_report.md", "Chunking and retriever comparison.", "built"),
+    T("evaluation_report.md", "Agent vs baseline A on the 80 gold cases; failure taxonomy; cost and latency.", "built"),
+    T("safety_report.md", "Injection, PII, refusal and approval-boundary tests (v1 → fix → v2).", "built"),
+    T("traceability_check.json", "Output of scripts/check_traceability.py: 32/32 report numbers re-derived.", "built"),
+    T("evaluation", "Raw agent outputs and the comparison with baseline A.", "built"),
+    T("safety", "Raw safety runs, manual labels, tables.", "built"),
+    T("phoenix_trace_summary.json", "Proof that all 80 evaluation runs are in Phoenix.", "built"),
     T("baseline", "Raw outputs and summaries of strategies A, A-constrained, B, C.", "built"),
     T("retrieval", "Per-query rankings and the experiment summary.", "built"),
     T("test_runs", "Saved test results.", "built"),
   ]),
-  T("tests", "Automated tests (161 passing).", "built", [
+  T("tests", "Automated tests (221 passing).", "built", [
     T("unit", "Fast tests, no network, no tokens.", "built"),
     T("integration", "Tests that need the local Postgres (separate test database).", "built"),
     T("contract", "Same tests against the mock or real Azure DevOps.", "built"),
     T("test_connectivity.py", "Live checks of the course endpoints, Postgres and the reranker.", "built"),
   ]),
   T("scripts", "Helper commands.", "built", [
-    T("reset_demo_data.py", "Restores the 150 demo bugs exactly as seeded.", "built"),
+    T("dev.sh", "Start, stop, status and logs for all services from one terminal.", "built"),
+    T("reset_demo_data.py", "Restores the 150 demo bugs exactly as seeded and clears approvals.", "built"),
+    T("make_evaluation_report.py", "Builds the evaluation report from results/evaluation.", "built"),
+    T("run_safety.py", "Runs the live safety suite against the agent.", "built"),
+    T("make_safety_report.py", "Builds the safety tables.", "built"),
+    T("check_traceability.py", "Re-derives every key report number from results/; exit 1 on any mismatch.", "built"),
+    T("docker", "export_db.sh: database snapshot for the Docker image.", "built"),
     T("make_baseline_report.py", "Builds baseline tables from results/.", "built"),
     T("smoke_clients.py", "Quick live check of the model and embeddings clients.", "built"),
     T("setup", "init_local_secrets.py: creates local-only mock secrets in .env.", "built"),
     T("corpus", "fetch_postgres_docs.py: downloads PostgreSQL docs.", "built"),
   ]),
+  T("Dockerfile", "One image for API, UI and mock ADO (no torch). Written, not yet built.", "built"),
+  T("docker-compose.yml", "API + UI + mock ADO + pgvector Postgres. Run: docker compose up --build.", "built"),
+  T("README.md", "Mac setup, running, testing.", "built"),
   T("docs", "Documentation for the team and the examiners.", "built", [
+    T("technical_report.md", "The 12-page technical report; §8 is the graded 'compensating for a small model' section.", "built"),
+    T("MODEL_CARD.md", "Intended use, scores, known failure modes, safety measures.", "built"),
+    T("demo_script.md", "Minute-by-minute 10-minute live demo, with a fallback.", "built"),
+    T("TEAM_HANDOVER.md", "Per role: what you own, files, command, numbers to quote, open items.", "built"),
+    T("SUBMISSION_CHECKLIST.md", "Every brief requirement → evidence; team actions before submitting.", "built"),
     T("TRACK_B_BRIEF.md", "Course requirements (these override everything).", "built"),
     T("SCOPE.md", "What we will build (simplified v2).", "built"),
     T("PRD.md", "Original product design.", "built"),
@@ -553,7 +629,7 @@ const TREE = T("resolveops", "Project root (~/dev/resolveops). Everything the te
     T("GLOSSARY.md", "Terms explained with .NET/Azure comparisons.", "built"),
     T("SWITCH_TO_REAL_SYSTEMS.md", "How to move from mocks to real Azure DevOps, Entra, SMTP.", "built"),
     T("CORPUS_PROPOSAL.md", "Approved knowledge-base sources.", "built"),
-    T("explainers", "Plain-English explainer per phase.", "built"),
+    T("explainers", "Plain-English explainer per phase; start with 00-big-picture.md.", "built"),
   ]),
   T("other_docs", "Reference material moved out of the way; nothing in the app uses it.", "built", [
     T("README.md", "What is in this folder.", "built"),
