@@ -25,7 +25,7 @@ Setup once: see `README.md`. Start everything with `scripts/dev.sh up`.
 | Owns | What the copilot does and refuses (`docs/SPEC.md`), the 80-case gold set, scoring, refusal policy |
 | Read first | `docs/SPEC.md`, `eval/README.md`, `eval/build_gold_set.py`, `resolveops/evaluation/scoring.py`, explainer `phase-1-week1-gate.md` |
 | Run | `.venv/bin/pytest -q tests/unit/test_gold_and_scoring.py` (oracle answers score 100%) |
-| Quote | 80 cases in 6 slices; frozen in `0d99245` before any agent code; SHA-256 `f28d443e…` (`eval/GOLD_SET.sha256`) |
+| Quote | 80 cases in 6 slices; frozen in `a53f464` before any agent code; SHA-256 `f28d443e…` (`eval/GOLD_SET.sha256`) |
 | Open items | Decide in SPEC whether intake category = symptom or root cause (6 intake failures, evaluation report §4.3); build a **gold v2** of unseen cases to validate the deferred fixes |
 
 ## 2. Prompt engineering

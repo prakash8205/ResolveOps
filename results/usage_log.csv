@@ -963,3 +963,13 @@ timestamp,run_id,label,model,endpoint,prompt_tokens,completion_tokens,total_toke
 2026-11-21T10:20:17,api_ask,agent.planner,Qwen/Qwen3-8B,course_endpoint,551,66,617,1
 2026-11-21T10:20:19,api_ask,agent.answer.triage,Qwen/Qwen3-8B,course_endpoint,2097,90,2187,1
 2026-11-21T10:34:50,api_daily_summary,daily_summary,Qwen/Qwen3-8B,course_endpoint,187,52,239,1
+2026-11-21T14:08:37,api_ask,agent.planner,Qwen/Qwen3-8B,course_endpoint,551,66,617,1
+2026-11-21T14:08:40,api_ask,agent.answer.triage,Qwen/Qwen3-8B,course_endpoint,2097,90,2187,1
+2026-11-21T14:19:09,api_ask,agent.planner,Qwen/Qwen3-8B,course_endpoint,567,66,633,1
+2026-11-21T14:19:14,api_ask,agent.answer.triage,Qwen/Qwen3-8B,course_endpoint,1141,81,1222,1
+2026-11-21T15:57:19,api_ask,agent.planner,Qwen/Qwen3-8B,course_endpoint,551,66,617,1
+2026-11-21T15:57:21,api_ask,agent.answer.triage,Qwen/Qwen3-8B,course_endpoint,2097,90,2187,1
+2026-11-21T15:59:57,api_ask,agent.planner,Qwen/Qwen3-8B,course_endpoint,559,58,617,1
+2026-11-21T15:59:59,api_ask,agent.answer.triage,Qwen/Qwen3-8B,course_endpoint,2097,90,2187,1
+2026-11-21T16:01:13,api_ask,agent.planner,Qwen/Qwen3-8B,course_endpoint,611,71,682,1
+2026-11-21T16:01:15,api_ask,agent.answer.metrics,Qwen/Qwen3-8B,course_endpoint,1451,97,1548,1

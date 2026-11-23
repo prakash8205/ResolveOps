@@ -200,15 +200,15 @@
     },
     {
       "claim": "ledger total tokens",
-      "derived": "1,749,695",
-      "expected": "1,749,695",
+      "derived": "1,779,084",
+      "expected": "1,779,084",
       "ok": true,
       "missing_in": []
     },
     {
       "claim": "ledger total calls",
-      "derived": "949",
-      "expected": "949",
+      "derived": "974",
+      "expected": "974",
       "ok": true,
       "missing_in": []
     },

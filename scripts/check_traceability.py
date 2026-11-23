@@ -74,8 +74,8 @@ def main() -> int:
         ("deterministic API/UI/safety tests", str(sf["deterministic_tests"]["passed"]), "46", ["report", "safety"]),
         ("phoenix eval traces found", f"{ph['eval_AGENT_trace_ids_found']}/{ph['eval_AGENT_cases']}", "80/80", ["handover"]),
         ("phoenix spans", str(ph["spans"]), "525", ["report"]),
-        ("ledger total tokens", f"{sum(tok.values()):,}", "1,749,695", ["report"]),
-        ("ledger total calls", str(sum(calls.values())), "949", ["report"]),
+        ("ledger total tokens", f"{sum(tok.values()):,}", "1,779,084", ["report"]),
+        ("ledger total calls", str(sum(calls.values())), "974", ["report"]),
         ("ledger only course model", str(models == {("Qwen/Qwen3-8B", "course_endpoint")}), "True", []),
         ("gold set sha256 prefix", hashlib.sha256((ROOT / "eval/gold_set.jsonl").read_bytes()).hexdigest()[:8], "f28d443e", ["report", "handover"]),
     ]

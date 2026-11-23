@@ -131,11 +131,11 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <tr><td class="num">0</td><td>Logging + tracing</td><td>JSON logs with redaction; OpenTelemetry traces to Phoenix</td><td><span class="pill done">Done</span></td><td><code>resolveops/observability/</code></td><td>Observability</td></tr>
     <tr><td class="num">1a</td><td>Mock Azure DevOps</td><td>ADO-shaped REST API, 150 seeded bugs with history, hidden answer key, Streamlit portal</td><td><span class="pill done">Done</span></td><td><code>devops_mock/</code></td><td>Orchestration</td></tr>
     <tr><td class="num">1a</td><td>Adapters + sync</td><td>Swap mock ↔ real ADO via <code>.env</code>; webhook + polling sync; contract tests</td><td><span class="pill done">Done</span></td><td><code>resolveops/integrations/</code>, <code>docs/SWITCH_TO_REAL_SYSTEMS.md</code></td><td>Orchestration</td></tr>
-    <tr><td class="num">1</td><td>Spec + gold set</td><td>What the copilot does and refuses; 80 frozen questions with answers</td><td><span class="pill done">Done</span></td><td><code>docs/SPEC.md</code>, <code>eval/gold_set.jsonl</code> (commit 0d99245)</td><td>Spec &amp; eval</td></tr>
+    <tr><td class="num">1</td><td>Spec + gold set</td><td>What the copilot does and refuses; 80 frozen questions with answers</td><td><span class="pill done">Done</span></td><td><code>docs/SPEC.md</code>, <code>eval/gold_set.jsonl</code> (commit a53f464)</td><td>Spec &amp; eval</td></tr>
     <tr><td class="num">1</td><td>Prompting baseline</td><td>Strategies A / B / C (+ constrained decoding) on all 80 cases</td><td><span class="pill done">Done</span></td><td><code>results/baseline_report.md</code></td><td>Prompt eng.</td></tr>
     <tr><td class="num">2</td><td>Knowledge base</td><td>545 docs (Kubernetes, Azure, PostgreSQL, OWASP + labelled synthetic), provenance, redaction</td><td><span class="pill done">Done</span></td><td><code>resolveops/rag/</code>, <code>data/corpus/PROVENANCE.csv</code></td><td>RAG</td></tr>
     <tr><td class="num">2</td><td>Retrieval experiment</td><td>Chunks 256 vs 450; BM25 / dense / hybrid / +reranker; Recall@k, MRR</td><td><span class="pill done">Done</span></td><td><code>results/retrieval_report.md</code></td><td>RAG</td></tr>
-    <tr><td class="num">3</td><td>Agent</td><td>Planner → Executor → Critic; 3 tools (<code>get_ticket</code>, <code>search_knowledge</code>, <code>get_metrics</code>); saved state; ≤10 steps</td><td><span class="pill done">Done</span></td><td><code>resolveops/agents/</code> (commit 7d07f29)</td><td>Orchestration</td></tr>
+    <tr><td class="num">3</td><td>Agent</td><td>Planner → Executor → Critic; 3 tools (<code>get_ticket</code>, <code>search_knowledge</code>, <code>get_metrics</code>); saved state; ≤10 steps</td><td><span class="pill done">Done</span></td><td><code>resolveops/agents/</code> (commit e86a4ab)</td><td>Orchestration</td></tr>
     <tr><td class="num">4</td><td>Evaluation</td><td>Agent vs baseline A on the same 80 cases; failure taxonomy; cost and latency</td><td><span class="pill done">Done</span></td><td><code>results/evaluation_report.md</code>: 0.800 vs 0.588, 17 fixed, 0 regressed</td><td>Spec &amp; eval / Observability</td></tr>
     <tr><td class="num">5</td><td>ResolveOps API</td><td>Login, ask, bugs, approvals, daily report; role checks, rate limit, cache</td><td><span class="pill done">Done</span></td><td><code>resolveops/api/routes.py</code>, <code>security.py</code>; 18 role × endpoint tests</td><td>Front-end &amp; deploy</td></tr>
     <tr><td class="num">5</td><td>ResolveOps UI</td><td>One Streamlit app, simple login, 3 roles</td><td><span class="pill done">Done</span></td><td><code>resolveops/ui/app.py</code>, port 8501</td><td>Front-end &amp; deploy</td></tr>
@@ -143,7 +143,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
     <tr><td class="num">5</td><td>Daily summary</td><td>Dashboard counts + short AI summary, numbers checked by code; preview only</td><td><span class="pill done">Done</span></td><td><code>resolveops/reports/summary.py</code>; Dashboard page</td><td>Front-end &amp; deploy</td></tr>
     <tr><td class="num">5</td><td>Safety tests</td><td>Prompt injection (tickets + documents), PII, refusals, approval boundary</td><td><span class="pill done">Done</span></td><td><code>eval/safety_set.jsonl</code>, <code>scripts/run_safety.py</code>, <code>results/safety_report.md</code></td><td>Observability &amp; safety</td></tr>
     <tr><td class="num">5</td><td>Docker</td><td>One Dockerfile + docker-compose; built and run once</td><td><span class="pill warn">Done, gap stated</span></td><td><code>Dockerfile</code>, <code>docker-compose.yml</code> written; <b>not built or run</b> (D-052): team action</td><td>Front-end &amp; deploy</td></tr>
-    <tr><td class="num">6</td><td>Write-ups</td><td>12-page technical report, model card, 10-minute demo script, team handover, submission checklist</td><td><span class="pill done">Done</span></td><td><code>docs/technical_report.md</code>, <code>MODEL_CARD.md</code>, <code>demo_script.md</code>, <code>TEAM_HANDOVER.md</code>, <code>SUBMISSION_CHECKLIST.md</code> (commit 55e0931)</td><td>Everyone</td></tr>
+    <tr><td class="num">6</td><td>Write-ups</td><td>12-page technical report, model card, 10-minute demo script, team handover, submission checklist</td><td><span class="pill done">Done</span></td><td><code>docs/technical_report.md</code>, <code>MODEL_CARD.md</code>, <code>demo_script.md</code>, <code>TEAM_HANDOVER.md</code>, <code>SUBMISSION_CHECKLIST.md</code> (commit 6f098b9)</td><td>Everyone</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -152,7 +152,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 <section id="connections">
   <h2>1b. Connections and secrets: exact code references</h2>
   <p class="sub">Where each external system is configured, where its secret is read, and the line that actually opens the
-  connection. Line numbers refer to commit <code>6ae8f4d</code> (the <code>AUTH_*</code> rows to <code>55e0931</code>); they can shift as code changes, so search for the quoted symbol if one has moved.
+  connection. Line numbers refer to commit <code>444c1a5</code> (the <code>AUTH_*</code> rows to <code>6f098b9</code>); they can shift as code changes, so search for the quoted symbol if one has moved.
   How it flows everywhere: <code>.env</code> → typed settings in <code>resolveops/config.py</code> (secrets held as <code>SecretStr</code>, masked
   when printed) → the one client module for that system → the network.</p>
 
@@ -558,7 +558,7 @@ const TREE = T("resolveops", "Project root (~/dev/resolveops). Everything the te
     ]),
   ]),
   T("eval", "The frozen exam and retrieval test set.", "built", [
-    T("gold_set.jsonl", "80 gold questions with answers (frozen in commit 0d99245).", "built"),
+    T("gold_set.jsonl", "80 gold questions with answers (frozen in commit a53f464).", "built"),
     T("GOLD_SET.sha256", "Checksum proving the gold set has not changed.", "built"),
     T("concepts.py", "Synonym lists used to grade free-text answers.", "built"),
     T("build_gold_set.py", "Builds the gold set from the seeded answer key.", "built"),

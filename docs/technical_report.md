@@ -1,7 +1,7 @@
 # ResolveOps AI: a production-bug copilot built entirely on a hosted 8B model
 
 **Technical report.** Track B capstone (API-side), Executive PG Programme in Generative AI and Agentic AI, IIT Kharagpur.
-**Model:** `Qwen/Qwen3-8B` on the official course endpoint, for every reported number (949 model calls, 1,749,695 tokens,
+**Model:** `Qwen/Qwen3-8B` on the official course endpoint, for every reported number (974 model calls, 1,779,084 tokens,
 all logged in `results/usage_log.csv`). **Embeddings:** `bge-small-en-v1.5` on the course embeddings endpoint.
 **Repository state:** every number in this report traces to a file under `results/`; Appendix A maps claims to files, and
 `scripts/check_traceability.py` re-checks them automatically.
@@ -81,9 +81,9 @@ Every case carries a frozen context (the ticket, log, event table or snapshot), 
 no model-as-judge, because the only allowed model is the one being judged (D-026).
 
 **Gate evidence (git history):**
-- the gold set was frozen in commit `0d99245` (16-Nov 12:51, SHA-256 `f28d443e…`, unchanged since);
-- the baseline results come from `624d53f` (13:56);
-- the first agent code is in `7d07f29` (18:33).
+- the gold set was frozen in commit `a53f464` (16-Nov 12:51, SHA-256 `f28d443e…`, unchanged since);
+- the baseline results come from `5791d55` (13:56);
+- the first agent code is in `e86a4ab` (18:33).
 
 The evaluation set existed, frozen, before any agent code.
 
@@ -184,7 +184,7 @@ and token cap. Integration tests run the real tools against a test database (`te
 
 ## 7. Evaluation
 
-The agent (commit `7d07f29`) was run on the **same 80 frozen cases with the same inputs** as baseline A, plus its tools, planner and
+The agent (commit `e86a4ab`) was run on the **same 80 frozen cases with the same inputs** as baseline A, plus its tools, planner and
 critic (D-043). Source: `results/evaluation_report.md` and `results/evaluation/comparison.json`.
 
 | Metric | Baseline A | Agent |
@@ -256,7 +256,7 @@ This is the central engineering content. Each compensation answers a failure we 
 | 8 | Weak paraphrase matching in retrieval | Hybrid BM25 + dense with RRF; bge-token chunking; general reranker *rejected* on evidence | Hard-query MRR 0.825 vs BM25 0.609; 0 retrieval misses in the evaluation |
 | 9 | Follows injected advice from documents (safety S04) | No write tools; four-eyes approvals; critic rule 5: destructive operations → human review; injected text removed | Live safety v2 15/15 automatic checks, 0 side effects; 1 paraphrased case not contained (§9) |
 | 10 | Tool-argument mistakes (wrong window) | Typed tool arguments (Pydantic), plan-repair rules, dedupe, one retry, typed errors returned to the model | 1 tool failure in 80 cases (a correct NOT_FOUND). Wrong-window errors are documented, with the fix deferred to unseen cases |
-| 11 | Finite context and quota (8,192 tokens, shared key) | Token budget per query; window checks before each call; caching (embeddings, API answers); per-user rate limit; small dev samples before full runs | 1.75 M chat tokens for the whole project, every call in the ledger |
+| 11 | Finite context and quota (8,192 tokens, shared key) | Token budget per query; window checks before each call; caching (embeddings, API answers); per-user rate limit; small dev samples before full runs | 1.78 M chat tokens for the whole project, every call in the ledger |
 
 **The principle we arrived at:** *put facts in code or tools, and let the model judge and write.* Then check whether the model
 copies tool fields where it should judge. The severity anchoring is the counter-example that keeps this principle honest.
@@ -316,8 +316,9 @@ The local stack runs from one command (`scripts/dev.sh up`). The test suite has 
 | Agent evaluation (80 cases) | 351,925 | 191 |
 | Safety suites (v1 + v2) | 72,937 | 64 |
 | Development runs (dev_A/B/C, dev_AGENT, dev_safety) | 92,786 | 60 |
-| API and smoke tests, probes, connectivity | 6,356 | 22 |
-| **Total (all Qwen/Qwen3-8B, course endpoint)** | **1,749,695** | **949** |
+| Smoke tests, probes, connectivity | 2,378 | 17 |
+| Live UI and API use (demo rehearsals) | 33,367 | 30 |
+| **Total (all Qwen/Qwen3-8B, course endpoint)** | **1,779,084** | **974** |
 
 The endpoint has no price per token, so cost is reported in tokens. The agent costs about 2× baseline A per case and 1.45× per correct answer.
 The agent's p50 latency is 5.3 s; a cache hit costs 0 tokens and a guard refusal costs 0 tokens. Development always used 2–10 case samples before full runs,

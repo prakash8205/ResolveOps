@@ -1,10 +1,10 @@
 # Evaluation report (Phase 4): agent vs Week 1 baseline on the frozen gold set
 
 **Model:** `Qwen/Qwen3-8B` via the official course endpoint, for every number below.
-**Gold set:** `eval/gold_set.jsonl` v1, 80 cases, SHA-256 `f28d443e…`, frozen in `0d99245`.
+**Gold set:** `eval/gold_set.jsonl` v1, 80 cases, SHA-256 `f28d443e…`, frozen in `a53f464`.
 **Compared:**
 - **Baseline:** strategy A (`results/baseline/baseline_A/`), the best Week 1 single-prompt strategy (D-036).
-- **Agent:** the Phase 3 agent at commit `7d07f29` (`results/baseline/eval_AGENT/`).
+- **Agent:** the Phase 3 agent at commit `e86a4ab` (`results/baseline/eval_AGENT/`).
 
 **Inputs:** identical for both: the frozen context, task type and caller. The agent additionally has its tools, planner and
 critic (D-043).

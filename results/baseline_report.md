@@ -1,7 +1,7 @@
 # Week 1 baseline report: single-prompt strategies on the frozen gold set
 
 **Model:** `Qwen/Qwen3-8B` via the official course endpoint (all runs) · **Gold set:** `eval/gold_set.jsonl` v1, SHA-256 `f28d443e…`
-(frozen in commit `0d99245` before any run) · **Date:** 16-Nov-2026 · **Scoring:** deterministic (`resolveops/evaluation/scoring.py`)
+(frozen in commit `a53f464` before any run) · **Date:** 16-Nov-2026 · **Scoring:** deterministic (`resolveops/evaluation/scoring.py`)
 **Sources for every number:** `results/baseline/baseline_*/{cases.jsonl,summary.json}`, `results/baseline/tables.md`,
 `results/baseline/comparison.json`, `results/usage_log.csv`.
 

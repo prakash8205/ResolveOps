@@ -1,0 +1,13 @@
+flowchart TB
+  U["Streamlit UI<br/>Support / Developer / Manager"] --> API["FastAPI<br/>JWT login, role and project checks<br/>rate limit, answer cache"]
+  API --> G["Agent (LangGraph)<br/>guard, planner, tools, answer, critic"]
+  G --> T1["get_ticket"] --> ADO["Mock Azure DevOps<br/>(real ADO via .env)"]
+  G --> T2["search_knowledge"] --> R["Hybrid search<br/>BM25 + pgvector, RRF"]
+  G --> T3["get_metrics"] --> M["SQL metrics and SLA rules"]
+  G --> LLM["Qwen3-8B<br/>course endpoint only"]
+  API --> AP["Approvals<br/>second person decides"] --> ADO
+  ADO -- "service hook / polling" --> API
+  G -.-> PX["Phoenix<br/>OpenTelemetry traces"]
+  R --> PG[("PostgreSQL 17 + pgvector")]
+  M --> PG
+  AP --> PG

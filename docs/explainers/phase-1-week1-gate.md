@@ -43,7 +43,7 @@ flowchart LR
 1. *Why not let the model grade itself?* Only one ≤8B model is allowed and a weak judge adds noise. Our grading is deterministic and reproducible.
 2. *How do you know the gold set is correct?* Answers come from the seeded answer key and deterministic code. A metrics test recomputes the counts independently from the raw history, and the oracle test proves every case is solvable.
 3. *Why did self-consistency not help?* The model's errors are systematic (the same wrong SLA arithmetic each time), so voting just agrees on the wrong answer.
-4. *What does "frozen" mean?* Committed with a SHA-256 checksum (`eval/GOLD_SET.sha256`) in commit `0d99245`, before any run or agent code.
+4. *What does "frozen" mean?* Committed with a SHA-256 checksum (`eval/GOLD_SET.sha256`) in commit `a53f464`, before any run or agent code.
 5. *Isn't 0.00 on tracking alarming?* That's the point of a baseline. It shows the agent needs a deterministic metrics tool.
 
 ## Try it

@@ -89,7 +89,7 @@ flowchart TB
 | S | Machine setup, connectivity tests | ✅ 4/4 connectivity tests |
 | 0 | Scaffold, clients, tracing, this plan | ✅ 33 unit tests + live smoke (`results/phase0_smoke.json`) |
 | 1a | Mock DevOps portal + adapters + contract tests | ✅ 66 tests; contract 14/14 (isolated mock), 11 + 3 skipped (env target) |
-| 1 | SPEC, 80-query gold set, 3 prompting strategies, baseline report | ✅ frozen `0d99245`; `results/baseline_report.md` |
+| 1 | SPEC, 80-query gold set, 3 prompting strategies, baseline report | ✅ frozen `a53f464`; `results/baseline_report.md` |
 | 2 | RAG + retrieval benchmark | ✅ sources approved by user; `results/retrieval_report.md` |
 | 3 | LangGraph agents + tools | ✅ 10 failure-path tests + 5 tool/persistence tests; traces in Phoenix; dev run 8/10 |
 | 4 | Full evaluation vs baseline | ✅ `results/evaluation_report.md` (0.800 vs 0.588) |
@@ -104,7 +104,7 @@ flowchart TB
 | B1 | Written spec: what copilot does / refuses / correct answer | `docs/SPEC.md` | ✅ |
 | B2 | 60–100 gold queries written before code | `eval/gold_set.jsonl` (80), `eval/GOLD_SET.sha256` | ✅ |
 | B3 | ≥3 prompting strategies compared, document how the model breaks | `resolveops/evaluation/strategies.py`, `results/baseline_report.md` | ✅ |
-| B4 | Week-1 gate: eval frozen + baseline before agent code | git history: freeze `0d99245` precedes any agent code | ✅ |
+| B4 | Week-1 gate: eval frozen + baseline before agent code | git history: freeze `a53f464` precedes any agent code | ✅ |
 | B5 | RAG over 500–2,000 documents (v2: ~500) | `resolveops/rag/ingest.py`, `data/corpus/PROVENANCE.csv` (545 docs) | ✅ |
 | B6 | Chunking experiments (v2: 256 vs 450 tokens) | `results/retrieval/summary.json`, `results/retrieval_report.md` | ✅ |
 | B7 | Hybrid BM25 + dense | `resolveops/rag/retrieve.py` | ✅ |

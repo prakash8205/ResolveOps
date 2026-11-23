@@ -1,0 +1,11 @@
+flowchart TB
+  Q["Question + caller"] --> G["Guard (code)<br/>scope check"]
+  G --> P["Planner (LLM)<br/>typed plan + plan rules"]
+  P --> T["Tools<br/>scope-checked, 1 retry"]
+  T --> A["Answer (LLM)<br/>typed envelope"]
+  A --> C["Critic<br/>code checks + LLM grounding"]
+  C -- "REVISE (once)" --> A
+  G -- "out of scope: 0 tokens" --> F["Finalize"]
+  C -- "PASS / REFUSE / HUMAN_REVIEW" --> F
+  T -. "over 10 steps or token budget" .-> S["Stop: typed error"] --> F
+  F --> CK[("Postgres checkpoint")]

@@ -5,7 +5,7 @@ This card describes the *system* (agent + tools + checks), not the base model, w
 ## System details
 | | |
 |---|---|
-| Name / version | ResolveOps copilot, agent as evaluated at commit `7d07f29`; critic rule 5 added in `92cf8ec` (D-048) |
+| Name / version | ResolveOps copilot, agent as evaluated at commit `e86a4ab`; critic rule 5 added in `11b9929` (D-048) |
 | Base model | `Qwen/Qwen3-8B`, served by the course's OpenAI-compatible endpoint. No fine-tuning; thinking mode is off on the server |
 | Embeddings | `bge-small-en-v1.5` (384-d), course endpoint |
 | Architecture | LangGraph: code guard → LLM planner → read-only tools → LLM answer → critic (code + LLM grounding); ≤10 steps, 12k tokens per query |

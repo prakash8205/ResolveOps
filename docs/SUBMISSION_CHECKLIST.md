@@ -7,7 +7,7 @@ Automatic number check: `.venv/bin/python scripts/check_traceability.py` → **3
 | Brief requirement | Evidence | Status |
 |---|---|---|
 | I. Written specification: what it does, refuses, what a correct answer is | `docs/SPEC.md` | ✅ |
-| I. 60–100 queries with gold answers, **before any code** | `eval/gold_set.jsonl` (80), frozen `0d99245` (12:51) before the agent `7d07f29` (18:33); SHA-256 unchanged | ✅ |
+| I. 60–100 queries with gold answers, **before any code** | `eval/gold_set.jsonl` (80), frozen `a53f464` (12:51) before the agent `e86a4ab` (18:33); SHA-256 unchanged | ✅ |
 | II. ≥3 prompting strategies compared | A / B / C + constrained ablation, `results/baseline_report.md` | ✅ |
 | II. Document how the small model breaks | `results/baseline_report.md` §3–4; technical report §4 | ✅ |
 | III. 500–2,000 documents | 545 (`data/corpus/PROVENANCE.csv`) | ✅ |
